@@ -1,8 +1,7 @@
-# Candidate exoplanets
+# TESS planet candidates
 
-Planet candidates found in an independent search of public NASA TESS data,
-with the evidence behind each. These are **candidates**, not confirmed
-planets.
+Small transiting-planet candidates found in an independent search of public NASA TESS data around nearby K and M
+dwarfs, with the evidence behind each. These are **candidates**, not confirmed planets.
 
 ## Survey release, version 1 (30 November 2026)
 
@@ -12,19 +11,17 @@ independent recoveries of earlier listings. Citable record: [doi:10.5281/zenodo.
 Browse every signal in the
 [interactive candidate viewer](https://aclaybrook.github.io/tess-planet-candidates/tess-kmdwarf-search-2026-11/viewer.html).
 
-## Candidates
+## Individual candidate reports
 
 | Candidate | Host | Period (d) | Radius (R⊕) | Status | Report |
 |---|---|---|---|---|---|
 | **TOI-1467 candidate 2** | TOI-1467 = TIC 240968774, M0/M1 dwarf, 37.4 pc, T = 10.6 | 3.1541320 ± 0.0000041 | ≈ 1.27 | Candidate. Second planet in a system with a confirmed planet (TOI-1467 b). TRICERATOPS FPP = 0.002 with archival AO imaging; NFPP = 0.002 awaits one ground-based transit to clear two faint neighbours. Also flagged as SPOC TCE 2 (sectors 14–86); not a TOI. | [TOI-1467-candidate-2/](TOI-1467-candidate-2/) ([PDF](TOI-1467-candidate-2/TOI-1467_candidate2_report.pdf), [interactive page](TOI-1467-candidate-2/index.html)) |
 
-### Lower-confidence signals (not submitted)
+### Earlier list of lower-confidence signals (superseded)
 
-The 30 November 2026 release above supersedes this list; it includes TIC 184610711 and TIC 137708202, both listed
-earlier by eumemic/exoplanets.
-
-These signals passed automated vetting in the same search, but each is
-marginal (S/N 7–10) and has not had the full set of checks.
+Posted before the full set of checks existed; the 30 November 2026 release above supersedes it. TIC 184610711 and
+TIC 137708202 are in that release (both listed earlier by eumemic/exoplanets); the other two did not pass the later
+checks.
 
 | Star | Period (d) | Epoch (BJD_TDB) | Depth (ppm) | Duration (h) | Rp (R⊕) | S/N | Tmag |
 |---|---|---|---|---|---|---|---|
@@ -35,15 +32,19 @@ marginal (S/N 7–10) and has not had the full set of checks.
 
 ## The search, in brief
 
-- **Sample:** 1,942 nearby (< 60 pc) K and M dwarfs (Tmag < 11.5), each seen
-  in 2–4 TESS sectors spread over ≥ 3 years. In total 5,989 star-sectors and
-  6.8 × 10⁷ photometric measurements.
-- **Method:** box-least-squares transit search on stitched SPOC and
-  full-frame-image light curves, followed by automated and manual vetting.
-- **Calibration:**
-  - the same search on inverted light curves gives the false-alarm rate;
-  - 708 synthetic planets injected into real light curves give the
-    sensitivity.
+- **Sample:** 48,920 K and M dwarfs within 100 parsecs (effective temperature 2,700–4,600 K) from the TESS Input
+  Catalog, searched in five waves, about 283,000 star-sectors in all; 2,594 of the nearest M dwarfs were searched
+  again at 18–50 day periods, where the habitable zone lies.
+- **Method:** box least-squares transit search of SPOC, TESS-SPOC and QLP light curves; automated tests for
+  eclipsing binaries and stellar variability; then a second round of checks: per-sector depths, the star's own
+  flipped light curve, an independent Transit Least Squares search, a pixel-level test of which star the dip
+  comes from, and the TRICERATOPS false-positive probability.
+- **Calibration:** the pipeline recovers 90% of the known planets in the same stars (124 of 138); 708 synthetic
+  planets injected into real light curves measure its sensitivity; the same search on inverted light curves gives
+  the false-alarm rate.
+- **Details:** the note in [tess-kmdwarf-search-2026-11/](tess-kmdwarf-search-2026-11/) describes every step.
+
+The search is continuing. New candidates will appear here with the next citable release.
 
 Acknowledgement: this research has made use of the Exoplanet Follow-up
 Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, which is
