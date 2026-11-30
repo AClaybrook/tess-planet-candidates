@@ -151,6 +151,28 @@ batman, transitleastsquares, lightkurve and triceratops. Code development and
 analysis used an AI coding assistant under the author's direction; all
 numbers were produced by the released code.
 
+## 6. Status summary and other signals from the same first search
+
+Status as recorded in the repository's front page before the 30 November 2026 survey release
+([../tess-kmdwarf-search-2026-11/](../tess-kmdwarf-search-2026-11/)), which now carries this signal as a first report:
+
+| Candidate | Host | Period (d) | Radius (R⊕) | Status | Report |
+|---|---|---|---|---|---|
+| **TOI-1467 candidate 2** | TOI-1467 = TIC 240968774, M0/M1 dwarf, 37.4 pc, T = 10.6 | 3.1541320 ± 0.0000041 | ≈ 1.27 | Candidate. Second planet in a system with a confirmed planet (TOI-1467 b). TRICERATOPS FPP = 0.002 with archival AO imaging; NFPP = 0.002 awaits one ground-based transit to clear two faint neighbours. Also flagged as SPOC TCE 2 (sectors 14–86); not a TOI. | this page ([PDF](TOI-1467_candidate2_report.pdf), [interactive page](index.html)) |
+
+**Lower-confidence signals from the same first search (superseded).**
+
+Posted before the full set of checks existed; the 30 November 2026 release supersedes it. TIC 184610711 and
+TIC 137708202 are in that release (both listed earlier by eumemic/exoplanets); the other two did not pass the later
+checks.
+
+| Star | Period (d) | Epoch (BJD_TDB) | Depth (ppm) | Duration (h) | Rp (R⊕) | S/N | Tmag |
+|---|---|---|---|---|---|---|---|
+| TIC 184610711 | 1.87430 | 2459885.7463 | 330 | 0.89 | 1.60 | 8.0 | 9.69 |
+| TIC 137708202 | 3.37063 | 2458875.5503 | 451 | 1.95 | 1.26 | 8.1 | 10.69 |
+| TIC 51163909 | 1.14147 | 2460671.6990 | 434 | 1.69 | 1.22 | 9.5 | 10.74 |
+| TIC 111780978 | 1.08617 | 2459317.3134 | 406 | 0.93 | 1.01 | 7.4 | 11.15 |
+
 ## References
 
 - Giacalone et al. 2021, AJ 161, 24 (TRICERATOPS)
