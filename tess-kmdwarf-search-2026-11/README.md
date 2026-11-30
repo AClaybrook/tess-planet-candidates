@@ -23,6 +23,7 @@ These are planet candidates, not confirmed planets.
 | [`fig_yield.png`](fig_yield.png) | Planets expected versus found, by star type |
 | [`fig1_period_radius.png`](fig1_period_radius.png) | Period and radius of all 95 signals; first reports in blue and green |
 | [`fig2_tic26986661_folded.png`](fig2_tic26986661_folded.png) | Folded light curve of TIC 26986661 |
+| [`viewer.html`](viewer.html) | Interactive candidate viewer: orbits, folded transits, orbital elements and every check for each star ([open it online](https://aclaybrook.github.io/tess-planet-candidates/tess-kmdwarf-search-2026-11/viewer.html)) |
 
 ## First reports
 

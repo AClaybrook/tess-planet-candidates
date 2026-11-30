@@ -9,6 +9,8 @@ planets.
 [**tess-kmdwarf-search-2026-11/**](tess-kmdwarf-search-2026-11/): 95 candidate signals on 87 stars from a search of
 48,920 nearby K and M dwarfs. 58 signals are first reports (3 strong: TIC 149583019 at 6.209 days, TIC 149928372 at 16.364 days, TIC 262843927 at 24.109 days); the other 37 are
 independent recoveries of earlier listings. Citable record: [doi:10.5281/zenodo.24680209](https://doi.org/10.5281/zenodo.24680209).
+Browse every signal in the
+[interactive candidate viewer](https://aclaybrook.github.io/tess-planet-candidates/tess-kmdwarf-search-2026-11/viewer.html).
 
 ## Candidates
 
