@@ -16,7 +16,7 @@ candidate, not a validated or confirmed planet.
 - Version 1 (30 November 2026, 95 signals on 87 stars): [doi:10.5281/zenodo.24680209](https://doi.org/10.5281/zenodo.24680209)
 
 The interactive [candidate viewer](https://aclaybrook.github.io/tess-planet-candidates/tess-kmdwarf-search-2026-11/viewer.html)
-still shows the version 1 signals; the version 2 list is in `candidates.csv`.
+shows 205 of the 207 version 2 signals (the two sibling-search signals are only in `candidates.csv`).
 
 ## Earlier report
 

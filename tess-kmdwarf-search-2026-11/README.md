@@ -28,7 +28,7 @@ These are planet candidates, not confirmed planets.
 | [`fig_yield.png`](fig_yield.png) | Planets expected versus found, by star type |
 | [`fig1_period_radius.png`](fig1_period_radius.png) | Period and radius of the signals; first reports in blue and green |
 | [`fig2_tic26986661_folded.png`](fig2_tic26986661_folded.png) | Folded light curve of TIC 26986661 |
-| [`viewer.html`](viewer.html) | Interactive candidate viewer ([open it online](https://aclaybrook.github.io/tess-planet-candidates/tess-kmdwarf-search-2026-11/viewer.html)). **Not updated: this is still the version 1 viewer (95 signals).** The generator (`scripts/candidate_viewer.py` in the working repository) cannot yet build the version 2 set without code changes: it finds vetting tables for only 167 of the 207 signals, because waves 9–15 are not among its sources. Use `candidates.csv` for the full list. |
+| [`viewer.html`](viewer.html) | Interactive candidate viewer ([open it online](https://aclaybrook.github.io/tess-planet-candidates/tess-kmdwarf-search-2026-11/viewer.html)) for version 2: 205 of the 207 signals. The two signals from the sibling search (TIC 149928372 at 3.891 days and TIC 262843927 at 30.234 days) have no light-curve panel yet; they are in `candidates.csv`. |
 
 ## First reports
 
