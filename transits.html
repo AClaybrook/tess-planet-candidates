@@ -10,7 +10,10 @@
 <meta property="og:description" content="Predicted transit times of the survey's candidate signals over the next days, with one-sigma timing uncertainties.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
+<script>(function(){try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="transits">
@@ -35,10 +38,9 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><strong>Draft — in active development.</strong> version 2 (1 December 2026). These are planet <em>candidates</em>, not confirmed planets; numbers will change as the survey continues.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Live list as of 2 December 2026:</span> the current candidates, updated as the survey continues; the citable snapshot is version 2 (<a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a>). These are planet <em>candidates</em>, not confirmed planets.</div></div>
 <main id="main" class="container">
   <header class="page-head">
-    <p class="eyebrow">Results</p>
     <h1 id="page-title">Upcoming transits</h1>
     <p class="lede">Predicted mid-transit times for the strong and candidate signals, computed in your browser from each signal's period, epoch and their uncertainties. The 1σ timing uncertainty grows with the number of orbits since the epoch: σ<sub>T</sub> = √(σ<sub>epoch</sub>² + (n σ<sub>P</sub>)²).</p>
   </header>
@@ -91,8 +93,8 @@
       <caption id="t-caption">Predicted transits, soonest first</caption>
       <thead>
         <tr>
-          <th scope="col">Mid-transit</th>
-          <th scope="col" class="num">±1σ</th>
+          <th scope="col">Mid-transit, UTC (geocentric)</th>
+          <th scope="col" class="num">±1σ timing</th>
           <th scope="col">Starts in</th>
           <th scope="col" class="col-opt">Transit window</th>
           <th scope="col">Star</th>
@@ -107,16 +109,19 @@
     </table>
   </div>
   <div class="cta-row"><button type="button" class="btn btn-small" id="t-more" hidden>Show more</button></div>
-  <p class="small muted">Times are BJD<sub>TDB</sub> converted to UTC with TT − UTC = 69.184 s. The light-travel-time difference between the Solar System barycentre and Earth (up to ±8.3 minutes, depending on the star's position and the date) is not applied, so add it to the quoted uncertainty when planning observations. Predictions assume a strictly periodic orbit. The transit window runs from mid-transit minus half the duration minus 1σ to mid-transit plus half the duration plus 1σ.</p>
+  <p class="small muted">Times are geocentric UTC: each predicted BJD<sub>TDB</sub> has the light-travel time between the Solar System barycentre and the Earth's centre removed for the star's position (up to ±8.3 minutes; computed from a low-precision solar and planetary ephemeris, good to about 1 second), then TT − UTC = 69.184 s. The offset between the Earth's centre and an observatory is at most 21 ms and is ignored. The ±1σ timing column is the propagated ephemeris uncertainty; "unknown" marks the few signals whose table entry has no period or epoch error. Predictions assume a strictly periodic orbit. The transit window runs from mid-transit minus half the duration minus 1σ to mid-transit plus half the duration plus 1σ.</p>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Pages generated on 2 December 2026 from the release tables; pages and data are in <a href="https://github.com/AClaybrook/tess-planet-candidates">the public repository</a>. Cite the Zenodo record: <a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
-    <p class="small">This research uses data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute, and the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program.</p>
+    <div class="footer-meta">
+      <p>Pages generated on 2 December 2026 from the release tables; pages and data are in <a href="https://github.com/AClaybrook/tess-planet-candidates">the public repository</a>. Cite the Zenodo record: <a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
+    </div>
+    <p class="footer-ack">This research uses data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute, and the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program.</p>
   </div>
 </footer>
 <script src="assets/common.js" defer></script>
+<script src="assets/ephem.js" defer></script>
 <script src="assets/transits.js" defer></script>
 </body>
 </html>

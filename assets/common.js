@@ -50,7 +50,7 @@
 
   var NUMERIC = ["tic", "rank", "period_d", "period_err_d", "epoch_bjd_tdb", "epoch_err_d", "depth_ppm", "depth_err_ppm",
     "duration_h", "radius_earth", "radius_err_earth", "snr", "n_transits", "tmag", "teff_k", "rstar_rsun", "distance_pc",
-    "insolation_earth", "fpp", "target_pixel_snr", "gaia_ruwe"];
+    "insolation_earth", "fpp", "target_pixel_snr", "gaia_ruwe", "ra_deg", "dec_deg"];
 
   // The candidate table as objects. Raw CSV strings are kept in .raw for the CSV download.
   TPC.candidates = function () {

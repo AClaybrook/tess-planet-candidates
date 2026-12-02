@@ -1,17 +1,20 @@
-/* Upcoming transits, computed in the browser from each signal's period, epoch (BJD_TDB) and their errors. */
+/* Upcoming transits, computed in the browser from each signal's period, epoch (BJD_TDB) and their errors.
+   Times are geocentric UTC: the barycentric light-travel time to the star (ra_deg, dec_deg) is removed (ephem.js). */
 (function () {
   "use strict";
   var TPC = window.TPC, $ = function (id) { return document.getElementById(id); };
-  var ROWS = [], LIST = [], limit = 150, now = Date.now();
-  var TT_UTC_S = 69.184;  // TT - UTC (32.184 s + 37 leap seconds); TDB - TT is below 2 ms
+  var ROWS = [], LIST = [], limit = 150, now = Date.now(), EPH = TPC.ephem;
 
-  function bjdToMs(bjd) { return (bjd - 2440587.5) * 86400000 - TT_UTC_S * 1000; }
-  function msToBjd(ms) { return (ms + TT_UTC_S * 1000) / 86400000 + 2440587.5; }
+  // BJD_TDB of signal r -> geocentric UTC in Unix milliseconds (Roemer delay and TT - UTC removed)
+  function bjdToMs(bjd, r) { return EPH.bjdToUtcMs(bjd, r.ra_deg, r.dec_deg); }
 
   function predict(days) {
-    var out = [], b0 = msToBjd(now), b1 = b0 + days;
+    var out = [];
     ROWS.forEach(function (r) {
       if (r.period_d == null || r.epoch_bjd_tdb == null) return;
+      var b0 = EPH.utcMsToBjd(now, r.ra_deg, r.dec_deg), b1 = b0 + days;
+      // no ephemeris uncertainty in the table (side-search signals): the 1 sigma is shown as unknown
+      var known = r.period_err_d != null && r.epoch_err_d != null;
       var P = r.period_d, sp = r.period_err_d || 0, se = r.epoch_err_d || 0, half = (r.duration_h || 0) / 48;
       // include a transit already under way: its end (with 1 sigma) is after now
       for (var n = Math.ceil((b0 - half - r.epoch_bjd_tdb) / P); ; n++) {
@@ -19,16 +22,17 @@
         if (t > b1) break;
         var sig = Math.sqrt(se * se + n * n * sp * sp);
         if (t + half + sig < b0) continue;
-        out.push({ r: r, n: n, t: t, sig: sig, half: half });
+        out.push({ r: r, n: n, t: t, sig: sig, half: half, known: known });
       }
     });
-    out.sort(function (a, b) { return a.t - b.t; });
+    out.forEach(function (e) { e.ms = bjdToMs(e.t, e.r); });
+    out.sort(function (a, b) { return a.ms - b.ms; });
     return out;
   }
 
   function pad(x) { return (x < 10 ? "0" : "") + x; }
   function fmtTime(ms, local) {
-    var d = new Date(ms);
+    var d = new Date(Math.round(ms / 60000) * 60000);  // nearest minute (not truncated)
     if (local) return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
     return d.toISOString().slice(0, 16).replace("T", " ");
   }
@@ -70,7 +74,7 @@
     var only = single();
     LIST = predict(days).filter(function (e) {
       if (only) return only.indexOf(e.r) >= 0;
-      return tiers.indexOf(e.r.tier) >= 0 && e.sig <= maxSig && (e.r.tmag == null || e.r.tmag <= tmag) && (!q || String(e.r.tic).indexOf(q) >= 0);
+      return tiers.indexOf(e.r.tier) >= 0 && (e.known ? e.sig <= maxSig : maxSig === Infinity) && (e.r.tmag == null || e.r.tmag <= tmag) && (!q || String(e.r.tic).indexOf(q) >= 0);
     });
     $("t-single").hidden = !only;
     if (only) $("t-single").innerHTML = "Showing only TIC " + only[0].tic + (only.length === 1 ? " at " + only[0].period_d.toFixed(4) + " days" : "") +
@@ -78,12 +82,13 @@
     var stars = {};
     LIST.forEach(function (e) { stars[e.r.id] = 1; });
     $("t-count").textContent = LIST.length + " predicted transits of " + Object.keys(stars).length + " signals in the next " +
-      (days === 1 ? "24 hours" : days + " days") + ", from " + fmtTime(now, local) + (local ? " local time" : " UTC") + ".";
-    var zone = local ? "local" : "UTC";
-    document.querySelector("#t-table thead th").textContent = "Mid-transit (" + zone + ")";
+      (days === 1 ? "24 hours" : days + " days") + ", from " + fmtTime(now, local) + (local ? " local time" : " UTC") + ". Times are geocentric.";
+    var zone = local ? "local time (geocentric)" : "UTC (geocentric)";
+    document.querySelector("#t-table thead th").textContent = "Mid-transit, " + zone;
     var rows = LIST.slice(0, limit).map(function (e) {
-      var mid = bjdToMs(e.t), w0 = bjdToMs(e.t - e.half - e.sig), w1 = bjdToMs(e.t + e.half + e.sig), r = e.r;
-      return "<tr><td class=\"when\">" + fmtTime(mid, local) + '</td><td class="num">' + fmtSig(e.sig) + "</td><td>" + fmtIn(w0 - now) +
+      var r = e.r, mid = e.ms, w0 = bjdToMs(e.t - e.half - e.sig, r), w1 = bjdToMs(e.t + e.half + e.sig, r);
+      var sigCell = e.known ? fmtSig(e.sig) : '<span class="muted" title="no ephemeris uncertainty in the table for this signal">unknown</span>';
+      return "<tr><td class=\"when\">" + fmtTime(mid, local) + '</td><td class="num">' + sigCell + "</td><td>" + fmtIn(w0 - now) +
         '</td><td class="col-opt">' + fmtShort(w0, local) + " – " + fmtShort(w1, local) + "</td>" +
         '<td><a href="candidates.html#' + r.id + '">TIC ' + r.tic + "</a></td>" +
         '<td><span class="tier tier-' + r.tier + '">' + r.tier + "</span></td>" +

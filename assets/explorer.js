@@ -88,8 +88,16 @@
       '<td class="num col-opt">' + (r.fpp == null ? "–" : (r.fpp < 0.01 ? r.fpp.toFixed(4) : r.fpp.toFixed(3)) + (r.fpp_with_imaging ? "*" : "")) + "</td>" +
       '<td class="num col-opt">' + TPC.fmt(r.distance_pc, 1) + "</td>" +
       '<td class="num col-opt">' + TPC.fmt(r.tmag, 2) + "</td>" +
-      "<td>" + (r.first_report ? '<span class="badge badge-first">new</span>' : '<span class="muted small">previously reported</span>') + "</td></tr>" +
+      "<td>" + noveltyHtml(r) + "</td></tr>" +
       (o ? detailHtml(r) : "");
+  }
+
+  // new, new* (new, but already a SPOC TCE never promoted to a TOI or CTOI) or previously reported
+  var NEW_STAR = "new*: flagged by the TESS mission pipeline as a threshold-crossing event (TCE) but never promoted to a TOI or CTOI.";
+  function noveltyHtml(r) {
+    if (!r.first_report) return '<span class="muted small">previously reported</span>';
+    if (r.novelty === "new*") return '<span class="badge badge-first" title="' + TPC.esc(NEW_STAR + " SPOC TCE " + r.spoc_tce) + '">new*</span>';
+    return '<span class="badge badge-first">new</span>';
   }
 
   function kv(label, value) { return "<div><dt>" + label + "</dt><dd>" + value + "</dd></div>"; }
@@ -121,9 +129,10 @@
     if (eu && eu.other) euText += "; also lists " + TPC.esc(eu.other);
     var facts = [
       kv("Strong criteria missed", TPC.esc(failed)),
-      kv("Novelty", r.first_report ? '<span class="badge badge-first">new</span>' : "previously reported"),
+      kv("Novelty", noveltyHtml(r) + (r.novelty === "new*" ? ' <span class="small muted">' + TPC.esc(NEW_STAR) + "</span>" : "")),
       kv("First listed by", r.previously_listed ? TPC.esc(r.previously_listed) : "–"),
       kv("Known TOI on this star", r.known_toi_on_star ? TPC.esc(r.known_toi_on_star) : "none"),
+      kv("SPOC TCE", r.spoc_tce ? '<span class="badge badge-tce">SPOC TCE</span> ' + TPC.esc(r.spoc_tce) + " (public MAST SPOC threshold-crossing event; not a TOI)" : "none matched"),
       kv("eumemic/exoplanets", euText + ' (<a href="comparison.html">comparison</a>)'),
       kv("Raw SAP check", TPC.esc(r.raw_sap_check || "–"))
     ].join("");
@@ -168,7 +177,8 @@
     shown.forEach(function (r) { if (open[r.id]) fillPlots(r); });
     syncQuick();
     $("row-count").textContent = "Showing " + shown.length + " of " + ROWS.length + " signals" +
-      (shown.length ? " (" + shown.filter(function (r) { return r.tier === "strong"; }).length + " strong, " + shown.filter(function (r) { return r.first_report; }).length + " new)" : "") + ".";
+      (shown.length ? " (" + shown.filter(function (r) { return r.tier === "strong"; }).length + " strong, " + shown.filter(function (r) { return r.first_report; }).length + " new" +
+        (function (k) { return k ? ", " + k + " of them new*" : ""; })(shown.filter(function (r) { return r.novelty === "new*"; }).length) + ")" : "") + ".";
     document.querySelectorAll("#explorer thead th[data-key]").forEach(function (th) {
       th.setAttribute("aria-sort", th.getAttribute("data-key") === sort.key ? (sort.dir > 0 ? "ascending" : "descending") : "none");
     });
