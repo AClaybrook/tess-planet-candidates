@@ -1,7 +1,8 @@
 /* Overrides for the copy of these pages on the personal website (src/standalone/exoplanet-discovery/).
-   The site's [project]/[page].html route injects its masthead and its palette for --bg, --surface, --ink,
-   --rule and friends; this file adds its accent, its fixed sub-navigation bar (.barwrap/.bar) and drops the
-   survey site's own header. Dark is the site's default, as on its other standalone pages. */
+   The site's [project]/[page].html route wraps each page with its masthead, a Pages menu built from the
+   project's deepDives, its fonts and its palette for --bg, --surface, --ink, --rule and friends, and hides
+   .barwrap. This file adds the site's accent and the .barwrap/.bar sub-navigation, which shows only when a
+   page is opened unwrapped. Dark is the site's default, as on its other standalone pages. */
 :root, :root:not([data-theme="light"]) {
   --accent: #ff8243; --accent-ink: #14100c; --accent-wash: rgba(255, 130, 67, .12);
   --strong: #ff9a62; --strong-wash: rgba(255, 130, 67, .12);
@@ -13,7 +14,7 @@
   --rule-strong: rgba(224, 234, 252, .22); --shadow: none;
   --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --header-h: 104px;
+  --header-h: 60px;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
@@ -42,4 +43,5 @@ main { padding-top: 24px; }
 @media (max-width: 1212px) { .draft-banner { margin-inline: 16px; } }
 .site-footer { background: transparent; }
 .figure img, .doc-figure img { background: #fff; }
-@media (min-width: 1080px) { .doc-toc { top: 124px; max-height: calc(100vh - 144px); } }
+html { scroll-padding-top: 0; }
+@media (min-width: 1080px) { .doc-toc { top: 92px; max-height: calc(100vh - 110px); } }
