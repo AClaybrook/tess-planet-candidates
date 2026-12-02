@@ -1,5 +1,6 @@
 name: Publish site to GitHub Pages
 
+# The pages are generated elsewhere and committed as built HTML; this deploys the repository as it is.
 on:
   push:
     branches: [main]
@@ -15,26 +16,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Build the site from the tables
-        run: bash site/build.sh
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
       - id: deployment
         uses: actions/deploy-pages@v4
