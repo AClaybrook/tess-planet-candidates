@@ -1,6 +1,6 @@
 /* TESS K and M dwarf survey: one stylesheet for every page. Light first, with a dark theme from the
-   system setting or the header toggle. Token names (--bg, --surface, --ink, --rule, ...) follow the
-   personal website's standalone pages so that its theme layer can restyle them. */
+   system setting or the header toggle. Colours, fonts and spacing are set only through the tokens
+   (--bg, --surface, --ink, --rule, ...), so a page can be restyled by overriding them. */
 :root {
   --bg: #f8fafd;
   --surface: #ffffff;

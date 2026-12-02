@@ -3,7 +3,7 @@
   "use strict";
   var TPC = (window.TPC = window.TPC || {});
 
-  // ---------- theme (the personal website supplies its own toggle; this one exists only on the survey site)
+  // ---------- theme toggle (only on pages whose header has the #theme-toggle button)
   var btn = document.getElementById("theme-toggle");
   if (btn) {
     btn.addEventListener("click", function () {
