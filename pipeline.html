@@ -10,7 +10,10 @@
 <meta property="og:description" content="How the survey finds and vets transit signals: the pipeline stages, the checks, the tier rules and the methods text of the note.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
+<script>(function(){try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="pipeline">
@@ -35,10 +38,9 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><strong>Draft — in active development.</strong> version 2 (1 December 2026). These are planet <em>candidates</em>, not confirmed planets; numbers will change as the survey continues.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Live list as of 2 December 2026:</span> the current candidates, updated as the survey continues; the citable snapshot is version 2 (<a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a>). These are planet <em>candidates</em>, not confirmed planets.</div></div>
 <main id="main" class="container">
   <header class="page-head">
-    <p class="eyebrow">Method</p>
     <h1 id="page-title">Pipeline and vetting</h1>
     <p class="lede">Each star's light curves go through nine stages, from the transit search to the check for earlier reports. A signal is kept only if it survives every stage up to round two; the tier then records how much evidence it has. The counts below come from <code>REJECTION.md</code> and <code>candidates.csv</code>; the method itself is the note's, reproduced further down.</p>
   </header>
@@ -115,8 +117,8 @@
           <h3>Tiers</h3>
           <p>A signal is <span class="tier tier-strong">strong</span> only if it meets all six criteria below; otherwise it is a <span class="tier tier-candidate">candidate</span>. A criterion with no measurement counts as missed, so no signal is strong by default.</p>
           <div class="tier-split" role="group" aria-label="Tier outcome">
-            <div class="tier-box tier-box-strong"><span class="tier-box-n">54</span><span>strong: all six criteria met</span></div>
-            <div class="tier-box tier-box-cand"><span class="tier-box-n">153</span><span>candidate: at least one missed</span></div>
+            <div class="tier-box tier-box-strong"><span class="tier-box-n">64</span><span>strong: all six criteria met</span></div>
+            <div class="tier-box tier-box-cand"><span class="tier-box-n">161</span><span>candidate: at least one missed</span></div>
           </div>
         </div>
       </li>
@@ -133,8 +135,8 @@
           <h3>Novelty</h3>
           <p>Every signal is looked up, by host star and period (within 1%, or half or double), in catalogues, archives, papers and public candidate lists. A signal listed earlier is credited to that listing and counted as previously reported; the rest are new.</p>
           <div class="tier-split" role="group" aria-label="Novelty outcome">
-            <div class="tier-box tier-box-first"><span class="tier-box-n">136</span><span>new</span></div>
-            <div class="tier-box"><span class="tier-box-n">71</span><span>previously reported (independent recoveries)</span></div>
+            <div class="tier-box tier-box-first"><span class="tier-box-n">139</span><span>new</span></div>
+            <div class="tier-box"><span class="tier-box-n">86</span><span>previously reported (independent recoveries)</span></div>
           </div>
         </div>
       </li>
@@ -143,19 +145,19 @@
 
   <section class="section" aria-labelledby="h-checks">
     <h2 id="h-checks">Checks and tier rules</h2>
-    <p>The six criteria of the strong tier are the first six rows. The flipped-light-curve and TLS checks are round-two requirements that every released signal with data has passed; the raw-flux comparison is a warning only. Counting a criterion with no data as missed, 37 miss 1, 54 miss 2, 43 miss 3, 18 miss 4, 1 miss 5 of the six strong criteria among the candidates. The explorer shows the same checks for each signal.</p>
+    <p>The six criteria of the strong tier are the first six rows. The flipped-light-curve and TLS checks are round-two requirements that every released signal with data has passed; the raw-flux comparison is a warning only. Counting a criterion with no data as missed, 46 miss 1, 55 miss 2, 43 miss 3, 16 miss 4, 1 miss 5 of the six strong criteria among the candidates. The explorer shows the same checks for each signal.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Check results">
 <table class="data-table"><caption>Check results for every released signal, counted from the <code>check_*</code> columns of <code>candidates.csv</code></caption>
 <thead><tr><th scope="col">Check</th><th scope="col">Requirement</th><th scope="col">Sets tier</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Fail</th><th scope="col" class="num">Caution</th><th scope="col" class="num">No data</th></tr></thead><tbody>
-<tr><th scope="row">Radius</th><td>radius at most 4 Earth radii</td><td>yes</td><td class="num">199</td><td class="num">6</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">S/N</th><td>signal-to-noise ratio at least 9.5</td><td>yes</td><td class="num">90</td><td class="num">115</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">FPP</th><td>TRICERATOPS false-positive probability at most 0.1</td><td>yes</td><td class="num">138</td><td class="num">60</td><td class="num">0</td><td class="num">9</td></tr>
-<tr><th scope="row">Pixels</th><td>pixel fit puts the dip on the target (target pixel S/N at least 6, no better-fitting neighbour, no unresolved contaminant)</td><td>yes</td><td class="num">97</td><td class="num">108</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">Sectors</th><td>per-sector depths agree (chi-square p at least 0.05)</td><td>yes</td><td class="num">179</td><td class="num">23</td><td class="num">0</td><td class="num">5</td></tr>
-<tr><th scope="row">Gaia</th><td>no sign of a binary host in Gaia DR3 (RUWE at most 1.4, no orbit solution)</td><td>yes</td><td class="num">178</td><td class="num">27</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">Flipped</th><td>the star's inverted light curve shows no comparable signal (round two)</td><td>no</td><td class="num">205</td><td class="num">0</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">TLS</th><td>an independent Transit Least Squares search finds the same period (round two)</td><td>no</td><td class="num">205</td><td class="num">0</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">Raw SAP</th><td>the dip is present in raw (SAP) as well as corrected (PDCSAP) flux; reported, does not set the tier</td><td>no</td><td class="num">126</td><td class="num">5</td><td class="num">36</td><td class="num">40</td></tr>
+<tr><th scope="row">Radius</th><td>radius at most 4 Earth radii</td><td>yes</td><td class="num">217</td><td class="num">6</td><td class="num">0</td><td class="num">2</td></tr>
+<tr><th scope="row">S/N</th><td>signal-to-noise ratio at least 9.5</td><td>yes</td><td class="num">108</td><td class="num">117</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th scope="row">FPP</th><td>TRICERATOPS false-positive probability at most 0.1</td><td>yes</td><td class="num">157</td><td class="num">61</td><td class="num">0</td><td class="num">7</td></tr>
+<tr><th scope="row">Pixels</th><td>pixel fit puts the dip on the target (target pixel S/N at least 6, no better-fitting neighbour, no unresolved contaminant)</td><td>yes</td><td class="num">113</td><td class="num">112</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th scope="row">Sectors</th><td>per-sector depths agree (chi-square p at least 0.05)</td><td>yes</td><td class="num">198</td><td class="num">25</td><td class="num">0</td><td class="num">2</td></tr>
+<tr><th scope="row">Gaia</th><td>no sign of a binary host in Gaia DR3 (RUWE at most 1.4, no orbit solution)</td><td>yes</td><td class="num">196</td><td class="num">27</td><td class="num">0</td><td class="num">2</td></tr>
+<tr><th scope="row">Flipped</th><td>the star's inverted light curve shows no comparable signal (round two)</td><td>no</td><td class="num">225</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th scope="row">TLS</th><td>an independent Transit Least Squares search finds the same period (round two)</td><td>no</td><td class="num">224</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th scope="row">Raw SAP</th><td>the dip is present in raw (SAP) as well as corrected (PDCSAP) flux; reported, does not set the tier</td><td>no</td><td class="num">126</td><td class="num">5</td><td class="num">36</td><td class="num">58</td></tr>
 </tbody></table></div>
   </section>
 
@@ -315,8 +317,10 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Pages generated on 2 December 2026 from the release tables; pages and data are in <a href="https://github.com/AClaybrook/tess-planet-candidates">the public repository</a>. Cite the Zenodo record: <a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
-    <p class="small">This research uses data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute, and the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program.</p>
+    <div class="footer-meta">
+      <p>Pages generated on 2 December 2026 from the release tables; pages and data are in <a href="https://github.com/AClaybrook/tess-planet-candidates">the public repository</a>. Cite the Zenodo record: <a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
+    </div>
+    <p class="footer-ack">This research uses data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute, and the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program.</p>
   </div>
 </footer>
 <script src="assets/common.js" defer></script>

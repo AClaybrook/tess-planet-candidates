@@ -10,7 +10,10 @@
 <meta property="og:description" content="Search, filter and sort every candidate signal of the TESS K and M dwarf survey, with a dossier and folded light curve for each.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
+<script>(function(){try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();</script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="candidates">
@@ -35,32 +38,27 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><strong>Draft — in active development.</strong> version 2 (1 December 2026). These are planet <em>candidates</em>, not confirmed planets; numbers will change as the survey continues.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Live list as of 2 December 2026:</span> the current candidates, updated as the survey continues; the citable snapshot is version 2 (<a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a>). These are planet <em>candidates</em>, not confirmed planets.</div></div>
 <main id="main" class="container">
   <header class="page-head">
-    <p class="eyebrow">Results</p>
     <h1 id="page-title">Candidate explorer</h1>
-    <p class="lede">All <span data-stat="n_signals">207</span> signals of the release. Open a row for its dossier: parameters with uncertainties, every check, earlier listings and the folded light curve. Each signal has a permanent link, and so does each quick filter (for example <a href="#new">#new</a>).</p>
+    <p class="lede">All <span data-stat="n_signals">225</span> signals of the release. Open any row for its full dossier, parameters with uncertainties, vetting checks, earlier listings and folded light curve, or link directly to a preset such as <a href="#new">#new</a>. Every signal passed automated and pixel-level vetting, but TESS data alone cannot rule out all false-positive scenarios; none is a validated or confirmed planet.</p>
   </header>
-
-  <div class="callout callout-warn" role="note">
-    <strong>Candidates, not confirmed planets.</strong> Every signal here passed automated and pixel-level vetting, but TESS data alone cannot rule out every false-positive scenario. None is a validated or confirmed planet; "strong" means a vetted candidate with more evidence so far.
-  </div>
 
   <section class="legend" aria-labelledby="h-legend">
     <h2 id="h-legend" class="legend-title">Tiers</h2>
     <dl class="legend-list">
       <div><dt><span class="tier tier-strong">strong</span></dt><dd>Meets all six criteria: radius ≤ 4 R⊕, S/N ≥ 9.5, FPP ≤ 0.1, dip on the target in the pixel fit, per-sector depths agree, no sign of a binary host in Gaia.</dd></div>
       <div><dt><span class="tier tier-candidate">candidate</span></dt><dd>Passed round two but misses at least one strong criterion, or has no measurement for it.</dd></div>
-      <div><dt><span class="badge badge-first">new</span></dt><dd>Not reported before: not listed in any catalogue, archive, paper or public list searched as of 1 December 2026. Other signals are marked <span class="muted">previously reported</span>, and their dossier names and credits the first listing.</dd></div>
+      <div><dt><span class="badge badge-first">new</span></dt><dd>Not reported before: not listed in any catalogue, archive, paper or public list searched as of 2 December 2026. Other signals are marked <span class="muted">previously reported</span>, and their dossier names and credits the first listing.</dd></div>
     </dl>
   </section>
 
   <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
-    <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n">207</span></button>
-    <button type="button" class="qf qf-new" data-preset="new" aria-pressed="false">New <span class="qf-n">136</span></button>
-    <button type="button" class="qf" data-preset="strong" aria-pressed="false">Strong <span class="qf-n">54</span></button>
-    <button type="button" class="qf qf-new" data-preset="new-strong" aria-pressed="false">New + strong <span class="qf-n">16</span></button>
+    <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n">225</span></button>
+    <button type="button" class="qf qf-new" data-preset="new" aria-pressed="false">New <span class="qf-n">139 (8 new*)</span></button>
+    <button type="button" class="qf" data-preset="strong" aria-pressed="false">Strong <span class="qf-n">64</span></button>
+    <button type="button" class="qf qf-new" data-preset="new-strong" aria-pressed="false">New + strong <span class="qf-n">18 (1 new*)</span></button>
   </div>
 
   <form class="filters" id="filters" aria-labelledby="h-filters" onsubmit="return false">
@@ -124,13 +122,16 @@
       <tbody id="explorer-body"><tr><td colspan="10" class="muted">Loading the candidate table…</td></tr></tbody>
     </table>
   </div>
-  <p class="small muted">Default order: tier, then rank (rough evidence order within the release). Full table: <a href="data/candidates.csv">candidates.csv</a>. Light-curve panels exist for <span data-stat="n_with_plots">205</span> of the <span data-stat="n_signals">207</span> signals; the others were vetted in a separate sibling search and have no panel yet.</p>
+  <p class="small muted">Default order: tier, then rank (rough evidence order within the release). Full table: <a href="data/candidates.csv">candidates.csv</a>. Light-curve panels exist for <span data-stat="n_with_plots">222</span> of the <span data-stat="n_signals">225</span> signals; the others were vetted in a separate sibling search and have no panel yet.</p>
+  <p class="small muted" id="new-star-note">new*: flagged by the TESS mission pipeline as a threshold-crossing event (TCE) but never promoted to a TOI or CTOI.</p>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Pages generated on 2 December 2026 from the release tables; pages and data are in <a href="https://github.com/AClaybrook/tess-planet-candidates">the public repository</a>. Cite the Zenodo record: <a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
-    <p class="small">This research uses data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute, and the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program.</p>
+    <div class="footer-meta">
+      <p>Pages generated on 2 December 2026 from the release tables; pages and data are in <a href="https://github.com/AClaybrook/tess-planet-candidates">the public repository</a>. Cite the Zenodo record: <a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
+    </div>
+    <p class="footer-ack">This research uses data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute, and the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program.</p>
   </div>
 </footer>
 <script src="assets/common.js" defer></script>
