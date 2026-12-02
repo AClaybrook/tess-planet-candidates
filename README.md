@@ -4,7 +4,7 @@ Small transiting-planet candidates from an independent search of public NASA TES
 nearby K and M dwarfs: 207 candidate signals on 196 stars in version 2 (1 December 2026), 136 of them new.
 These are **candidates, not confirmed planets**.
 
-- Website: https://aclaybrook.github.io/tess-planet-candidates/ (candidate explorer, pipeline, upcoming transits, full note)
+- Website: https://aclaybrook.github.io/tess-planet-candidates/ (overview, candidate explorer, strong-signal transit times, methods)
 - Candidate table: [`data/candidates.csv`](data/candidates.csv); the note as PDF: [`files/candidates_note.pdf`](files/candidates_note.pdf)
 - Citable record, version 2: [doi:10.5281/zenodo.24733521](https://doi.org/10.5281/zenodo.24733521);
   all versions (concept DOI): [doi:10.5281/zenodo.24680207](https://doi.org/10.5281/zenodo.24680207)

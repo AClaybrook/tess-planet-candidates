@@ -558,6 +558,7 @@ td.small { font-size: var(--text-xs); color: var(--ink-2); min-width: 16ch; }
 .badge-first { color: var(--first); background: var(--first-wash); }
 /* a public MAST SPOC TCE matches the signal (dossier only; a new signal that is a TCE is shown as new*) */
 .badge-tce { color: var(--ink-3); background: transparent; border: 1px solid var(--rule-strong); padding: 1px 7px; }
+.badge-method { margin-left: 6px; font-size: 0.85em; white-space: nowrap; }
 
 .legend {
   border-top: 1px solid var(--rule);
