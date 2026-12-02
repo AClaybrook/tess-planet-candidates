@@ -3,7 +3,7 @@
   "use strict";
   var TPC = (window.TPC = window.TPC || {});
 
-  // ---------- theme (the personal website supplies its own toggle; this one exists only on the survey site)
+  // ---------- theme toggle (only on pages whose header has the #theme-toggle button)
   var btn = document.getElementById("theme-toggle");
   if (btn) {
     btn.addEventListener("click", function () {
@@ -27,6 +27,8 @@
     var el = document.getElementById("data-" + name);
     if (el) {
       cache[name] = Promise.resolve(JSON.parse(el.textContent));
+    } else if (name === "summary") {
+      cache[name] = TPC.data("candidates").then(function (d) { return d.summary; });
     } else {
       cache[name] = fetch("data/" + name + ".json").then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status + " for data/" + name + ".json");
@@ -36,15 +38,23 @@
     return cache[name];
   };
 
-  var sigCache = {};
+  var sigBundle = null, sigCache = {};
   TPC.signal = function (key) {
-    if (!sigCache[key]) {
-      sigCache[key] = fetch("data/signals/" + key + ".json").then(function (r) {
+    if (sigCache[key]) return sigCache[key];
+    if (!sigBundle) {
+      sigBundle = fetch("data/signals.json").then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).catch(function () { return null; });
+    }
+    sigCache[key] = sigBundle.then(function (all) {
+      if (all && all[key]) return all[key];
+      return fetch("data/signals/" + key + ".json").then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       });
-      sigCache[key].catch(function () { delete sigCache[key]; });
-    }
+    });
+    sigCache[key].catch(function () { delete sigCache[key]; });
     return sigCache[key];
   };
 
@@ -56,7 +66,9 @@
   TPC.candidates = function () {
     return TPC.data("candidates").then(function (d) {
       return d.rows.map(function (row, i) {
-        var o = { raw: row, id: d.id[i], key: d.id[i].replace(/^tic-/, "").replace(/-(?=[\d.]+$)/, "_"), plot: d.plot[i], eumemic: d.eumemic[i] };
+        var cxy = d.coords && d.coords[i];
+        var o = { raw: row, id: d.id[i], key: d.id[i].replace(/^tic-/, "").replace(/-(?=[\d.]+$)/, "_"), plot: d.plot[i], eumemic: d.eumemic[i],
+          ra_deg: cxy ? cxy[0] : null, dec_deg: cxy ? cxy[1] : null };
         d.columns.forEach(function (c, j) {
           var v = row[j];
           if (NUMERIC.indexOf(c) >= 0) { var x = v === "" ? null : Number(v); o[c] = x === null || isNaN(x) ? null : x; }

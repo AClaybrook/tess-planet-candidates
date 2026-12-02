@@ -16,30 +16,35 @@
 
   function val(id) { var v = $(id).value.trim(); return v === "" ? null : Number(v); }
   function state() {
+    var euBox = $("f-eumemic");
     return {
       q: $("f-q").value.replace(/\D/g, ""),
       tiers: Array.prototype.filter.call(document.querySelectorAll('input[name="tier"]'), function (c) { return c.checked; }).map(function (c) { return c.value; }),
       pmin: val("f-pmin"), pmax: val("f-pmax"), rmin: val("f-rmin"), rmax: val("f-rmax"), dmin: val("f-dmin"), dmax: val("f-dmax"),
-      first: $("f-first").checked
+      first: $("f-first").checked,
+      eumemic: !!(euBox && euBox.checked)
     };
   }
-  // quick filters: each sets the tier boxes and "new only"; the one matching the form is pressed
+  // quick filters: each sets the tier boxes, "new only", and "listed in eumemic"; the one matching the form is pressed
   var PRESETS = {
-    all: { tiers: ["candidate", "strong"], first: false },
-    "new": { tiers: ["candidate", "strong"], first: true },
-    strong: { tiers: ["strong"], first: false },
-    "new-strong": { tiers: ["strong"], first: true }
+    all: { tiers: ["candidate", "strong"], first: false, eumemic: false },
+    "new": { tiers: ["candidate", "strong"], first: true, eumemic: false },
+    strong: { tiers: ["strong"], first: false, eumemic: false },
+    "new-strong": { tiers: ["strong"], first: true, eumemic: false },
+    eumemic: { tiers: ["candidate", "strong"], first: false, eumemic: true }
   };
   var qfButtons = document.querySelectorAll("#quick-filters [data-preset]");
   function currentPreset() {
     var s = state(), t = s.tiers.slice().sort().join(",");
-    for (var k in PRESETS) if (PRESETS[k].tiers.join(",") === t && PRESETS[k].first === s.first) return k;
+    for (var k in PRESETS) if (PRESETS[k].tiers.join(",") === t && PRESETS[k].first === s.first && PRESETS[k].eumemic === s.eumemic) return k;
     return null;
   }
   function applyPreset(k) {
     var p = PRESETS[k];
     document.querySelectorAll('input[name="tier"]').forEach(function (c) { c.checked = p.tiers.indexOf(c.value) >= 0; });
     $("f-first").checked = p.first;
+    var euBox = $("f-eumemic");
+    if (euBox) euBox.checked = !!p.eumemic;
   }
   function syncQuick() {
     var k = currentPreset();
@@ -62,7 +67,7 @@
   function passes(r, s) {
     return (!s.q || String(r.tic).indexOf(s.q) >= 0) && s.tiers.indexOf(r.tier) >= 0 &&
       inRange(r.period_d, s.pmin, s.pmax) && inRange(r.radius_earth, s.rmin, s.rmax) && inRange(r.distance_pc, s.dmin, s.dmax) &&
-      (!s.first || r.first_report);
+      (!s.first || r.first_report) && (!s.eumemic || !!(r.eumemic && r.eumemic.listed));
   }
   function cmp(a, b) {
     var k = sort.key, x, y;
@@ -80,7 +85,7 @@
     return '<tr class="sig' + (o ? " is-open" : "") + '" id="' + r.id + '">' +
       '<th scope="row"><button type="button" class="expander" aria-expanded="' + o + '" aria-controls="d-' + r.id + '" data-id="' + r.id + '">' +
       '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>TIC ' + r.tic + "</button></th>" +
-      '<td><span class="tier tier-' + r.tier + '">' + r.tier + "</span></td>" +
+      '<td><span class="tier tier-' + r.tier + '">' + r.tier + "</span>" + methodBadge(r) + "</td>" +
       '<td class="num">' + TPC.fmt(r.period_d, 4) + "</td>" +
       '<td class="num">' + TPC.fmt(r.radius_earth, 2) + "</td>" +
       '<td class="num col-opt">' + TPC.fmtInt(r.depth_ppm) + "</td>" +
@@ -100,7 +105,16 @@
     return '<span class="badge badge-first">new</span>';
   }
 
+  // waves searched with a different method than the semicoherent search of waves 1-16 (wave 17: stack-slide)
+  var STACK_NOTE = "Found by the wave 17 stack-slide search (phase-coherent stack-slide box least squares, empirical flux errors, " +
+    "rotational pre-whitening, P/2 and P/3 alias resolution), a different method from the semicoherent search of waves 1–16.";
+  function isStack(r) { return /^stack-slide/.test(r.search_method || ""); }
+  function methodBadge(r) {
+    return isStack(r) ? ' <span class="badge badge-tce badge-method" title="' + TPC.esc(STACK_NOTE) + '">stack-slide</span>' : "";
+  }
+
   function kv(label, value) { return "<div><dt>" + label + "</dt><dd>" + value + "</dd></div>"; }
+  function has(col) { return COLUMNS.indexOf(col) >= 0; }
   function detailHtml(r) {
     var p = [
       kv("Period", TPC.pm(r.period_d, r.period_err_d, " d")),
@@ -129,11 +143,14 @@
     if (eu && eu.other) euText += "; also lists " + TPC.esc(eu.other);
     var facts = [
       kv("Strong criteria missed", TPC.esc(failed)),
+      // search method and SPOC TCE match are columns of the live list only; a frozen release without them shows neither row
+      has("search_method") ? kv("Search", r.search_method ? (isStack(r) ? '<span class="badge badge-tce badge-method">stack-slide</span> wave 17 <span class="small muted">' +
+        TPC.esc(STACK_NOTE) + ' (<a href="pipeline.html#st-search">Methods</a>)</span>' : "semicoherent box search (waves 1–16)") : "–") : "",
       kv("Novelty", noveltyHtml(r) + (r.novelty === "new*" ? ' <span class="small muted">' + TPC.esc(NEW_STAR) + "</span>" : "")),
       kv("First listed by", r.previously_listed ? TPC.esc(r.previously_listed) : "–"),
       kv("Known TOI on this star", r.known_toi_on_star ? TPC.esc(r.known_toi_on_star) : "none"),
-      kv("SPOC TCE", r.spoc_tce ? '<span class="badge badge-tce">SPOC TCE</span> ' + TPC.esc(r.spoc_tce) + " (public MAST SPOC threshold-crossing event; not a TOI)" : "none matched"),
-      kv("eumemic/exoplanets", euText + ' (<a href="comparison.html">comparison</a>)'),
+      has("spoc_tce") ? kv("SPOC TCE", r.spoc_tce ? '<span class="badge badge-tce">SPOC TCE</span> ' + TPC.esc(r.spoc_tce) + " (public MAST SPOC threshold-crossing event; not a TOI)" : "none matched") : "",
+      kv("eumemic/exoplanets", euText + ' (<a href="pipeline.html#comparison">summary</a>)'),
       kv("Raw SAP check", TPC.esc(r.raw_sap_check || "–"))
     ].join("");
     var url = location.href.split("#")[0] + "#" + r.id;
@@ -143,7 +160,7 @@
       '<h3>Status</h3><dl class="facts">' + facts + "</dl>" +
       '<p class="why" data-why></p>' +
       '<div class="dossier-links"><a href="#' + r.id + '" data-copy="' + TPC.esc(url) + '">Permalink</a>' +
-      '<a href="transits.html#' + r.id + '">Upcoming transits</a>' +
+      (r.tier === "strong" ? '<a href="transits.html#' + r.id + '">Strong transits</a>' : "") +
       '<a href="https://exofop.ipac.caltech.edu/tess/target.php?id=' + r.tic + '" rel="noopener">ExoFOP target page</a></div></section>' +
       '<section aria-label="Light curve"><h3>Folded light curve</h3><div class="plots" data-plots="' + r.id + '">' +
       (r.plot ? '<div class="plot-loading">Loading light curve…</div>' : '<p class="muted small">No light-curve panel for this signal yet: it was vetted in the separate sibling search.</p>') +
