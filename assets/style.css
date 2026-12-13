@@ -1,4 +1,4 @@
-/* TESS K and M dwarf survey: one stylesheet for every page. Light first, with a dark theme from the
+/* TESS Nearby-Star Transit Survey: one stylesheet for every page. Light first, with a dark theme from the
    system setting or the header toggle. Colours, fonts and spacing are set only through the tokens
    (--bg, --surface, --ink, --rule, ...), so a page can be restyled by overriding them. */
 :root {
@@ -17,20 +17,20 @@
   --accent-hover: #16489c;
   --accent-ink: #ffffff;
   --accent-wash: #e8f0fd;
-  --strong: #1d5bbf;
-  --strong-wash: #e8f0fd;
+  --strong: #15803d;
+  --strong-wash: #e6f6ec;
   --cand: #475569;
   --cand-wash: #edf1f7;
-  --first: #0d7452;
-  --first-wash: #e2f5ee;
-  --pass: #117843;
+  --first: #0f766e;
+  --first-wash: #e6f7f5;
+  --pass: #15803d;
   --fail: #b42318;
-  --caution: #9a5b00;
+  --caution: #b45309;
   --nodata: #64748b;
   --warn-wash: #fdf8ec;
   --warn-rule: #e6d19c;
-  --plot-pt: #0f172a;
-  --plot-model: #d9480f;
+  --plot-pt: #1e3a5f;
+  --plot-model: #15803d;
   --plot-ref: #1d5bbf;
   --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -62,20 +62,20 @@
     --accent-hover: #8cb7ff;
     --accent-ink: #09111f;
     --accent-wash: #182947;
-    --strong: #6ea4ff;
-    --strong-wash: #182947;
+    --strong: #4ade80;
+    --strong-wash: #112d1d;
     --cand: #aeb9cb;
     --cand-wash: #1c2536;
-    --first: #4cc79a;
-    --first-wash: #122f28;
-    --pass: #4cc38a;
+    --first: #5eead4;
+    --first-wash: #102d2a;
+    --pass: #4ade80;
     --fail: #f2766b;
-    --caution: #e5b45a;
+    --caution: #fbbf24;
     --nodata: #8a99b2;
     --warn-wash: #272013;
     --warn-rule: #5f4a21;
     --plot-pt: #ecf1f8;
-    --plot-model: #ff8a4c;
+    --plot-model: #4ade80;
     --plot-ref: #6ea4ff;
     --shadow: 0 1px 3px rgba(0, 0, 0, .28);
     color-scheme: dark;
@@ -97,20 +97,20 @@
   --accent-hover: #8cb7ff;
   --accent-ink: #09111f;
   --accent-wash: #182947;
-  --strong: #6ea4ff;
-  --strong-wash: #182947;
+  --strong: #4ade80;
+  --strong-wash: #112d1d;
   --cand: #aeb9cb;
   --cand-wash: #1c2536;
-  --first: #4cc79a;
-  --first-wash: #122f28;
-  --pass: #4cc38a;
+  --first: #5eead4;
+  --first-wash: #102d2a;
+  --pass: #4ade80;
   --fail: #f2766b;
-  --caution: #e5b45a;
+  --caution: #fbbf24;
   --nodata: #8a99b2;
   --warn-wash: #272013;
   --warn-rule: #5f4a21;
   --plot-pt: #ecf1f8;
-  --plot-model: #ff8a4c;
+  --plot-model: #4ade80;
   --plot-ref: #6ea4ff;
   --shadow: 0 1px 3px rgba(0, 0, 0, .28);
   color-scheme: dark;
@@ -967,6 +967,31 @@ tr.detail > td { padding: 0; background: var(--surface-2); }
 .ck-c { color: var(--caution); }
 .ck-gap { display: inline-block; width: 6px; }
 .paper .doc-table td:nth-child(9) { white-space: nowrap; }
+
+/* ---------- release figure hero & readiness pills ---------- */
+.figure-wide {
+  margin: 0 0 24px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.figure-wide img { display: block; width: 100%; height: auto; border-radius: 6px; background: #ffffff; }
+.figure-wide figcaption { font-size: var(--text-sm); color: var(--ink-2); margin-top: 12px; line-height: 1.55; }
+.figure img { background: #ffffff; }
+.grade-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.grade-green { background: var(--pass); }
+.grade-yellow { background: var(--caution); }
+.grade-red { background: var(--fail); }
+.code-mini { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.5px; color: var(--ink-2); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }

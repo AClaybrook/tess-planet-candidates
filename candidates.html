@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Candidate explorer · TESS K and M dwarf survey</title>
-<meta name="description" content="Search, filter and sort every candidate signal of the TESS K and M dwarf survey, with a dossier and folded light curve for each.">
-<meta name="generator" content="tess-kmdwarf-survey-site">
-<meta property="og:title" content="Candidate explorer · TESS K and M dwarf survey">
-<meta property="og:description" content="Search, filter and sort every candidate signal of the TESS K and M dwarf survey, with a dossier and folded light curve for each.">
+<title>Candidate explorer · TESS Nearby-Star Transit Survey</title>
+<meta name="description" content="Search, filter, sort, and inspect all 313 calibrated exoplanet candidates across nearby F, G, K, and M stars, with 7-check grades, ground-based follow-up S/N, and interactive light curves.">
+<meta property="og:title" content="Candidate explorer · TESS Nearby-Star Transit Survey">
+<meta property="og:description" content="Interactive table of all 313 calibrated TESS planet candidates (60 Tier 1 Strong, 253 Tier 2 Candidate) with downloadable CSVs and folded light curves.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,13 +21,13 @@
   <div class="container header-inner">
     <a class="brand" href="index.html">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h9l2 7h4l2-7h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>TESS K and M dwarf survey</span>
+      <span>TESS Nearby-Star Transit Survey</span>
     </a>
     <nav class="site-nav" aria-label="Site">
-<a href="index.html">Overview</a>
-<a href="candidates.html" aria-current="page">Candidates</a>
-<a href="transits.html">Strong transits</a>
-<a href="pipeline.html">Methods</a>
+      <a href="index.html">Overview</a>
+      <a href="candidates.html" aria-current="page">Candidates</a>
+      <a href="transits.html">Strong transits</a>
+      <a href="pipeline.html">Methods &amp; validation</a>
     </nav>
     <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark theme" title="Switch theme">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -36,35 +35,38 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Version 2, 1 December 2026 (working draft):</span> These are planet <em>candidates</em>, not confirmed planets; counts will change as the survey continues.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Published release, 12 December 2026 (<a href="https://doi.org/10.5281/zenodo.25143369">doi:10.5281/zenodo.25143369</a>):</span> Every row is an <em>unconfirmed planet candidate</em> pending independent follow-up.</div></div>
+
 <main id="main" class="container">
   <header class="page-head">
     <h1 id="page-title">Candidate explorer</h1>
-    <p class="lede">All <span data-stat="n_signals">207</span> signals of the release. Open any row for its full dossier, parameters with uncertainties, vetting checks, earlier listings and folded light curve, or link directly to a preset such as <a href="#new">#new</a>. Every signal passed automated and pixel-level vetting, but TESS data alone cannot rule out all false-positive scenarios; none is a validated or confirmed planet.</p>
+    <p class="lede">All <span data-stat="n_signals">313</span> null-calibrated primary candidates (S/N ≥ 8.5) across <span data-stat="n_stars">298</span> nearby F, G, K, and M stars. Click any row to open its full parameter dossier, seven Green / Yellow / Red readiness checks, ground-based follow-up S/N, independent archival audit verdict, and folded TESS light curve (pre-rendered for <span data-stat="n_with_plots">91</span> cached targets).</p>
   </header>
 
   <section class="legend" aria-labelledby="h-legend">
-    <h2 id="h-legend" class="legend-title">Tiers</h2>
+    <h2 id="h-legend" class="legend-title">Tiers &amp; readiness codes</h2>
     <dl class="legend-list">
-      <div><dt><span class="tier tier-strong">strong</span></dt><dd>Meets all six criteria: radius ≤ 4 R⊕, S/N ≥ 9.5, FPP ≤ 0.1, dip on the target in the pixel fit, per-sector depths agree, no sign of a binary host in Gaia.</dd></div>
-      <div><dt><span class="tier tier-candidate">candidate</span></dt><dd>Passed round two but misses at least one strong criterion, or has no measurement for it.</dd></div>
-      <div><dt><span class="badge badge-first">new</span></dt><dd>Not reported before: not listed in any catalogue, archive, paper or public list searched as of 1 December 2026. Other signals are marked <span class="muted">previously reported</span>, and their dossier names and credits the first listing.</dd></div>
+      <div><dt><span class="tier tier-strong">strong</span></dt><dd>Tier 1 Strong (60 candidates): S/N ≥ 9.5, pixel S/N ≥ 6.0, FPP ≤ 0.10, Gaia RUWE &lt; 1.4, clean grazing-EB guard, and audited across all six channels of the independent archival audit (58/60 CLEAN, 0 EBs).</dd></div>
+      <div><dt><span class="tier tier-candidate">candidate</span></dt><dd>Tier 2 Candidate (253 signals): passed automated vetting at S/N ≥ 8.5 and the tiered localized pixel floor, but inconclusive or flagged on at least one Tier 1 criterion. Note: USP Tier 2 signals remain noise-dominated.</dd></div>
+      <div><dt><span class="grade-dot grade-green"></span><span class="grade-dot grade-yellow"></span><span class="grade-dot grade-red"></span></dt><dd>Seven-check readiness code (<code>S/N, Pix, FPP, Gaia, SAP, Holdout, Size</code>): <code>G</code> pass, <code>Y</code> inconclusive, <code>R</code> counter-evidence, <code>-</code> no data (57 Green, 116 Yellow, 140 Red overall).</dd></div>
     </dl>
   </section>
 
   <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
-    <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n">207</span></button>
-    <button type="button" class="qf qf-new" data-preset="new" aria-pressed="false">New <span class="qf-n">136</span></button>
-    <button type="button" class="qf" data-preset="strong" aria-pressed="false">Strong <span class="qf-n">54</span></button>
-    <button type="button" class="qf qf-new" data-preset="new-strong" aria-pressed="false">New + strong <span class="qf-n">16</span></button>
-    <button type="button" class="qf" data-preset="eumemic" aria-pressed="false">In eumemic <span class="qf-n">61</span></button>
+    <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n" data-stat="n_signals">313</span></button>
+    <button type="button" class="qf" data-preset="strong" aria-pressed="false">Tier 1 Strong <span class="qf-n" data-stat="n_strong">60</span></button>
+    <button type="button" class="qf qf-new" data-preset="unlisted-strong" aria-pressed="false">Unlisted Strong <span class="qf-n" data-stat="n_unlisted_strong">58</span></button>
+    <button type="button" class="qf" data-preset="ground" aria-pressed="false">Ground ≤ 2 m <span class="qf-n" data-stat="n_ground_le_2m">117</span></button>
+    <button type="button" class="qf" data-preset="companions" aria-pressed="false">TOI/CTOI host <span class="qf-n" data-stat="n_toi_ctoi_host">59</span></button>
+    <button type="button" class="qf qf-new" data-preset="hz" aria-pressed="false">Habitable Zone <span class="qf-n" data-stat="n_opt_hz">12</span></button>
+    <button type="button" class="qf" data-preset="green" aria-pressed="false">Green overall <span class="qf-n" data-stat="n_green">57</span></button>
   </div>
 
   <form class="filters" id="filters" aria-labelledby="h-filters" onsubmit="return false">
     <h2 id="h-filters" class="visually-hidden">Filters</h2>
     <div class="field field-search">
-      <label for="f-q">Search TIC</label>
-      <input id="f-q" type="search" inputmode="numeric" placeholder="e.g. 229152539" autocomplete="off">
+      <label for="f-q">Search TIC / group / TOI</label>
+      <input id="f-q" type="search" placeholder="e.g. 455211817 or gdwarf" autocomplete="off">
     </div>
     <fieldset class="field">
       <legend>Tier</legend>
@@ -89,14 +91,25 @@
       <span aria-hidden="true">–</span>
       <input id="f-dmax" type="number" step="any" min="0" aria-label="Maximum distance in parsecs" placeholder="max">
     </fieldset>
+    <div class="field">
+      <label for="f-scope">Smallest scope</label>
+      <select id="f-scope">
+        <option value="">any</option>
+        <option value="0.4">≤ 0.4 m</option>
+        <option value="1.0">≤ 1.0 m</option>
+        <option value="2.0">≤ 2.0 m</option>
+      </select>
+    </div>
     <fieldset class="field">
-      <legend>Listing</legend>
-      <label class="check"><input type="checkbox" id="f-first"> new only</label>
-      <label class="check"><input type="checkbox" id="f-eumemic"> listed in eumemic</label>
+      <legend>Flags</legend>
+      <label class="check"><input type="checkbox" id="f-unlisted"> unlisted on ExoFOP</label>
+      <label class="check"><input type="checkbox" id="f-toi"> TOI/CTOI host</label>
+      <label class="check"><input type="checkbox" id="f-hz"> optimistic HZ</label>
+      <label class="check"><input type="checkbox" id="f-green"> Green overall</label>
     </fieldset>
     <div class="field field-actions">
       <button type="button" class="btn btn-small" id="f-reset">Reset</button>
-      <button type="button" class="btn btn-small" id="f-csv">Download filtered view (CSV)</button>
+      <button type="button" class="btn btn-small" id="f-csv">Download view (CSV)</button>
     </div>
   </form>
 
@@ -104,7 +117,7 @@
 
   <div class="table-wrap explorer-wrap" tabindex="0" role="region" aria-labelledby="explorer-caption">
     <table class="data-table explorer" id="explorer">
-      <caption id="explorer-caption">Candidate signals: sort by any column, open a row for details</caption>
+      <caption id="explorer-caption">Primary catalog (313 candidates): sort by any column or click a star to open its dossier</caption>
       <thead>
         <tr>
           <th scope="col" data-key="tic" aria-sort="none"><button type="button">Star</button></th>
@@ -116,22 +129,22 @@
           <th scope="col" data-key="fpp" class="num col-opt" aria-sort="none"><button type="button">FPP</button></th>
           <th scope="col" data-key="distance_pc" class="num col-opt" aria-sort="none"><button type="button">Dist. (pc)</button></th>
           <th scope="col" data-key="tmag" class="num col-opt" aria-sort="none"><button type="button">Tmag</button></th>
-          <th scope="col" data-key="first_report" aria-sort="none"><button type="button">New</button></th>
+          <th scope="col" data-key="min_aperture_m" class="col-opt" aria-sort="none"><button type="button">Scope</button></th>
+          <th scope="col" data-key="traffic_light" aria-sort="none"><button type="button">Checks</button></th>
         </tr>
       </thead>
-      <tbody id="explorer-body"><tr><td colspan="10" class="muted">Loading the candidate table…</td></tr></tbody>
+      <tbody id="explorer-body"><tr><td colspan="11" class="muted">Loading all 313 candidates…</td></tr></tbody>
     </table>
   </div>
-  <p class="small muted">Default order: tier, then rank (rough evidence order within the release). Full table: <a href="data/candidates.csv">candidates.csv</a>. Light-curve panels exist for <span data-stat="n_with_plots">205</span> of the <span data-stat="n_signals">207</span> signals; the others were vetted in a separate sibling search and have no panel yet.</p>
-  
+  <p class="small muted">Full downloads: <a href="data/candidates.csv"><code>candidates.csv</code></a> (313 primary), <a href="data/watchlist.csv"><code>watchlist.csv</code></a> (473 archived low-significance signals between S/N 7.1 and 8.5), <a href="data/redteam_audit.csv"><code>redteam_audit.csv</code></a> (60/60 Tier 1 independent archival audit), and <a href="data/COLUMNS.md"><code>COLUMNS.md</code></a>.</p>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-meta">
-      <p>Pages generated on 2 December 2026 from the release tables; pages and data are in <a href="https://github.com/AClaybrook/tess-planet-candidates">the public repository</a>. Cite the Zenodo record: <a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
+      <p>Published 12 December 2026 from the Zenodo release tables. Cite: <a href="https://doi.org/10.5281/zenodo.25143369">doi:10.5281/zenodo.25143369</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
     </div>
-    <p class="footer-ack">This research uses data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute, and the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program.</p>
+    <p class="footer-ack">This research uses public data collected by NASA's TESS mission (MAST, STScI), the European Space Agency mission Gaia (DPAC), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).</p>
   </div>
 </footer>
 <script src="assets/common.js" defer></script>

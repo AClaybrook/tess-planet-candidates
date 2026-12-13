@@ -1,5 +1,5 @@
-/* Candidate explorer: quick filters (#new, #strong, #new-strong), filters, sorting, row dossiers,
-   permalinks (#tic-<TIC>-<period>) and CSV export. */
+/* Candidate explorer: quick presets, multi-field filters, sorting, rich 7-check dossiers,
+   inline-SVG folded light curves, permalinks (#tic-<TIC>-<period>) and filtered CSV export. */
 (function () {
   "use strict";
   var TPC = window.TPC, $ = function (id) { return document.getElementById(id); };
@@ -8,43 +8,62 @@
   var body = $("explorer-body");
 
   var CHECKS = [
-    ["radius", "Radius ≤ 4 R⊕", true], ["snr", "S/N ≥ 9.5", true], ["fpp", "FPP ≤ 0.1", true],
-    ["pixels", "Dip on target (pixels)", true], ["sectors", "Per-sector depths agree", true], ["gaia", "No binary sign in Gaia", true],
-    ["flipped", "Flipped light curve clean", false], ["tls", "TLS finds the same period", false], ["raw_sap", "Raw vs corrected flux", false]
+    ["snr", "S/N ≥ 9.5"],
+    ["pixels", "Pixel fit ≥ 6σ, clean"],
+    ["fpp", "FPP < 0.10 & NFPP < 0.01"],
+    ["gaia", "Gaia DR3 RUWE < 1.4, single"],
+    ["sap", "Calm-sky raw SAP ≥ 3σ"],
+    ["holdout", "Left-out sector p < 0.05"],
+    ["size", "Radius ≤ 4.0 R⊕"]
   ];
   var ICON = { pass: "✓", fail: "✕", caution: "!", "no data": "–" };
+  var LABEL = { pass: "Green (pass)", caution: "Yellow (inconclusive)", fail: "Red (counter-evidence)", "no data": "Gray (no data)" };
 
   function val(id) { var v = $(id).value.trim(); return v === "" ? null : Number(v); }
   function state() {
-    var euBox = $("f-eumemic");
     return {
-      q: $("f-q").value.replace(/\D/g, ""),
+      q: $("f-q").value.trim().toLowerCase(),
       tiers: Array.prototype.filter.call(document.querySelectorAll('input[name="tier"]'), function (c) { return c.checked; }).map(function (c) { return c.value; }),
-      pmin: val("f-pmin"), pmax: val("f-pmax"), rmin: val("f-rmin"), rmax: val("f-rmax"), dmin: val("f-dmin"), dmax: val("f-dmax"),
-      first: $("f-first").checked,
-      eumemic: !!(euBox && euBox.checked)
+      pmin: val("f-pmin"), pmax: val("f-pmax"),
+      rmin: val("f-rmin"), rmax: val("f-rmax"),
+      dmin: val("f-dmin"), dmax: val("f-dmax"),
+      scope: $("f-scope").value,
+      unlisted: $("f-unlisted").checked,
+      toiHost: $("f-toi").checked,
+      hz: $("f-hz").checked,
+      green: $("f-green").checked
     };
   }
-  // quick filters: each sets the tier boxes, "new only", and "listed in eumemic"; the one matching the form is pressed
+
   var PRESETS = {
-    all: { tiers: ["candidate", "strong"], first: false, eumemic: false },
-    "new": { tiers: ["candidate", "strong"], first: true, eumemic: false },
-    strong: { tiers: ["strong"], first: false, eumemic: false },
-    "new-strong": { tiers: ["strong"], first: true, eumemic: false },
-    eumemic: { tiers: ["candidate", "strong"], first: false, eumemic: true }
+    all: { tiers: ["candidate", "strong"], scope: "", unlisted: false, toiHost: false, hz: false, green: false },
+    strong: { tiers: ["strong"], scope: "", unlisted: false, toiHost: false, hz: false, green: false },
+    "unlisted-strong": { tiers: ["strong"], scope: "", unlisted: true, toiHost: false, hz: false, green: false },
+    ground: { tiers: ["candidate", "strong"], scope: "2.0", unlisted: false, toiHost: false, hz: false, green: false },
+    companions: { tiers: ["candidate", "strong"], scope: "", unlisted: false, toiHost: true, hz: false, green: false },
+    hz: { tiers: ["candidate", "strong"], scope: "", unlisted: false, toiHost: false, hz: true, green: false },
+    green: { tiers: ["candidate", "strong"], scope: "", unlisted: false, toiHost: false, hz: false, green: true }
   };
+
   var qfButtons = document.querySelectorAll("#quick-filters [data-preset]");
   function currentPreset() {
     var s = state(), t = s.tiers.slice().sort().join(",");
-    for (var k in PRESETS) if (PRESETS[k].tiers.join(",") === t && PRESETS[k].first === s.first && PRESETS[k].eumemic === s.eumemic) return k;
+    if (s.q || s.pmin != null || s.pmax != null || s.rmin != null || s.rmax != null || s.dmin != null || s.dmax != null) return null;
+    for (var k in PRESETS) {
+      var p = PRESETS[k];
+      if (p.tiers.join(",") === t && p.scope === s.scope && p.unlisted === s.unlisted && p.toiHost === s.toiHost && p.hz === s.hz && p.green === s.green) return k;
+    }
     return null;
   }
   function applyPreset(k) {
     var p = PRESETS[k];
+    $("filters").reset();
     document.querySelectorAll('input[name="tier"]').forEach(function (c) { c.checked = p.tiers.indexOf(c.value) >= 0; });
-    $("f-first").checked = p.first;
-    var euBox = $("f-eumemic");
-    if (euBox) euBox.checked = !!p.eumemic;
+    $("f-scope").value = p.scope;
+    $("f-unlisted").checked = p.unlisted;
+    $("f-toi").checked = p.toiHost;
+    $("f-hz").checked = p.hz;
+    $("f-green").checked = p.green;
   }
   function syncQuick() {
     var k = currentPreset();
@@ -52,7 +71,6 @@
   }
   function presetHash() { var k = currentPreset(); return k && k !== "all" ? "#" + k : ""; }
   function isRowHash() { return /^#tic-?\d/.test(location.hash || ""); }
-  // keep the address in step with the quick filter, unless it is a signal's permalink
   function syncHash() {
     if (isRowHash()) return;
     var h = presetHash();
@@ -64,20 +82,47 @@
     if (x == null) return false;
     return (lo == null || x >= lo) && (hi == null || x <= hi);
   }
-  function passes(r, s) {
-    return (!s.q || String(r.tic).indexOf(s.q) >= 0) && s.tiers.indexOf(r.tier) >= 0 &&
-      inRange(r.period_d, s.pmin, s.pmax) && inRange(r.radius_earth, s.rmin, s.rmax) && inRange(r.distance_pc, s.dmin, s.dmax) &&
-      (!s.first || r.first_report) && (!s.eumemic || !!(r.eumemic && r.eumemic.listed));
+  function scopeOk(minAp, limit) {
+    if (!limit) return true;
+    var maxR = limit === "0.4" ? 1 : (limit === "1.0" ? 2 : 3);
+    return TPC.scopeRank(minAp) <= maxR;
   }
+  function passes(r, s) {
+    var qDigits = s.q.replace(/\D/g, "");
+    var qMatch = !s.q || (qDigits && String(r.tic).indexOf(qDigits) >= 0) ||
+      (r.target_group && r.target_group.toLowerCase().indexOf(s.q) >= 0) ||
+      (r.toi_siblings && r.toi_siblings.toLowerCase().indexOf(s.q) >= 0);
+    return qMatch && s.tiers.indexOf(r.tier) >= 0 &&
+      inRange(r.period_d, s.pmin, s.pmax) && inRange(r.radius_earth, s.rmin, s.rmax) && inRange(r.distance_pc, s.dmin, s.dmax) &&
+      scopeOk(r.min_aperture_m, s.scope) &&
+      (!s.unlisted || r.unlisted_exofop) &&
+      (!s.toiHost || r.known_toi_host || r.known_ctoi_host) &&
+      (!s.hz || r.in_hz) &&
+      (!s.green || r.traffic_light === "green");
+  }
+
   function cmp(a, b) {
     var k = sort.key, x, y;
     if (k === "tier") { x = (a.tier === "strong" ? 0 : 1) * 1e4 + a.rank; y = (b.tier === "strong" ? 0 : 1) * 1e4 + b.rank; }
-    else if (k === "first_report") { x = a.first_report ? 0 : 1; y = b.first_report ? 0 : 1; if (x === y) { x = a.rank; y = b.rank; } }
-    else { x = a[k]; y = b[k]; }
+    else if (k === "min_aperture_m") { x = TPC.scopeRank(a.min_aperture_m); y = TPC.scopeRank(b.min_aperture_m); }
+    else if (k === "traffic_light") {
+      var ord = { green: 0, yellow: 1, red: 2 };
+      x = ord[a.traffic_light] != null ? ord[a.traffic_light] : 3;
+      y = ord[b.traffic_light] != null ? ord[b.traffic_light] : 3;
+    } else { x = a[k]; y = b[k]; }
     if (x == null && y == null) return a.rank - b.rank;
     if (x == null) return 1;
     if (y == null) return -1;
     return (x < y ? -1 : x > y ? 1 : a.rank - b.rank) * sort.dir;
+  }
+
+  function gradeHtml(r) {
+    var g = r.traffic_light || "yellow";
+    var badge = '<span class="grade-dot grade-' + g + '" title="Overall readiness: ' + g + '"></span>' +
+      '<span class="code-mini" title="7 checks: S/N, Pix, FPP, Gaia, SAP, Holdout, Size">' + TPC.esc(r.check_code) + "</span>";
+    if (r.tier === "strong" && r.unlisted_exofop) badge += ' <span class="badge badge-first">unlisted</span>';
+    else if (r.in_hz) badge += ' <span class="badge badge-first">HZ</span>';
+    return badge;
   }
 
   function rowHtml(r) {
@@ -85,36 +130,20 @@
     return '<tr class="sig' + (o ? " is-open" : "") + '" id="' + r.id + '">' +
       '<th scope="row"><button type="button" class="expander" aria-expanded="' + o + '" aria-controls="d-' + r.id + '" data-id="' + r.id + '">' +
       '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>TIC ' + r.tic + "</button></th>" +
-      '<td><span class="tier tier-' + r.tier + '">' + r.tier + "</span>" + methodBadge(r) + "</td>" +
+      '<td><span class="tier tier-' + r.tier + '">' + r.tier + "</span></td>" +
       '<td class="num">' + TPC.fmt(r.period_d, 4) + "</td>" +
       '<td class="num">' + TPC.fmt(r.radius_earth, 2) + "</td>" +
       '<td class="num col-opt">' + TPC.fmtInt(r.depth_ppm) + "</td>" +
       '<td class="num">' + TPC.fmt(r.snr, 1) + "</td>" +
-      '<td class="num col-opt">' + (r.fpp == null ? "–" : (r.fpp < 0.01 ? r.fpp.toFixed(4) : r.fpp.toFixed(3)) + (r.fpp_with_imaging ? "*" : "")) + "</td>" +
+      '<td class="num col-opt">' + (r.fpp == null ? "–" : (r.fpp < 0.01 ? r.fpp.toFixed(4) : r.fpp.toFixed(3))) + "</td>" +
       '<td class="num col-opt">' + TPC.fmt(r.distance_pc, 1) + "</td>" +
       '<td class="num col-opt">' + TPC.fmt(r.tmag, 2) + "</td>" +
-      "<td>" + noveltyHtml(r) + "</td></tr>" +
+      '<td class="col-opt">' + TPC.esc(r.min_aperture_m || "–") + "</td>" +
+      "<td>" + gradeHtml(r) + "</td></tr>" +
       (o ? detailHtml(r) : "");
   }
 
-  // new, new* (new, but already a SPOC TCE never promoted to a TOI or CTOI) or previously reported
-  var NEW_STAR = "new*: flagged by the TESS mission pipeline as a threshold-crossing event (TCE) but never promoted to a TOI or CTOI.";
-  function noveltyHtml(r) {
-    if (!r.first_report) return '<span class="muted small">previously reported</span>';
-    if (r.novelty === "new*") return '<span class="badge badge-first" title="' + TPC.esc(NEW_STAR + " SPOC TCE " + r.spoc_tce) + '">new*</span>';
-    return '<span class="badge badge-first">new</span>';
-  }
-
-  // waves searched with a different method than the semicoherent search of waves 1-16 (wave 17: stack-slide)
-  var STACK_NOTE = "Found by the wave 17 stack-slide search (phase-coherent stack-slide box least squares, empirical flux errors, " +
-    "rotational pre-whitening, P/2 and P/3 alias resolution), a different method from the semicoherent search of waves 1–16.";
-  function isStack(r) { return /^stack-slide/.test(r.search_method || ""); }
-  function methodBadge(r) {
-    return isStack(r) ? ' <span class="badge badge-tce badge-method" title="' + TPC.esc(STACK_NOTE) + '">stack-slide</span>' : "";
-  }
-
   function kv(label, value) { return "<div><dt>" + label + "</dt><dd>" + value + "</dd></div>"; }
-  function has(col) { return COLUMNS.indexOf(col) >= 0; }
   function detailHtml(r) {
     var p = [
       kv("Period", TPC.pm(r.period_d, r.period_err_d, " d")),
@@ -122,48 +151,52 @@
       kv("Depth", TPC.pm(r.depth_ppm, r.depth_err_ppm, " ppm")),
       kv("Duration", TPC.fmt(r.duration_h, 2) + " h"),
       kv("Radius", TPC.pm(r.radius_earth, r.radius_err_earth, " R⊕")),
-      kv("S/N", TPC.fmt(r.snr, 1)),
-      kv("Transits in data", r.n_transits == null ? "–" : r.n_transits),
-      kv("Insolation", r.insolation_earth == null ? "–" : TPC.fmt(r.insolation_earth, r.insolation_earth < 10 ? 2 : 0) + " S⊕"),
-      kv("FPP (TRICERATOPS)", r.fpp == null ? "–" : r.fpp + (r.fpp_with_imaging ? " (with imaging)" : "")),
-      kv("Target pixel S/N", TPC.fmt(r.target_pixel_snr, 1)),
+      kv("Transit S/N", TPC.fmt(r.snr, 1)),
+      kv("Transits", r.n_transits == null ? "–" : r.n_transits),
+      kv("Insolation", r.insolation_earth == null ? "–" : TPC.fmt(r.insolation_earth, r.insolation_earth < 10 ? 2 : 0) + " S⊕" + (r.in_hz ? " (HZ)" : "")),
+      kv("Eq. temp. (A=0.3)", r.teq_k == null ? "–" : TPC.fmtInt(r.teq_k) + " K"),
+      kv("FPP / NFPP", (r.fpp == null ? "–" : r.fpp.toFixed(4)) + " / " + (r.nfpp == null ? "–" : r.nfpp.toFixed(4))),
+      kv("Pixel S/N", TPC.fmt(r.target_pixel_snr, 1)),
       kv("Gaia RUWE", TPC.fmt(r.gaia_ruwe, 2)),
-      kv("TESS magnitude", TPC.fmt(r.tmag, 2)),
-      kv("T<sub>eff</sub>", r.teff_k == null ? "–" : TPC.fmtInt(r.teff_k) + " K"),
-      kv("Stellar radius", TPC.fmt(r.rstar_rsun, 3) + " R☉"),
-      kv("Distance", r.distance_pc == null ? "–" : TPC.fmt(r.distance_pc, 1) + " pc")
+      kv("Raw SAP (calm / all)", TPC.fmt(r.sap_calm_sigma, 1) + "σ / " + TPC.fmt(r.sap_all_sigma, 1) + "σ"),
+      kv("TESS mag / Dist.", TPC.fmt(r.tmag, 2) + " / " + TPC.fmt(r.distance_pc, 1) + " pc"),
+      kv("Host T<sub>eff</sub> / R<sub>*</sub>", (r.teff_k == null ? "–" : TPC.fmtInt(r.teff_k) + " K") + " / " + TPC.fmt(r.rstar_rsun, 2) + " R☉"),
+      kv("0.4 / 1.0 / 2.0 m S/N", TPC.fmt(r.ground_snr_0p4m, 1) + " / " + TPC.fmt(r.ground_snr_1p0m, 1) + " / " + TPC.fmt(r.ground_snr_2p0m, 1)),
+      kv("Smallest scope (S/N ≥ 5)", TPC.esc(r.min_aperture_m || "–")),
+      kv("Est. RV K", r.rv_k_ms == null ? "–" : TPC.fmt(r.rv_k_ms, 2) + " m/s")
     ].join("");
+
     var checks = CHECKS.map(function (c) {
       var st = r["check_" + c[0]] || "no data", cls = "ck-" + st.replace(" ", "");
       return '<li class="' + cls + '"><span class="ci" aria-hidden="true">' + (ICON[st] || "?") + '</span><span><span class="cl">' + c[1] +
-        '</span> <span class="cs">' + st + (c[2] ? "" : " · not a tier criterion") + '</span><span class="cd" data-check="' + c[0] + '"></span></span></li>';
+        '</span> <span class="cs">' + (LABEL[st] || st) + "</span></span></li>";
     }).join("");
-    var failed = r.checks_failed ? r.checks_failed.split(/;\s*/).join(", ") : "none";
-    var eu = r.eumemic, euText = !eu ? "not checked" : eu.listed ? "listed" + (eu.tier ? " (their tier " + TPC.esc(eu.tier) + ")" : " (signal-level tables)") : "not listed";
-    if (eu && eu.other) euText += "; also lists " + TPC.esc(eu.other);
+
+    var siblings = [];
+    if (r.toi_siblings) siblings.push("TOI: " + r.toi_siblings);
+    if (r.ctoi_siblings) siblings.push("CTOI: " + r.ctoi_siblings);
+    var auditStr = r.audit_verdict ? (r.audit_verdict + (r.audit_flags ? " (" + r.audit_flags + ")" : "")) : "Tier 2 (not in 60/60 Tier 1 archival audit)";
     var facts = [
-      kv("Strong criteria missed", TPC.esc(failed)),
-      // search method and SPOC TCE match are columns of the live list only; a frozen release without them shows neither row
-      has("search_method") ? kv("Search", r.search_method ? (isStack(r) ? '<span class="badge badge-tce badge-method">stack-slide</span> wave 17 <span class="small muted">' +
-        TPC.esc(STACK_NOTE) + ' (<a href="pipeline.html#st-search">Methods</a>)</span>' : "semicoherent box search (waves 1–16)") : "–") : "",
-      kv("Novelty", noveltyHtml(r) + (r.novelty === "new*" ? ' <span class="small muted">' + TPC.esc(NEW_STAR) + "</span>" : "")),
-      kv("First listed by", r.previously_listed ? TPC.esc(r.previously_listed) : "–"),
-      kv("Known TOI on this star", r.known_toi_on_star ? TPC.esc(r.known_toi_on_star) : "none"),
-      has("spoc_tce") ? kv("SPOC TCE", r.spoc_tce ? '<span class="badge badge-tce">SPOC TCE</span> ' + TPC.esc(r.spoc_tce) + " (public MAST SPOC threshold-crossing event; not a TOI)" : "none matched") : "",
-      kv("eumemic/exoplanets", euText + ' (<a href="pipeline.html#comparison">summary</a>)'),
-      kv("Raw SAP check", TPC.esc(r.raw_sap_check || "–"))
+      kv("Target group", "<code>" + TPC.esc(r.target_group) + "</code>"),
+      kv("ExoFOP listing", r.unlisted_exofop ? '<span class="badge badge-first">Unlisted on ExoFOP</span>' : "Matches listed ExoFOP TOI/CTOI"),
+      kv("Known host TOI/CTOI", siblings.length ? TPC.esc(siblings.join("; ")) : "none"),
+      kv("Independent archival audit", TPC.esc(auditStr)),
+      kv("Catalog flags", r.catalog_flags ? "<code>" + TPC.esc(r.catalog_flags) + "</code>" : "none")
     ].join("");
+
     var url = location.href.split("#")[0] + "#" + r.id;
-    return '<tr class="detail" id="d-' + r.id + '"><td colspan="10"><div class="dossier">' +
-      '<section aria-label="Parameters and checks"><h3>Key parameters</h3><dl class="kv">' + p + "</dl>" +
-      "<h3>Checks</h3><ul class=\"checklist\">" + checks + "</ul>" +
-      '<h3>Status</h3><dl class="facts">' + facts + "</dl>" +
-      '<p class="why" data-why></p>' +
-      '<div class="dossier-links"><a href="#' + r.id + '" data-copy="' + TPC.esc(url) + '">Permalink</a>' +
-      (r.tier === "strong" ? '<a href="transits.html#' + r.id + '">Strong transits</a>' : "") +
-      '<a href="https://exofop.ipac.caltech.edu/tess/target.php?id=' + r.tic + '" rel="noopener">ExoFOP target page</a></div></section>' +
-      '<section aria-label="Light curve"><h3>Folded light curve</h3><div class="plots" data-plots="' + r.id + '">' +
-      (r.plot ? '<div class="plot-loading">Loading light curve…</div>' : '<p class="muted small">No light-curve panel for this signal yet: it was vetted in the separate sibling search.</p>') +
+    return '<tr class="detail" id="d-' + r.id + '"><td colspan="11"><div class="dossier">' +
+      '<section aria-label="Parameters and checks"><h3>Key parameters &amp; follow-up</h3><dl class="kv">' + p + "</dl>" +
+      '<h3>Seven readiness checks (<code>' + TPC.esc(r.check_code) + '</code>)</h3><ul class="checklist">' + checks + "</ul>" +
+      '<h3>Provenance &amp; audit</h3><dl class="facts">' + facts + "</dl>" +
+      '<div class="dossier-links"><a href="#' + r.id + '" data-copy="' + TPC.esc(url) + '">Copy permalink</a>' +
+      (r.tier === "strong" ? '<a href="transits.html#' + r.id + '">Upcoming transits</a>' : "") +
+      '<a href="https://exofop.ipac.caltech.edu/tess/target.php?id=' + r.tic + '" target="_blank" rel="noopener">ExoFOP target page</a>' +
+      '<a href="https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html?searchQuery=TIC%20' + r.tic + '" target="_blank" rel="noopener">MAST archive</a></div></section>' +
+      '<section aria-label="Light curve"><h3>Phase-folded TESS light curve</h3><div class="plots" data-plots="' + r.id + '">' +
+      (r.plot ? '<div class="plot-loading">Loading folded light curve…</div>' :
+        '<p class="muted small">Interactive light-curve preview is pre-rendered for ' + document.querySelector('[data-stat="n_with_plots"]').textContent +
+        ' cached targets (including our six showcase Tier 1 targets in <a href="figures/fig8_showcase_lightcurves.png">Figure 8</a>). Full ephemerides and raw-flux verification are listed in the dossier and <a href="data/candidates.csv">candidates.csv</a>.</p>') +
       "</div></section></div></td></tr>";
   }
 
@@ -173,29 +206,23 @@
     TPC.signal(r.key).then(function (sig) {
       box = document.querySelector('[data-plots="' + r.id + '"]');
       if (!box) return;
-      box.innerHTML = '<figure class="plot">' + TPC.foldPlot(sig) + "<figcaption>Median of " + sig.n_obs + " observed transits per 10-minute slice (points, 1σ errors) and the fitted model (line); the shaded band is the fitted duration.</figcaption></figure>" +
-        (sig.transits && sig.transits.t.length ? '<figure class="plot">' + TPC.depthPlot(sig) + "<figcaption>Depth of each observed transit with its 1σ error; dashed line: the fitted depth. A planet gives the same depth every time.</figcaption></figure>" : "");
-      var row = $("d-" + r.id);
-      if (!row) return;
-      if (sig.why) row.querySelector("[data-why]").textContent = sig.why;
-      Object.keys(sig.checks || {}).forEach(function (k) {
-        var el = row.querySelector('[data-check="' + k + '"]');
-        if (el) el.textContent = sig.checks[k];
-      });
+      box.innerHTML = '<figure class="plot">' + TPC.foldPlot(sig) + "<figcaption>Binned median of " + sig.n_obs + " observed TESS transits (±1σ errors) with fitted trapezoidal transit model (green line) and duration band.</figcaption></figure>" +
+        (sig.transits && sig.transits.t.length ? '<figure class="plot">' + TPC.depthPlot(sig) + "<figcaption>Individual transit depths (±1σ) over time against the fitted catalog depth (dashed line).</figcaption></figure>" : "");
     }).catch(function () {
-      box.innerHTML = '<p class="muted small">The light-curve file could not be loaded.</p>';
+      box.innerHTML = '<p class="muted small">Folded light-curve preview unavailable for this row.</p>';
     });
   }
 
   function render() {
     var s = state();
     shown = ROWS.filter(function (r) { return passes(r, s); }).sort(cmp);
-    body.innerHTML = shown.length ? shown.map(rowHtml).join("") : '<tr><td colspan="10" class="muted">No signals match these filters.</td></tr>';
+    body.innerHTML = shown.length ? shown.map(rowHtml).join("") : '<tr><td colspan="11" class="muted">No candidates match these filters.</td></tr>';
     shown.forEach(function (r) { if (open[r.id]) fillPlots(r); });
     syncQuick();
-    $("row-count").textContent = "Showing " + shown.length + " of " + ROWS.length + " signals" +
-      (shown.length ? " (" + shown.filter(function (r) { return r.tier === "strong"; }).length + " strong, " + shown.filter(function (r) { return r.first_report; }).length + " new" +
-        (function (k) { return k ? ", " + k + " of them new*" : ""; })(shown.filter(function (r) { return r.novelty === "new*"; }).length) + ")" : "") + ".";
+    var nStrong = shown.filter(function (r) { return r.tier === "strong"; }).length;
+    var nGround = shown.filter(function (r) { return TPC.scopeRank(r.min_aperture_m) <= 3; }).length;
+    $("row-count").textContent = "Showing " + shown.length + " of " + ROWS.length + " primary candidates" +
+      (shown.length ? " (" + nStrong + " Tier 1 Strong, " + nGround + " reachable with ≤ 2 m ground telescopes)." : ".");
     document.querySelectorAll("#explorer thead th[data-key]").forEach(function (th) {
       th.setAttribute("aria-sort", th.getAttribute("data-key") === sort.key ? (sort.dir > 0 ? "ascending" : "descending") : "none");
     });
@@ -222,12 +249,7 @@
 
   function fromHash() {
     var name = decodeURIComponent((location.hash || "").slice(1)).toLowerCase().replace(/[\s+_]+/g, "-");
-    if (PRESETS[name]) {
-      applyPreset(name);
-      render();
-      syncHash();
-      return;
-    }
+    if (PRESETS[name]) { applyPreset(name); render(); syncHash(); return; }
     var m = (location.hash || "").match(/^#tic-?(\d+)(?:-([\d.]+))?$/);
     if (!m) return;
     var tic = Number(m[1]), per = m[2] ? Number(m[2]) : null;
@@ -235,7 +257,7 @@
     if (!cands.length) return;
     var r = cands[0];
     if (per != null) cands.forEach(function (c) { if (Math.abs(c.period_d - per) < Math.abs(r.period_d - per)) r = c; });
-    if (shown.indexOf(r) < 0) { reset(true); }
+    if (shown.indexOf(r) < 0) reset(true);
     if (location.hash !== "#" + r.id) history.replaceState(null, "", "#" + r.id);
     toggle(r.id, true, true);
     var tr = $(r.id);
@@ -257,20 +279,18 @@
     var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "tess-kmdwarf-candidates-filtered.csv";
+    a.download = "tess-planet-candidates-filtered.csv";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
-  // ---------- events
   $("filters").addEventListener("input", render);
   $("filters").addEventListener("change", function () { render(); syncHash(); });
   qfButtons.forEach(function (b) {
     b.addEventListener("click", function () {
       applyPreset(b.getAttribute("data-preset"));
       render();
-      var h = presetHash();
-      history.replaceState(null, "", location.pathname + location.search + h);
+      history.replaceState(null, "", location.pathname + location.search + presetHash());
     });
   });
   $("f-reset").addEventListener("click", function () { reset(false); });
@@ -294,7 +314,6 @@
       }, function () {});
     }
   });
-  // warm the plot cache when a pointer or focus reaches a row, so opening it is instant
   function warm(e) {
     var b = e.target.closest && e.target.closest(".expander");
     if (!b) return;
@@ -304,7 +323,6 @@
   body.addEventListener("pointerover", warm);
   body.addEventListener("focusin", warm);
   window.addEventListener("hashchange", fromHash);
-  // keep each open dossier as wide as the visible part of the scrolling table, not the whole table
   var wrap = document.querySelector(".explorer-wrap");
   function fitWidth() { if (wrap) wrap.style.setProperty("--wrap-w", wrap.clientWidth + "px"); }
   fitWidth();
@@ -315,6 +333,6 @@
     render();
     fromHash();
   }).catch(function (err) {
-    body.innerHTML = '<tr><td colspan="10">The candidate table could not be loaded (' + TPC.esc(err.message) + ").</td></tr>";
+    body.innerHTML = '<tr><td colspan="11">The candidate table could not be loaded (' + TPC.esc(err.message) + ").</td></tr>";
   });
 })();

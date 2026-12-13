@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Methods · TESS K and M dwarf survey</title>
-<meta name="description" content="How the survey finds and vets transit signals: the nine pipeline stages, tier criteria, compact overlap with eumemic/exoplanets, and links to the full PDF note.">
-<meta name="generator" content="tess-kmdwarf-survey-site">
-<meta property="og:title" content="Methods · TESS K and M dwarf survey">
-<meta property="og:description" content="How the survey finds and vets transit signals: the nine pipeline stages, tier criteria, compact overlap with eumemic/exoplanets, and links to the full PDF note.">
+<title>Methods &amp; validation · TESS Nearby-Star Transit Survey</title>
+<meta name="description" content="Six-stage TESS transit search and vetting pipeline, seven-check readiness rubric, frozen held-out ROC audit, six-regime null calibration, injection completeness, and 60/60 Tier 1 independent archival audit.">
+<meta property="og:title" content="Methods &amp; validation · TESS Nearby-Star Transit Survey">
+<meta property="og:description" content="How the six-stage pipeline finds, vets, and calibrates 313 planet candidates across 280,614 nearby F, G, K, and M stars.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,13 +21,13 @@
   <div class="container header-inner">
     <a class="brand" href="index.html">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h9l2 7h4l2-7h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>TESS K and M dwarf survey</span>
+      <span>TESS Nearby-Star Transit Survey</span>
     </a>
     <nav class="site-nav" aria-label="Site">
-<a href="index.html">Overview</a>
-<a href="candidates.html">Candidates</a>
-<a href="transits.html">Strong transits</a>
-<a href="pipeline.html" aria-current="page">Methods</a>
+      <a href="index.html">Overview</a>
+      <a href="candidates.html">Candidates</a>
+      <a href="transits.html">Strong transits</a>
+      <a href="pipeline.html" aria-current="page">Methods &amp; validation</a>
     </nav>
     <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark theme" title="Switch theme">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -36,153 +35,178 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Version 2, 1 December 2026 (working draft):</span> These are planet <em>candidates</em>, not confirmed planets; counts will change as the survey continues.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Published release, 12 December 2026 (<a href="https://doi.org/10.5281/zenodo.25143369">doi:10.5281/zenodo.25143369</a>):</span> Complete methods, tables, references, and Appendices A to D live in the <a href="files/open_pipeline.pdf">27-page PDF paper</a>.</div></div>
+
 <main id="main" class="container">
   <header class="page-head">
-    <h1 id="page-title">Methods &amp; vetting</h1>
-    <p class="lede">Each star's light curves go through nine stages, from transit search to novelty checks. A signal is released only if it survives round two; the tier then records how many of the six strong criteria it meets. All counts below come directly from <code>candidates.csv</code> and <code>REJECTION.md</code>; the full text, validation experiments, and rejection breakdowns live once in the <a href="files/candidates_note.pdf">PDF note</a>.</p>
+    <h1 id="page-title">Six-stage pipeline &amp; end-to-end validation</h1>
+    <p class="lede">Every target star passes through six automated stages from multi-sector public TESS light-curve stitching through pixel-level localization, Gaia DR3 binary screening, raw-flux verification, and null-calibrated catalog grading across 401,657 star-searches (280,614 unique nearby F, G, K, and M stars).</p>
   </header>
+
+  <figure class="figure-wide">
+    <a href="figures/fig1_architecture.png"><img src="figures/fig1_architecture.png" alt="Six-stage multi-regime TESS transit search, vetting, and calibration pipeline diagram tracking 401,657 star-searches down to 313 primary candidates and 473 watchlist signals." loading="lazy"></a>
+    <figcaption><strong>Pipeline architecture (Figure 1).</strong> Flow across all six stages from 484,282 initial periodic peaks to 5,611 Stage-3 survivors, 846 vetted passing rows, and the deduplicated 313-candidate primary catalog (60 Tier 1 Strong, 253 Tier 2 Candidate) plus 473 archived watchlist signals kept strictly separate.</figcaption>
+  </figure>
 
   <nav class="flow-strip" aria-label="Pipeline stages">
     <ol>
-      <li><a href="#st-search">Search</a></li>
-      <li><a href="#st-merge">Merge</a></li>
-      <li><a href="#st-harmonic">Harmonic prefilter</a></li>
-      <li><a href="#st-deep">Deep vet</a></li>
-      <li><a href="#st-round2">Round two</a></li>
-      <li><a href="#st-robust">Robustness</a></li>
-      <li><a href="#st-tiers">Tiers</a></li>
-      <li><a href="#st-audits">Neighbour &amp; background audits</a></li>
-      <li><a href="#st-novelty">Novelty</a></li>
+      <li><a href="#st-lc">Light curves</a></li>
+      <li><a href="#st-search">GPU search</a></li>
+      <li><a href="#st-fp">FP filters</a></li>
+      <li><a href="#st-cons">Consistency</a></li>
+      <li><a href="#st-pix">Pixels &amp; FPP</a></li>
+      <li><a href="#st-audit">Host, floor &amp; audit</a></li>
     </ol>
   </nav>
 
-  <figure class="flow-figure" aria-labelledby="flow-cap">
-    <figcaption id="flow-cap" class="flow-caption">The pipeline, stage by stage. Removal counts are summed over waves 1–8 (from <code>REJECTION.md</code>); a signal can fail several tests, and several audits were added in later waves (detailed in Appendix A of the <a href="files/candidates_note.pdf">PDF note</a>).</figcaption>
-    <ol class="flow">
-      <li class="flow-step" id="st-search">
-        <div class="flow-num" aria-hidden="true">1</div>
-        <div class="flow-body">
-          <h3>Search</h3>
-          <p>Light curves (SPOC 2-minute, else TESS-SPOC or QLP full-frame, TGLC for the faintest M dwarfs) are flattened with a sliding biweight filter and searched with box least squares. Known TOI transits are masked first, and up to three signals per star are found, each masked before the next. Each signal is fitted with a limb-darkened transit model and flagged by automated impostor tests: odd/even depths, secondary eclipse, single-event dominance, sinusoidal variability, data gaps, centroid shift, stellar density and grazing geometry.</p>
-          
-          <p class="stage-count"><span class="num">176,415</span> of 215,166 signals removed here (waves 1–8, <code>REJECTION.md</code>)</p>
+  <ol class="flow">
+    <li class="flow-step" id="st-lc">
+      <div class="flow-num" aria-hidden="true">1</div>
+      <div class="flow-body">
+        <h3>Light curves</h3>
+        <p>For each star and 27-day TESS sector, one public MAST light curve is selected in priority order favoring highest cadence and official mission crowding calibration: SPOC 2-minute PDCSAP, TESS-SPOC FFI, crowding-corrected QLP, and TGLC PSF fallback. All sectors are stitched and known periodic planets, TOIs, and CTOIs are masked upfront.</p>
+      </div>
+    </li>
+    <li class="flow-step" id="st-search">
+      <div class="flow-num" aria-hidden="true">2</div>
+      <div class="flow-body">
+        <h3>GPU search</h3>
+        <p>Rapid starspot rotation is removed with multi-harmonic fitting, slow drifts are flattened with a sliding Tukey biweight filter, and GPUs run a seasonal stack-and-slide Box Least Squares (BLS) search retaining peaks with initial S/N ≥ 7.1, SDE ≥ 10, and ≥ 3 transits across six blind regimes and targeted companion waves.</p>
+        <p class="stage-count"><span class="num">484,282</span> initial peaks (48k Tier A shortlisted)</p>
+      </div>
+    </li>
+    <li class="flow-step" id="st-fp">
+      <div class="flow-num" aria-hidden="true">3</div>
+      <div class="flow-body">
+        <h3>False-positive filters</h3>
+        <p>Eleven automated checks veto eclipsing binaries, secondary eclipses, odd/even depth mismatches, period aliases, and spacecraft artifacts, followed by a limb-darkened physical transit refit and cross-matches against the TESS EB Catalog and VSX (excluding planet entries).</p>
+        <p class="stage-count"><span class="num">5,611</span> deep-vet survivors</p>
+      </div>
+    </li>
+    <li class="flow-step" id="st-cons">
+      <div class="flow-num" aria-hidden="true">4</div>
+      <div class="flow-body">
+        <h3>Consistency</h3>
+        <p>Signals must maintain consistent transit depths across sectors (protected by a 3% fractional-scatter guard), recover under an independent Transit Least Squares (TLS) search, beat any inverted ("flipped") light-curve peak, avoid sky-background spikes, and pass a V-shaped grazing-EB check.</p>
+        <p class="stage-count"><span class="num">5,039</span> Round-2 candidates</p>
+      </div>
+    </li>
+    <li class="flow-step" id="st-pix">
+      <div class="flow-num" aria-hidden="true">5</div>
+      <div class="flow-body">
+        <h3>Pixels &amp; false-positive probability</h3>
+        <p>Proper-motion-updated 9×9-pixel <code>TESScut</code> cutouts are fitted simultaneously at the target and nearby Gaia stars against a tiered localized pixel floor (≥ 1.5σ general, ≥ 2.5σ when FPP &gt; 0.15 or RUWE &gt; 1.4, ≥ 6.0σ Tier 1, plus unresolved-blend guard). <code>TRICERATOPS</code> computes FPP and NFPP alongside TGLC PSF cross-checks.</p>
+        <p class="stage-count"><span class="num">846</span> vetted passing rows across 101 shards</p>
+      </div>
+    </li>
+    <li class="flow-step flow-branch" id="st-audit">
+      <div class="flow-num" aria-hidden="true">6</div>
+      <div class="flow-body">
+        <h3>Host screening, calibrated S/N floor &amp; archival audit</h3>
+        <p>Gaia DR3 astrometry and spectra screen binary hosts (RUWE, NSS, double-peaked images, RVS SB1), raw un-detrended calm-sky SAP flux checks detrending artifacts, six-regime null controls set the calibrated S/N ≥ 8.5 primary floor, every primary row receives seven Green / Yellow / Red checks, and all 60 Tier 1 Strong candidates undergo an independent six-channel archival audit.</p>
+        <div class="tier-split" role="group" aria-label="Deduplicated outputs">
+          <div class="tier-box tier-box-strong"><span class="tier-box-n">60</span><span>Tier 1 Strong (58 unlisted; 58/60 audit CLEAN, 0 EBs)</span></div>
+          <div class="tier-box tier-box-cand"><span class="tier-box-n">253</span><span>Tier 2 Candidate (S/N ≥ 8.5)</span></div>
+          <div class="tier-box"><span class="tier-box-n">473</span><span>Archived Watchlist (7.1 ≤ S/N &lt; 8.5)</span></div>
         </div>
-      </li>
-      <li class="flow-step" id="st-merge">
-        <div class="flow-num" aria-hidden="true">2</div>
-        <div class="flow-body">
-          <h3>Merge</h3>
-          <p>The search shards are merged, the detection cuts are applied (SDE at least 7, S/N at least 7.1, three or more transits) and every signal is cross-matched against known planets, TOIs, community TOIs and eclipsing binaries. Signals with any rejecting flag from the automated tests are dropped.</p>
-          <p class="stage-count"><span class="num">467</span> of 38,751 signals removed here (waves 1–8, <code>REJECTION.md</code>)</p>
-          <p class="stage-count"><span class="num">34,310</span> of 38,284 signals removed here (waves 1–8, <code>REJECTION.md</code>)</p>
-        </div>
-      </li>
-      <li class="flow-step" id="st-harmonic">
-        <div class="flow-num" aria-hidden="true">3</div>
-        <div class="flow-body">
-          <h3>Harmonic prefilter</h3>
-          <p>Harmonic aliases of stronger signals on the same star are removed (extended in later waves to period ratios of 5, 6, 5/2 and 7/2), and sub-day signals are cut by period before the expensive vetting.</p>
-          <p class="stage-count"><span class="num">1,903</span> of 3,974 signals removed here (waves 1–8, <code>REJECTION.md</code>)</p>
-        </div>
-      </li>
-      <li class="flow-step" id="st-deep">
-        <div class="flow-num" aria-hidden="true">4</div>
-        <div class="flow-body">
-          <h3>Deep vet</h3>
-          <p>The survivors are vetted again in full, with SPOC threshold-crossing events, neighbouring stars and diagnostic figures.</p>
-          <p class="stage-count"><span class="num">333</span> of 2,071 signals removed here (waves 1–8, <code>REJECTION.md</code>)</p>
-        </div>
-      </li>
-      <li class="flow-step" id="st-round2">
-        <div class="flow-num" aria-hidden="true">5</div>
-        <div class="flow-body">
-          <h3>Round two</h3>
-          <p>Five further checks: per-sector depths agree; the star's own inverted ("flipped") light curve shows no comparable signal; an independent Transit Least Squares search finds the same period; a point-spread-function fit to TESS cutouts finds no neighbouring star that fits the dip better than the target; and the TRICERATOPS false-positive probability is at most 0.5.</p>
-          <p class="stage-count"><span class="num">1,391</span> of 1,716 signals removed here (waves 1–8, <code>REJECTION.md</code>)</p>
-          <p class="stage-count"><span class="num">325</span> signals passed every check in those waves.</p>
-        </div>
-      </li>
-      <li class="flow-step" id="st-robust">
-        <div class="flow-num" aria-hidden="true">6</div>
-        <div class="flow-body">
-          <h3>Robustness</h3>
-          <p>Detrending-stability and held-out-prediction checks test whether a signal depends on the detrending or on the sectors used to find it. In this release, <code>checks_failed</code> names the stability check for 8 signals and the prediction check for 16.</p>
-        </div>
-      </li>
-      <li class="flow-step flow-branch" id="st-tiers">
-        <div class="flow-num" aria-hidden="true">7</div>
-        <div class="flow-body">
-          <h3>Tiers</h3>
-          <p>A signal is <span class="tier tier-strong">strong</span> only if it meets all six criteria below; otherwise it is a <span class="tier tier-candidate">candidate</span>. A criterion with no measurement counts as missed, so no signal is strong by default.</p>
-          <div class="tier-split" role="group" aria-label="Tier outcome">
-            <div class="tier-box tier-box-strong"><span class="tier-box-n">54</span><span>strong: all six criteria met</span></div>
-            <div class="tier-box tier-box-cand"><span class="tier-box-n">153</span><span>candidate: at least one missed</span></div>
-          </div>
-        </div>
-      </li>
-      <li class="flow-step" id="st-audits">
-        <div class="flow-num" aria-hidden="true">8</div>
-        <div class="flow-body">
-          <h3>Neighbour and background audits</h3>
-          <p>Added in later waves: a multi-cutout gate for close neighbours that could be blended eclipsing binaries, a test for the same dip on other stars of the same detector (common-mode systematics), a background-flux (SAP_BKG) audit for scattered light, an out-of-transit audit of ultra-short periods for ellipsoidal or contact-binary variation, and multi-sector pixel stacking. Signals that fail are moved to a doubtful list and are not released. The raw (SAP) against corrected (PDCSAP) flux comparison is reported but does not set the tier: 36 released signals carry a caution and 5 a fail.</p>
-        </div>
-      </li>
-      <li class="flow-step" id="st-novelty">
-        <div class="flow-num" aria-hidden="true">9</div>
-        <div class="flow-body">
-          <h3>Novelty</h3>
-          <p>Every signal is looked up, by host star and period (within 1%, or half or double), in catalogues, archives, papers and public candidate lists. A signal listed earlier is credited to that listing and counted as previously reported; the rest are new.</p>
-          <div class="tier-split" role="group" aria-label="Novelty outcome">
-            <div class="tier-box tier-box-first"><span class="tier-box-n">136</span><span>new</span></div>
-            <div class="tier-box"><span class="tier-box-n">71</span><span>previously reported (independent recoveries)</span></div>
-          </div>
-        </div>
-      </li>
-    </ol>
-  </figure>
+      </div>
+    </li>
+  </ol>
 
-  <section class="section" aria-labelledby="h-checks">
-    <h2 id="h-checks">Checks and tier rules</h2>
-    <p>The six criteria of the strong tier are the first six rows. The flipped-light-curve and TLS checks are round-two requirements that every released signal with data has passed; the raw-flux comparison is a warning only. Counting a criterion with no data as missed, 37 miss 1, 54 miss 2, 43 miss 3, 18 miss 4, 1 miss 5 of the six strong criteria among the candidates. Per-signal check values are in the <a href="candidates.html">candidate explorer</a>.</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Check results">
-<table class="data-table"><caption>Check results for every released signal, counted from the <code>check_*</code> columns of <code>candidates.csv</code></caption>
-<thead><tr><th scope="col">Check</th><th scope="col">Requirement</th><th scope="col">Sets tier</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Fail</th><th scope="col" class="num">Caution</th><th scope="col" class="num">No data</th></tr></thead><tbody>
-<tr><th scope="row">Radius</th><td>radius at most 4 Earth radii</td><td>yes</td><td class="num">199</td><td class="num">6</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">S/N</th><td>signal-to-noise ratio at least 9.5</td><td>yes</td><td class="num">90</td><td class="num">115</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">FPP</th><td>TRICERATOPS false-positive probability at most 0.1</td><td>yes</td><td class="num">138</td><td class="num">60</td><td class="num">0</td><td class="num">9</td></tr>
-<tr><th scope="row">Pixels</th><td>pixel fit puts the dip on the target (target pixel S/N at least 6, no better-fitting neighbour, no unresolved contaminant)</td><td>yes</td><td class="num">97</td><td class="num">108</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">Sectors</th><td>per-sector depths agree (chi-square p at least 0.05)</td><td>yes</td><td class="num">179</td><td class="num">23</td><td class="num">0</td><td class="num">5</td></tr>
-<tr><th scope="row">Gaia</th><td>no sign of a binary host in Gaia DR3 (RUWE at most 1.4, no orbit solution)</td><td>yes</td><td class="num">178</td><td class="num">27</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">Flipped</th><td>the star's inverted light curve shows no comparable signal (round two)</td><td>no</td><td class="num">205</td><td class="num">0</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">TLS</th><td>an independent Transit Least Squares search finds the same period (round two)</td><td>no</td><td class="num">205</td><td class="num">0</td><td class="num">0</td><td class="num">2</td></tr>
-<tr><th scope="row">Raw SAP</th><td>the dip is present in raw (SAP) as well as corrected (PDCSAP) flux; reported, does not set the tier</td><td>no</td><td class="num">126</td><td class="num">5</td><td class="num">36</td><td class="num">40</td></tr>
-</tbody></table></div>
+  <section class="section" id="checks" aria-labelledby="h-checks">
+    <h2 id="h-checks">Seven Green / Yellow / Red readiness checks</h2>
+    <p>Every primary candidate (313 total) is graded across seven transparent checks (Table 2 of the paper): Green (passes), Yellow (inconclusive), Red (counter-evidence), or Gray <code>-</code> (missing input data). Overall grades: 57 Green, 116 Yellow, 140 Red.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Seven readiness checks">
+      <table class="data-table">
+        <caption>Seven-check grading rubric across all 313 primary candidates</caption>
+        <thead>
+          <tr>
+            <th scope="col">Check</th>
+            <th scope="col">Green (passes)</th>
+            <th scope="col">Yellow (inconclusive)</th>
+            <th scope="col">Red (counter-evidence)</th>
+            <th scope="col" class="num">Red</th>
+            <th scope="col" class="num">No data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1. S/N</th><td>S/N ≥ 9.5</td><td>8.5 ≤ S/N &lt; 9.5</td><td>S/N &lt; 7.1</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><th scope="row">2. Pixels</th><td>Pixel S/N ≥ 6.0, clean</td><td>Pixel S/N &lt; 6.0, no flag</td><td>Unresolved neighbor, wide-core, or fail</td><td class="num">94</td><td class="num">11</td></tr>
+          <tr><th scope="row">3. FPP</th><td>FPP &lt; 0.10 &amp; NFPP &lt; 0.01</td><td>0.10 ≤ FPP &lt; 0.25 or 0.01 ≤ NFPP &lt; 0.10</td><td>FPP ≥ 0.25 or NFPP ≥ 0.10</td><td class="num">35</td><td class="num">0</td></tr>
+          <tr><th scope="row">4. Gaia</th><td>RUWE &lt; 1.4, clean DR3</td><td>(not used)</td><td>RUWE ≥ 1.4, NSS, double-peaked ≥ 20%, or RVS SB1</td><td class="num">32</td><td class="num">2</td></tr>
+          <tr><th scope="row">5. Raw SAP</th><td>Calm-sky raw SAP ≥ 3.0σ</td><td>Calm &lt; 3.0σ or unmeasured, all-SAP ≥ 3.0σ</td><td>All raw SAP &lt; 3.0σ</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><th scope="row">6. Left-out</th><td>Left-out sector p &lt; 0.05, stable</td><td>0.05 ≤ p &lt; 0.50</td><td>Detrending instability or p ≥ 0.50</td><td class="num">27</td><td class="num">68</td></tr>
+          <tr><th scope="row">7. Size</th><td>R<sub>p</sub> ≤ 4.0 R⊕</td><td>4.0 &lt; R<sub>p</sub> &lt; 15.0 R⊕</td><td>R<sub>p</sub> ≥ 15.0 R⊕</td><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <section class="section" id="comparison" aria-labelledby="h-comparison">
-    <h2 id="h-comparison">Overlap with eumemic/exoplanets</h2>
-    <p><a href="https://github.com/eumemic/exoplanets">eumemic/exoplanets</a> is an independent public TESS search of nearby K and M dwarfs and TOI hosts posted from October 2026. Matching by TIC and period (within 1%, or half/double) against their tables as of 1 December 2026 shows 61 shared signals (30 strong here) and 146 signals not listed there (136 new, 10 previously reported elsewhere) (the cross-match file's own <code>our_tier</code> column was written before the final tier revision and differs for 4 signals; it calls the candidate tier <code>other</code>). Credit for first listing of shared signals belongs to eumemic.</p>
-    <dl class="stat-grid stat-grid-3">
-      <div class="stat"><dt>Our signals</dt><dd>207</dd></div>
-      <div class="stat"><dt>Listed by eumemic</dt><dd>61</dd></div>
-      <div class="stat"><dt>Not listed by eumemic</dt><dd>146</dd></div>
-    </dl>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Overlap by tier">
-<table class="data-table"><caption>Our signals listed in eumemic/exoplanets, by our tier</caption><thead><tr><th scope="col">Our tier</th><th scope="col" class="num">Our signals</th><th scope="col" class="num">Listed by eumemic</th><th scope="col" class="num">with an eumemic tier</th><th scope="col" class="num">in signal-level tables only</th><th scope="col" class="num">Not listed</th></tr></thead><tbody>
-<tr><th scope="row">strong</th><td class="num">54</td><td class="num">30</td><td class="num">22</td><td class="num">8</td><td class="num">24</td></tr>
-<tr><th scope="row">candidate</th><td class="num">153</td><td class="num">31</td><td class="num">14</td><td class="num">17</td><td class="num">122</td></tr>
-<tr class="total"><th scope="row">All</th><td class="num">207</td><td class="num">61</td><td class="num">36</td><td class="num">25</td><td class="num">146</td></tr></tbody></table></div>
-    <p class="small muted">Inspect every overlapping signal in the single canonical table using the <a href="candidates.html#eumemic">In eumemic filter</a>, or download <a href="data/eumemic_crossmatch.csv"><code>eumemic_crossmatch.csv</code></a>. Both projects descend from Pavel Rabtsevich's TIC 4206066 study (<a href="https://doi.org/10.5281/zenodo.22967456">write-up</a>). Eumemic methods and tables credited to <a href="https://github.com/eumemic/exoplanets">github.com/eumemic/exoplanets</a> (code MIT, results CC BY 4.0).</p>
+  <section class="section" id="validation" aria-labelledby="h-val">
+    <h2 id="h-val">End-to-end validation &amp; six-regime null calibration</h2>
+    <p>The complete six-stage pipeline was tested end to end on 200 confirmed-planet hosts, 200 astrophysical false-positive hosts, 96 shallow false positives (&lt; 1,000 ppm), a frozen host-grouped held-out ROC split, 29,976 period-matched inverted and scrambled null light curves across every blind search regime, 59,910 multi-regime synthetic transit injections, un-detrended raw SAP flux, and a full 60/60 Tier 1 independent archival audit.</p>
+
+    <div class="figure-grid">
+      <figure class="figure">
+        <a href="figures/fig2_survey_footprint.png"><img src="figures/fig2_survey_footprint.png" alt="Host-star temperature versus distance coverage across F, G, K, and M dwarfs and candidate yield per 1,000 star-searches across all six blind regimes and companion waves." loading="lazy"></a>
+        <figcaption><strong>Stellar footprint and yield (Figure 2).</strong> Coverage across M, K, G, and F stars and primary / Strong yield per 1,000 star-searches across all six blind regimes plus targeted companion waves.</figcaption>
+      </figure>
+      <figure class="figure">
+        <a href="figures/fig3_ground_truth_and_roc.png"><img src="figures/fig3_ground_truth_and_roc.png" alt="End-to-end ground-truth survival funnel showing 98.5% FP rejection and frozen held-out ROC audit showing Stage 5-6 physical vetting gates slashing FPR from 28% down to 1.2%." loading="lazy"></a>
+        <figcaption><strong>Ground-truth funnel &amp; held-out ROC (Figure 3).</strong> 98.5% astrophysical FP rejection (96.9% on shallow FPs, 0 Strong). On the frozen held-out split, S/N alone beats the multivariate model (Round-2 AUC 0.956 vs 0.913; Stage-3 AUC 0.910 vs 0.869), and Stage 5 to 6 physical gates cut FPR from 28% down to 1.2%.</figcaption>
+      </figure>
+      <figure class="figure">
+        <a href="figures/fig4_six_regime_nulls.png"><img src="figures/fig4_six_regime_nulls.png" alt="Six-regime null false-alarm drop across 29,976 curves and empirical signal purity curve showing the sharp calibration knee at S/N = 8.5." loading="lazy"></a>
+        <figcaption><strong>Six-regime null controls (Figure 4).</strong> Across all five non-USP regimes combined, only 2 of 25,982 null curves leak (2.9% false-alarm fraction). Below S/N 8.5, expected noise accounts for ~76% of detections (archived separately in <code>watchlist.csv</code>); USP Tier 2 signals remain noise-dominated while zero USP nulls reach Tier 1 Strong.</figcaption>
+      </figure>
+      <figure class="figure">
+        <a href="figures/fig5_completeness_multiregime.png"><img src="figures/fig5_completeness_multiregime.png" alt="Smooth continuous Stage-2 completeness heatmap with 25%, 50%, 75%, 90%, and 95% contours and smooth five-regime sensitivity curves across 59,910 synthetic injections." loading="lazy"></a>
+        <figcaption><strong>Multi-regime injection completeness (Figure 5).</strong> Stage-2 recovery across 59,910 simulated transits at S/N ≥ 8.5: 75.5% USP, 64.4% G, 57.1% F, 41.1% K/M, and 20.5% temperate/HZ, with 25% to 95% iso-completeness contours.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="figure-wide" style="margin-top:24px;">
+      <a href="figures/fig6_redteam_and_rawflux.png"><img src="figures/fig6_redteam_and_rawflux.png" alt="Un-detrended raw-flux verification scatter and Green/Yellow/Red diagnostic tiles for all 60 Tier 1 Strong archival audits and all 313 primary readiness checks." loading="lazy"></a>
+      <figcaption><strong>Raw-flux check &amp; 60/60 Tier 1 independent archival audit (Figure 6).</strong> 283/293 (96.6%) measured primary candidates and 59/60 (98.3%) Tier 1 Strong exceed 3σ in calm-sky raw SAP flux (312/313 across all raw SAP). Across all six independent archival audit channels, 58/60 (96.7%) Tier 1 Strong targets are CLEAN with zero eclipsing binaries.</figcaption>
+    </figure>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Six-regime null calibration" style="margin-top:24px;">
+      <table class="data-table">
+        <caption>Six-regime period-matched null calibration across 29,976 curves (Table 4 of the paper)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Blind survey regime</th>
+            <th scope="col">Period (d)</th>
+            <th scope="col" class="num">Blind stars</th>
+            <th scope="col" class="num">Blind passes</th>
+            <th scope="col" class="num">Null curves</th>
+            <th scope="col" class="num">Null leaks</th>
+            <th scope="col">Implied FA (95% CI)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">K/M standard (<code>km</code>)</th><td>0.5 to 20</td><td class="num">44,081</td><td class="num">77</td><td class="num">9,984</td><td class="num">1</td><td>5.7% (0.7 to 28.3%)</td></tr>
+          <tr><th scope="row">G dwarfs (<code>gdwarf</code>)</th><td>0.5 to 20</td><td class="num">65,353</td><td class="num">87</td><td class="num">4,000</td><td class="num">0</td><td>0.0% (0.0 to 52.4%)</td></tr>
+          <tr><th scope="row">Temperate / HZ (<code>hz</code>)</th><td>18 to 100</td><td class="num">149,309</td><td class="num">88</td><td class="num">3,998</td><td class="num">0</td><td>0.0% (0.0 to 100%)</td></tr>
+          <tr><th scope="row">CVZ long (<code>cvz_long</code>)</th><td>80 to 250</td><td class="num">12,377</td><td class="num">8</td><td class="num">4,000</td><td class="num">0</td><td>0.0% (0.0 to 100%)</td></tr>
+          <tr><th scope="row">Bright F dwarfs (<code>fdwarf</code>)</th><td>0.5 to 20</td><td class="num">13,765</td><td class="num">11</td><td class="num">4,000</td><td class="num">1</td><td>31.3% (3.8 to 100%)</td></tr>
+          <tr class="total"><th scope="row">Five non-USP regimes</th><td>0.5 to 250</td><td class="num">284,885</td><td class="num">271</td><td class="num">25,982</td><td class="num">2</td><td>2.9%</td></tr>
+          <tr><th scope="row">Ultra-short-period (<code>usp</code>)</th><td>0.2 to 0.5</td><td class="num">94,219</td><td class="num">32</td><td class="num">3,994</td><td class="num">2</td><td>100% (31.7 to 100%; 0 Strong)</td></tr>
+          <tr class="total"><th scope="row">All six blind regimes</th><td>0.2 to 250</td><td class="num">379,104</td><td class="num">303</td><td class="num">29,976</td><td class="num">4</td><td>18.2% (10.4 to 68.9%)</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="section" aria-labelledby="h-note">
-    <h2 id="h-note">Full research note &amp; archive</h2>
-    <p>Rather than duplicating the manuscript and rejection tables in HTML, the complete methods, pipeline validation (known-planet recovery, synthetic injection-recovery, inverted-light-curve false-alarm tests), and references are maintained in one place:</p>
+    <h2 id="h-note">Full research paper &amp; downloads</h2>
+    <p>Read the complete 27-page paper (including all 34 target groups in Appendix A, flagged Tier 1 rows in Appendix B, all 60 Tier 1 Strong candidates in Appendix C, and all 253 Tier 2 Candidate signals in Appendix D) or download the complete Zenodo archive:</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="files/candidates_note.pdf">Read the PDF note</a>
-      <a class="action-link" href="https://doi.org/10.5281/zenodo.24733521">Zenodo record (version 2)</a>
-      <a class="action-link" href="data/candidates.csv">Download candidates.csv</a>
+      <a class="btn btn-primary" href="files/open_pipeline.pdf">Read full paper (PDF)</a>
+      <a class="action-link" href="https://doi.org/10.5281/zenodo.25143369">Zenodo record (doi:10.5281/zenodo.25143369)</a>
+      <a class="action-link" href="data/candidates.csv">candidates.csv (313)</a>
+      <a class="action-link" href="data/watchlist.csv">watchlist.csv (473)</a>
+      <a class="action-link" href="data/redteam_audit.csv">redteam_audit.csv (60)</a>
     </div>
   </section>
 </main>
@@ -190,9 +214,9 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-meta">
-      <p>Pages generated on 2 December 2026 from the release tables; pages and data are in <a href="https://github.com/AClaybrook/tess-planet-candidates">the public repository</a>. Cite the Zenodo record: <a href="https://doi.org/10.5281/zenodo.24733521">doi:10.5281/zenodo.24733521</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
+      <p>Published 12 December 2026 from the Zenodo release tables. Cite: <a href="https://doi.org/10.5281/zenodo.25143369">doi:10.5281/zenodo.25143369</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
     </div>
-    <p class="footer-ack">This research uses data collected by the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute, and the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, operated by the California Institute of Technology under contract with NASA under the Exoplanet Exploration Program.</p>
+    <p class="footer-ack">This research uses public data collected by NASA's TESS mission (MAST, STScI), the European Space Agency mission Gaia (DPAC), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).</p>
   </div>
 </footer>
 <script src="assets/common.js" defer></script>
