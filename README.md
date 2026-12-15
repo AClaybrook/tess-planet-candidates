@@ -8,7 +8,7 @@ A six-stage transit search across **340,613 nearby F, G, K, and M stars** (`476,
   - [`data/tier1_strong_candidates.csv`](data/tier1_strong_candidates.csv) (70 Tier 1 Strong candidates + full six-channel independent archival audit)
   - [`data/tier2_candidates.csv`](data/tier2_candidates.csv) (282 Tier 2 candidates)
   - [`data/tier3_watchlist.csv`](data/tier3_watchlist.csv) (649 archived Tier 3 low-significance watchlist signals)
-- **Citable Zenodo record (15 December 2026):** [doi:10.5281/zenodo.25254330](https://doi.org/10.5281/zenodo.25254330)
+- **Citable Zenodo record (15 December 2026):** [doi:10.5281/zenodo.25256769](https://doi.org/10.5281/zenodo.25256769)
 - **All release versions (concept DOI):** [doi:10.5281/zenodo.24680207](https://doi.org/10.5281/zenodo.24680207) (supersedes [doi:10.5281/zenodo.25143369](https://doi.org/10.5281/zenodo.25143369))
 - **Archived earlier sub-study:** [`TOI-1467-candidate-2/`](TOI-1467-candidate-2/)
 
