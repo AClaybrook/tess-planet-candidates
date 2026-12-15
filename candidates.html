@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Candidate explorer · TESS Nearby-Star Transit Survey</title>
-<meta name="description" content="Search, filter, sort, and inspect all 313 calibrated exoplanet candidates across nearby F, G, K, and M stars, with 7-check grades, ground-based follow-up S/N, and interactive light curves.">
+<meta name="description" content="Search, filter, sort, and inspect all 352 exoplanet candidates across nearby F, G, K, and M stars, with 7-check grades, ground-based follow-up S/N, and interactive light curves.">
 <meta property="og:title" content="Candidate explorer · TESS Nearby-Star Transit Survey">
-<meta property="og:description" content="Interactive table of all 313 calibrated TESS planet candidates (60 Tier 1 Strong, 253 Tier 2 Candidate) with downloadable CSVs and folded light curves.">
+<meta property="og:description" content="Interactive table of all 352 TESS planet candidates (70 Tier 1 Strong, 282 Tier 2 Candidate) with downloadable CSVs and folded light curves.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,31 +35,31 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Published release, 12 December 2026 (<a href="https://doi.org/10.5281/zenodo.25143369">doi:10.5281/zenodo.25143369</a>):</span> Every row is an <em>unconfirmed planet candidate</em> pending independent follow-up.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Published release, 15 December 2026 (<a href="https://doi.org/10.5281/zenodo.25254330">doi:10.5281/zenodo.25254330</a>):</span> Every row is an <em>unconfirmed planet candidate</em> pending independent follow-up.</div></div>
 
 <main id="main" class="container">
   <header class="page-head">
     <h1 id="page-title">Candidate explorer</h1>
-    <p class="lede">All <span data-stat="n_signals">313</span> null-calibrated primary candidates (S/N ≥ 8.5) across <span data-stat="n_stars">298</span> nearby F, G, K, and M stars. Click any row to open its full parameter dossier, seven Green / Yellow / Red readiness checks, ground-based follow-up S/N, independent archival audit verdict, and folded TESS light curve (pre-rendered for <span data-stat="n_with_plots">91</span> cached targets).</p>
+    <p class="lede">All <span data-stat="n_signals">352</span> null-calibrated primary candidates (S/N ≥ 8.5) across <span data-stat="n_stars">333</span> nearby F, G, K, and M stars. Click any row to open its full parameter dossier, seven Green / Yellow / Red readiness checks, ground-based follow-up S/N, independent archival audit verdict, and folded TESS light curve (pre-rendered for <span data-stat="n_with_plots">95</span> cached targets).</p>
   </header>
 
   <section class="legend" aria-labelledby="h-legend">
     <h2 id="h-legend" class="legend-title">Tiers &amp; readiness codes</h2>
     <dl class="legend-list">
-      <div><dt><span class="tier tier-strong">strong</span></dt><dd>Tier 1 Strong (60 candidates): S/N ≥ 9.5, pixel S/N ≥ 6.0, FPP ≤ 0.10, Gaia RUWE &lt; 1.4, clean grazing-EB guard, and audited across all six channels of the independent archival audit (58/60 CLEAN, 0 EBs).</dd></div>
-      <div><dt><span class="tier tier-candidate">candidate</span></dt><dd>Tier 2 Candidate (253 signals): passed automated vetting at S/N ≥ 8.5 and the tiered localized pixel floor, but inconclusive or flagged on at least one Tier 1 criterion. Note: USP Tier 2 signals remain noise-dominated.</dd></div>
-      <div><dt><span class="grade-dot grade-green"></span><span class="grade-dot grade-yellow"></span><span class="grade-dot grade-red"></span></dt><dd>Seven-check readiness code (<code>S/N, Pix, FPP, Gaia, SAP, Holdout, Size</code>): <code>G</code> pass, <code>Y</code> inconclusive, <code>R</code> counter-evidence, <code>-</code> no data (57 Green, 116 Yellow, 140 Red overall).</dd></div>
+      <div><dt><span class="tier tier-strong">strong</span></dt><dd>Tier 1 Strong (70 candidates): S/N ≥ 9.5, pixel S/N ≥ 6.0, FPP ≤ 0.10, Gaia RUWE &lt; 1.4, clean grazing-EB guard, and audited across all six channels of the independent archival audit (67/70 CLEAN, 0 EBs).</dd></div>
+      <div><dt><span class="tier tier-candidate">candidate</span></dt><dd>Tier 2 Candidate (282 signals): passed automated vetting at S/N ≥ 8.5 and the tiered localized pixel floor, but inconclusive or flagged on at least one Tier 1 criterion. Note: USP Tier 2 signals remain noise-dominated.</dd></div>
+      <div><dt><span class="grade-dot grade-green"></span><span class="grade-dot grade-yellow"></span><span class="grade-dot grade-red"></span></dt><dd>Seven-check readiness code (<code>S/N, Pix, FPP, Gaia, SAP, Holdout, Size</code>): <code>G</code> pass, <code>Y</code> inconclusive, <code>R</code> counter-evidence, <code>-</code> no data (67 Green, 133 Yellow, 152 Red overall).</dd></div>
     </dl>
   </section>
 
   <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
-    <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n" data-stat="n_signals">313</span></button>
-    <button type="button" class="qf" data-preset="strong" aria-pressed="false">Tier 1 Strong <span class="qf-n" data-stat="n_strong">60</span></button>
-    <button type="button" class="qf qf-new" data-preset="unlisted-strong" aria-pressed="false">Unlisted Strong <span class="qf-n" data-stat="n_unlisted_strong">58</span></button>
-    <button type="button" class="qf" data-preset="ground" aria-pressed="false">Ground ≤ 2 m <span class="qf-n" data-stat="n_ground_le_2m">117</span></button>
-    <button type="button" class="qf" data-preset="companions" aria-pressed="false">TOI/CTOI host <span class="qf-n" data-stat="n_toi_ctoi_host">59</span></button>
+    <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n" data-stat="n_signals">352</span></button>
+    <button type="button" class="qf" data-preset="strong" aria-pressed="false">Tier 1 Strong <span class="qf-n" data-stat="n_strong">70</span></button>
+    <button type="button" class="qf qf-new" data-preset="unlisted-strong" aria-pressed="false">Unlisted Strong <span class="qf-n" data-stat="n_unlisted_strong">68</span></button>
+    <button type="button" class="qf" data-preset="ground" aria-pressed="false">Ground ≤ 2 m <span class="qf-n" data-stat="n_ground_le_2m">144</span></button>
+    <button type="button" class="qf" data-preset="companions" aria-pressed="false">TOI/CTOI host <span class="qf-n" data-stat="n_toi_ctoi_host">65</span></button>
     <button type="button" class="qf qf-new" data-preset="hz" aria-pressed="false">Habitable Zone <span class="qf-n" data-stat="n_opt_hz">12</span></button>
-    <button type="button" class="qf" data-preset="green" aria-pressed="false">Green overall <span class="qf-n" data-stat="n_green">57</span></button>
+    <button type="button" class="qf" data-preset="green" aria-pressed="false">Green overall <span class="qf-n" data-stat="n_green">67</span></button>
   </div>
 
   <form class="filters" id="filters" aria-labelledby="h-filters" onsubmit="return false">
@@ -117,7 +117,7 @@
 
   <div class="table-wrap explorer-wrap" tabindex="0" role="region" aria-labelledby="explorer-caption">
     <table class="data-table explorer" id="explorer">
-      <caption id="explorer-caption">Primary catalog (313 candidates): sort by any column or click a star to open its dossier</caption>
+      <caption id="explorer-caption">Primary catalog (352 candidates): sort by any column or click a star to open its dossier</caption>
       <thead>
         <tr>
           <th scope="col" data-key="tic" aria-sort="none"><button type="button">Star</button></th>
@@ -133,16 +133,16 @@
           <th scope="col" data-key="traffic_light" aria-sort="none"><button type="button">Checks</button></th>
         </tr>
       </thead>
-      <tbody id="explorer-body"><tr><td colspan="11" class="muted">Loading all 313 candidates…</td></tr></tbody>
+      <tbody id="explorer-body"><tr><td colspan="11" class="muted">Loading all 352 candidates…</td></tr></tbody>
     </table>
   </div>
-  <p class="small muted">Full downloads: <a href="data/candidates.csv"><code>candidates.csv</code></a> (313 primary), <a href="data/watchlist.csv"><code>watchlist.csv</code></a> (473 archived low-significance signals between S/N 7.1 and 8.5), <a href="data/redteam_audit.csv"><code>redteam_audit.csv</code></a> (60/60 Tier 1 independent archival audit), and <a href="data/COLUMNS.md"><code>COLUMNS.md</code></a>.</p>
+  <p class="small muted">Full downloads: <a href="data/tier1_strong_candidates.csv"><code>tier1_strong_candidates.csv</code></a> (70 Tier 1 Strong + archival audit), <a href="data/tier2_candidates.csv"><code>tier2_candidates.csv</code></a> (282 Tier 2), and <a href="data/tier3_watchlist.csv"><code>tier3_watchlist.csv</code></a> (649 archived Tier 3 watchlist signals between S/N 7.1 and 8.5).</p>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-meta">
-      <p>Published 12 December 2026 from the Zenodo release tables. Cite: <a href="https://doi.org/10.5281/zenodo.25143369">doi:10.5281/zenodo.25143369</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
+      <p>Published 15 December 2026 from the Zenodo release tables. Cite: <a href="https://doi.org/10.5281/zenodo.25254330">doi:10.5281/zenodo.25254330</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
     </div>
     <p class="footer-ack">This research uses public data collected by NASA's TESS mission (MAST, STScI), the European Space Agency mission Gaia (DPAC), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).</p>
   </div>

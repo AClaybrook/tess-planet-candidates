@@ -196,7 +196,7 @@
       '<section aria-label="Light curve"><h3>Phase-folded TESS light curve</h3><div class="plots" data-plots="' + r.id + '">' +
       (r.plot ? '<div class="plot-loading">Loading folded light curve…</div>' :
         '<p class="muted small">Interactive light-curve preview is pre-rendered for ' + document.querySelector('[data-stat="n_with_plots"]').textContent +
-        ' cached targets (including our six showcase Tier 1 targets in <a href="figures/fig8_showcase_lightcurves.png">Figure 8</a>). Full ephemerides and raw-flux verification are listed in the dossier and <a href="data/candidates.csv">candidates.csv</a>.</p>') +
+        ' cached targets (including our six showcase Tier 1 targets in <a href="figures/fig8_showcase_lightcurves.png">Figure 8</a>). Full ephemerides and raw-flux verification are listed in the dossier and in <a href="data/tier1_strong_candidates.csv">tier1_strong_candidates.csv</a> / <a href="data/tier2_candidates.csv">tier2_candidates.csv</a>.</p>') +
       "</div></section></div></td></tr>";
   }
 
