@@ -17,7 +17,7 @@
     ["size", "Radius ≤ 4.0 R⊕"]
   ];
   var ICON = { pass: "✓", fail: "✕", caution: "!", "no data": "–" };
-  var LABEL = { pass: "Green (pass)", caution: "Yellow (inconclusive)", fail: "Red (counter-evidence)", "no data": "Gray (no data)" };
+  var LABEL = { pass: "Green (pass)", caution: "Yellow (inconclusive)", fail: "Red (fails)", "no data": "Gray (no data)" };
 
   function val(id) { var v = $(id).value.trim(); return v === "" ? null : Number(v); }
   function state() {
