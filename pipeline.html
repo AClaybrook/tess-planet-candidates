@@ -71,7 +71,7 @@
       <div class="flow-num" aria-hidden="true">2</div>
       <div class="flow-body">
         <h3>GPU search</h3>
-        <p>Rapid starspot rotation is removed with multi-harmonic fitting, slow drifts are flattened with a sliding Tukey biweight filter, and GPUs run a seasonal stack-and-slide Box Least Squares (BLS) search retaining peaks with initial S/N ≥ 7.1, SDE ≥ 10, and ≥ 3 transits across six blind regimes and targeted companion waves.</p>
+        <p>Rapid starspot rotation is removed with multi-harmonic fitting, slow drifts are flattened with a sliding Tukey biweight filter, and GPUs run a seasonal stack-and-slide Box Least Squares (BLS) search retaining peaks with initial S/N ≥ 7.1, SDE ≥ 10, and ≥ 3 transits across six blind regimes and targeted companion sweeps.</p>
         <p class="stage-count"><span class="num">577,181</span> initial peaks (59k shortlisted)</p>
       </div>
     </li>
@@ -105,7 +105,7 @@
         <h3>Host screening, calibrated S/N floor &amp; archival audit</h3>
         <p>Gaia DR3 astrometry and spectra screen binary hosts (RUWE, NSS, double-peaked images, RVS SB1), raw un-detrended calm-sky SAP flux checks detrending artifacts, six-regime null controls set the calibrated S/N ≥ 8.5 primary floor, every primary row receives seven Green / Yellow / Red checks, and all 70 Tier 1 Strong candidates undergo an independent six-channel archival audit.</p>
         <div class="tier-split" role="group" aria-label="Deduplicated outputs">
-          <div class="tier-box tier-box-strong"><span class="tier-box-n">70</span><span>Tier 1 Strong (68 unlisted; 67/70 audit CLEAN, 0 EBs)</span></div>
+          <div class="tier-box tier-box-strong"><span class="tier-box-n">70</span><span>Tier 1 Strong (68 unlisted; 67/70 audit clean, 0 EBs)</span></div>
           <div class="tier-box tier-box-cand"><span class="tier-box-n">282</span><span>Tier 2 Candidate (S/N ≥ 8.5)</span></div>
           <div class="tier-box"><span class="tier-box-n">649</span><span>Tier 3 Watchlist (7.1 ≤ S/N &lt; 8.5)</span></div>
         </div>
@@ -148,16 +148,16 @@
 
     <div class="figure-grid">
       <figure class="figure">
-        <a href="figures/fig2_survey_footprint.png"><img src="figures/fig2_survey_footprint.png" alt="Host-star temperature versus distance coverage across F, G, K, and M dwarfs and candidate yield per 1,000 star-searches across all six blind regimes and companion waves." loading="lazy"></a>
-        <figcaption><strong>Stellar footprint and yield (Figure 2).</strong> Coverage across M, K, G, and F stars and primary / Strong yield per 1,000 star-searches across all six blind regimes plus targeted companion waves.</figcaption>
+        <a href="figures/fig2_survey_footprint.png"><img src="figures/fig2_survey_footprint.png" alt="Host-star temperature versus distance coverage across F, G, K, and M dwarfs and candidate yield per 1,000 star-searches across all six blind regimes and companion sweeps." loading="lazy"></a>
+        <figcaption><strong>Stellar footprint and yield (Figure 2).</strong> Coverage across M, K, G, and F stars (with 17 distant TOI/CTOI companion hosts above 262 pc marked as upward triangles) and primary / Strong yield per 1,000 star-searches across all six blind regimes plus targeted companion sweeps.</figcaption>
       </figure>
       <figure class="figure">
         <a href="figures/fig3_ground_truth_and_roc.png"><img src="figures/fig3_ground_truth_and_roc.png" alt="End-to-end ground-truth survival funnel showing 98.0% FP rejection and frozen held-out ROC audit showing Stage 5-6 physical vetting gates slashing FPR from 28% down to 1.2%." loading="lazy"></a>
         <figcaption><strong>Ground-truth funnel &amp; held-out ROC (Figure 3).</strong> 54.5% confirmed-planet host recovery (109/200) and 98.0% astrophysical FP rejection (96.9% on shallow FPs, 0 Strong). On the frozen held-out split, S/N alone beats the multivariate model (Round-2 AUC 0.956 vs 0.913), and Stage 5 to 6 physical gates cut FPR from 28% down to 1.2%.</figcaption>
       </figure>
       <figure class="figure">
-        <a href="figures/fig4_six_regime_nulls.png"><img src="figures/fig4_six_regime_nulls.png" alt="Six-regime null false-alarm drop across 29,976 curves and empirical signal purity curve showing the sharp calibration knee at S/N = 8.5." loading="lazy"></a>
-        <figcaption><strong>Six-regime null controls (Figure 4).</strong> Across all five non-USP regimes combined, only 2 of 25,982 null curves leak (4.5% false-alarm fraction). Below S/N 8.5, expected noise accounts for roughly two-thirds to three-quarters of detections (archived separately in <code>tier3_watchlist.csv</code>); USP Tier 2 signals remain noise-dominated while zero USP nulls reach Tier 1 Strong.</figcaption>
+        <a href="figures/fig4_six_regime_nulls.png"><img src="figures/fig4_six_regime_nulls.png" alt="Six-regime null false-alarm drop across 29,976 curves and empirical signal purity curve comparing non-USP regimes (90% to 100% pure above S/N 8.5) against all six regimes including USP." loading="lazy"></a>
+        <figcaption><strong>Six-regime null controls (Figure 4).</strong> Across all five non-USP regimes combined, only 2 of 25,982 null curves leak (4.5% false-alarm fraction), keeping non-USP empirical purity at 90% to 100% across S/N ≥ 8.5 (solid green curve). Including USP (dashed red curve) pulls high-S/N purity down solely because two inverted USP null stars scale by 23.6 each, while zero USP nulls reach Tier 1 Strong.</figcaption>
       </figure>
       <figure class="figure">
         <a href="figures/fig5_completeness_multiregime.png"><img src="figures/fig5_completeness_multiregime.png" alt="Smooth continuous Stage-2 completeness heatmap with 25%, 50%, 75%, 90%, and 95% contours and smooth five-regime sensitivity curves across 59,910 synthetic injections." loading="lazy"></a>
@@ -167,7 +167,7 @@
 
     <figure class="figure-wide" style="margin-top:24px;">
       <a href="figures/fig6_redteam_and_rawflux.png"><img src="figures/fig6_redteam_and_rawflux.png" alt="Un-detrended raw-flux verification scatter and Green/Yellow/Red diagnostic tiles for all 70 Tier 1 Strong archival audits and all 352 primary readiness checks." loading="lazy"></a>
-      <figcaption><strong>Raw-flux check &amp; 70/70 Tier 1 independent archival audit (Figure 6).</strong> 316/330 (95.8%) measured primary candidates and 68/69 (98.6%) measured Tier 1 Strong exceed 3σ in calm-sky raw SAP flux (352/352 across all raw SAP). Across all six independent archival audit channels, 67/70 (95.7%) Tier 1 Strong targets are CLEAN with zero eclipsing binaries.</figcaption>
+      <figcaption><strong>Raw-flux check &amp; 70/70 Tier 1 independent archival audit (Figure 6).</strong> 316/330 (95.8%) measured primary candidates and 68/69 (98.6%) measured Tier 1 Strong exceed 3σ in calm-sky raw SAP flux (352/352 across all raw SAP). Across all six independent archival audit channels, 67/70 (95.7%) Tier 1 Strong targets are clean with zero eclipsing binaries.</figcaption>
     </figure>
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="Six-regime null calibration" style="margin-top:24px;">
