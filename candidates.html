@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Candidate explorer · TESS Nearby-Star Transit Survey</title>
-<meta name="description" content="Search, filter, sort, and inspect all 352 exoplanet candidates across nearby F, G, K, and M stars, with 7-check grades, ground-based follow-up S/N, and interactive light curves.">
-<meta property="og:title" content="Candidate explorer · TESS Nearby-Star Transit Survey">
-<meta property="og:description" content="Interactive table of all 352 TESS planet candidates (70 Tier 1 Strong, 282 Tier 2 Candidate) with downloadable CSVs and folded light curves.">
+<title>Candidates · TESS Nearby-Star Transit Survey</title>
+<meta name="description" content="Search, sort and inspect all 445 TESS signals in the catalog, with their checks, light curves and earlier listings.">
+<meta property="og:title" content="Candidates · TESS Nearby-Star Transit Survey">
+<meta property="og:description" content="Search, sort and inspect all 445 TESS signals in the catalog, with their checks, light curves and earlier listings.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,8 @@
     <nav class="site-nav" aria-label="Site">
       <a href="index.html">Overview</a>
       <a href="candidates.html" aria-current="page">Candidates</a>
-      <a href="transits.html">Strong transits</a>
-      <a href="pipeline.html">Methods &amp; validation</a>
+      <a href="transits.html">Upcoming transits</a>
+      <a href="pipeline.html">Methods</a>
     </nav>
     <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch between light and dark theme" title="Switch theme">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -35,116 +35,116 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Published release, 15 December 2026 (<a href="https://doi.org/10.5281/zenodo.25256769">doi:10.5281/zenodo.25256769</a>):</span> Every row is an <em>unconfirmed planet candidate</em> pending independent follow-up.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, 23 December 2026 (<a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
 
 <main id="main" class="container">
-  <header class="page-head">
-    <h1 id="page-title">Candidate explorer</h1>
-    <p class="lede">All <span data-stat="n_signals">352</span> null-calibrated primary candidates (S/N ≥ 8.5) across <span data-stat="n_stars">333</span> nearby F, G, K, and M stars. Click any row to open its full parameter dossier, seven Green / Yellow / Red readiness checks, ground-based follow-up S/N, independent archival audit verdict, and folded TESS light curve (pre-rendered for <span data-stat="n_with_plots">95</span> cached targets).</p>
-  </header>
+<header class="page-head">
+  <h1 id="page-title">Candidates</h1>
+  <p class="lede">Every signal in the catalog. Select a star to see its checks, its light curve where one is stored, and the list that already carries it.</p>
+</header>
 
-  <section class="legend" aria-labelledby="h-legend">
-    <h2 id="h-legend" class="legend-title">Tiers &amp; readiness codes</h2>
-    <dl class="legend-list">
-      <div><dt><span class="tier tier-strong">strong</span></dt><dd>Tier 1 Strong (70 candidates): S/N ≥ 9.5, pixel S/N ≥ 6.0, FPP ≤ 0.10, Gaia RUWE &lt; 1.4, clean grazing-EB guard, and audited across all six channels of the independent archival audit (67/70 CLEAN, 0 EBs).</dd></div>
-      <div><dt><span class="tier tier-candidate">candidate</span></dt><dd>Tier 2 Candidate (282 signals): passed automated vetting at S/N ≥ 8.5 and the tiered localized pixel floor, but inconclusive or flagged on at least one Tier 1 criterion. Note: USP Tier 2 signals remain noise-dominated.</dd></div>
-      <div><dt><span class="grade-dot grade-green"></span><span class="grade-dot grade-yellow"></span><span class="grade-dot grade-red"></span></dt><dd>Seven-check readiness code (<code>S/N, Pix, FPP, Gaia, SAP, Holdout, Size</code>): <code>G</code> pass, <code>Y</code> inconclusive, <code>R</code> fails (insufficient or counter-evidence), <code>-</code> no data (67 Green, 133 Yellow, 152 Red overall).</dd></div>
-    </dl>
-  </section>
+<section class="legend" aria-labelledby="h-legend">
+  <h2 id="h-legend" class="legend-title">What the tiers mean</h2>
+  <dl class="legend-list">
+    <div><dt><span class="tier tier-strong">Tier 1</span></dt><dd>Strong candidates. They stand clearly above the noise, have a false-positive probability (FPP) of at most 0.10, sit on the target star in the TESS images, and are not on ExoFOP.</dd></div>
+    <div><dt><span class="tier tier-candidate">Tier 2</span></dt><dd>The signal misses one of those limits, or a check raised a question. The reason is given for each one.</dd></div>
+    <div><dt><span class="tier tier-candidate">Tier 3</span></dt><dd>Weak signals (S/N below 8.5) that could easily be noise.</dd></div>
+    <div><dt><span class="tier tier-candidate">On ExoFOP</span></dt><dd>Already on the official list of TESS candidates.</dd></div>
+    <div><dt><span class="badge badge-first">none found</span></dt><dd>On none of the public lists checked. ★ marks the five strongest. Otherwise the last column names the list. "eumemic" is the public list <a href="https://github.com/eumemic/exoplanets">eumemic/exoplanets</a>, RAVEN is an automatic search (<a href="https://arxiv.org/abs/2603.22597">arXiv:2603.22597</a>), and SPOC is NASA's TESS pipeline.</dd></div>
+  </dl>
+</section>
 
-  <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
-    <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n" data-stat="n_signals">352</span></button>
-    <button type="button" class="qf" data-preset="strong" aria-pressed="false">Tier 1 Strong <span class="qf-n" data-stat="n_strong">70</span></button>
-    <button type="button" class="qf qf-new" data-preset="unlisted-strong" aria-pressed="false">Unlisted Strong <span class="qf-n" data-stat="n_unlisted_strong">68</span></button>
-    <button type="button" class="qf" data-preset="ground" aria-pressed="false">Ground ≤ 2 m <span class="qf-n" data-stat="n_ground_le_2m">144</span></button>
-    <button type="button" class="qf" data-preset="companions" aria-pressed="false">TOI/CTOI host <span class="qf-n" data-stat="n_toi_ctoi_host">65</span></button>
-    <button type="button" class="qf qf-new" data-preset="hz" aria-pressed="false">Habitable Zone <span class="qf-n" data-stat="n_opt_hz">12</span></button>
-    <button type="button" class="qf" data-preset="green" aria-pressed="false">Green overall <span class="qf-n" data-stat="n_green">67</span></button>
+<div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
+  <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n" data-stat="n_signals">445</span></button>
+  <button type="button" class="qf" data-preset="tier1" aria-pressed="false">Tier 1 <span class="qf-n" data-stat="n_tier1">101</span></button>
+  <button type="button" class="qf qf-new" data-preset="new" aria-pressed="false">New in Tier 1 <span class="qf-n" data-stat="n_new">26</span></button>
+  <button type="button" class="qf qf-new" data-preset="strongest" aria-pressed="false">Strongest new <span class="qf-n" data-stat="n_strongest">5</span></button>
+  <button type="button" class="qf" data-preset="ground" aria-pressed="false">Tier 1, telescope up to 2 m <span class="qf-n" data-stat="n_tier1_ground">57</span></button>
+</div>
+
+<form class="filters" id="filters" aria-labelledby="h-filters" onsubmit="return false">
+  <h2 id="h-filters" class="visually-hidden">Filters</h2>
+  <div class="field field-search">
+    <label for="f-q">Search TIC or list</label>
+    <input id="f-q" type="search" placeholder="e.g. 262607758" autocomplete="off">
   </div>
-
-  <form class="filters" id="filters" aria-labelledby="h-filters" onsubmit="return false">
-    <h2 id="h-filters" class="visually-hidden">Filters</h2>
-    <div class="field field-search">
-      <label for="f-q">Search TIC / group / TOI</label>
-      <input id="f-q" type="search" placeholder="e.g. 455211817 or gdwarf" autocomplete="off">
-    </div>
-    <fieldset class="field">
-      <legend>Tier</legend>
-      <label class="check"><input type="checkbox" name="tier" value="strong" checked> strong</label>
-      <label class="check"><input type="checkbox" name="tier" value="candidate" checked> candidate</label>
-    </fieldset>
-    <fieldset class="field range">
-      <legend>Period (days)</legend>
-      <input id="f-pmin" type="number" step="any" min="0" aria-label="Minimum period in days" placeholder="min">
-      <span aria-hidden="true">–</span>
-      <input id="f-pmax" type="number" step="any" min="0" aria-label="Maximum period in days" placeholder="max">
-    </fieldset>
-    <fieldset class="field range">
-      <legend>Radius (R⊕)</legend>
-      <input id="f-rmin" type="number" step="any" min="0" aria-label="Minimum radius in Earth radii" placeholder="min">
-      <span aria-hidden="true">–</span>
-      <input id="f-rmax" type="number" step="any" min="0" aria-label="Maximum radius in Earth radii" placeholder="max">
-    </fieldset>
-    <fieldset class="field range">
-      <legend>Distance (pc)</legend>
-      <input id="f-dmin" type="number" step="any" min="0" aria-label="Minimum distance in parsecs" placeholder="min">
-      <span aria-hidden="true">–</span>
-      <input id="f-dmax" type="number" step="any" min="0" aria-label="Maximum distance in parsecs" placeholder="max">
-    </fieldset>
-    <div class="field">
-      <label for="f-scope">Smallest scope</label>
-      <select id="f-scope">
-        <option value="">any</option>
-        <option value="0.4">≤ 0.4 m</option>
-        <option value="1.0">≤ 1.0 m</option>
-        <option value="2.0">≤ 2.0 m</option>
-      </select>
-    </div>
-    <fieldset class="field">
-      <legend>Flags</legend>
-      <label class="check"><input type="checkbox" id="f-unlisted"> unlisted on ExoFOP</label>
-      <label class="check"><input type="checkbox" id="f-toi"> TOI/CTOI host</label>
-      <label class="check"><input type="checkbox" id="f-hz"> optimistic HZ</label>
-      <label class="check"><input type="checkbox" id="f-green"> Green overall</label>
-    </fieldset>
-    <div class="field field-actions">
-      <button type="button" class="btn btn-small" id="f-reset">Reset</button>
-      <button type="button" class="btn btn-small" id="f-csv">Download view (CSV)</button>
-    </div>
-  </form>
-
-  <p class="row-count" id="row-count" role="status" aria-live="polite"></p>
-
-  <div class="table-wrap explorer-wrap" tabindex="0" role="region" aria-labelledby="explorer-caption">
-    <table class="data-table explorer" id="explorer">
-      <caption id="explorer-caption">Primary catalog (352 candidates): sort by any column or click a star to open its dossier</caption>
-      <thead>
-        <tr>
-          <th scope="col" data-key="tic" aria-sort="none"><button type="button">Star</button></th>
-          <th scope="col" data-key="tier" aria-sort="ascending"><button type="button">Tier</button></th>
-          <th scope="col" data-key="period_d" class="num" aria-sort="none"><button type="button">Period (d)</button></th>
-          <th scope="col" data-key="radius_earth" class="num" aria-sort="none"><button type="button">Radius (R⊕)</button></th>
-          <th scope="col" data-key="depth_ppm" class="num col-opt" aria-sort="none"><button type="button">Depth (ppm)</button></th>
-          <th scope="col" data-key="snr" class="num" aria-sort="none"><button type="button">S/N</button></th>
-          <th scope="col" data-key="fpp" class="num col-opt" aria-sort="none"><button type="button">FPP</button></th>
-          <th scope="col" data-key="distance_pc" class="num col-opt" aria-sort="none"><button type="button">Dist. (pc)</button></th>
-          <th scope="col" data-key="tmag" class="num col-opt" aria-sort="none"><button type="button">Tmag</button></th>
-          <th scope="col" data-key="min_aperture_m" class="col-opt" aria-sort="none"><button type="button">Scope</button></th>
-          <th scope="col" data-key="traffic_light" aria-sort="none"><button type="button">Checks</button></th>
-        </tr>
-      </thead>
-      <tbody id="explorer-body"><tr><td colspan="11" class="muted">Loading all 352 candidates…</td></tr></tbody>
-    </table>
+  <fieldset class="field">
+    <legend>Tier</legend>
+    <label class="check"><input type="checkbox" name="tier" value="Tier 1" checked> Tier 1</label>
+    <label class="check"><input type="checkbox" name="tier" value="Tier 2" checked> Tier 2</label>
+    <label class="check"><input type="checkbox" name="tier" value="Tier 3" checked> Tier 3</label>
+    <label class="check"><input type="checkbox" name="tier" value="On ExoFOP" checked> On ExoFOP</label>
+  </fieldset>
+  <fieldset class="field range">
+    <legend>Period (days)</legend>
+    <input id="f-pmin" type="number" step="any" min="0" aria-label="Minimum period in days" placeholder="min">
+    <span aria-hidden="true">–</span>
+    <input id="f-pmax" type="number" step="any" min="0" aria-label="Maximum period in days" placeholder="max">
+  </fieldset>
+  <fieldset class="field range">
+    <legend>Radius (R⊕)</legend>
+    <input id="f-rmin" type="number" step="any" min="0" aria-label="Minimum radius in Earth radii" placeholder="min">
+    <span aria-hidden="true">–</span>
+    <input id="f-rmax" type="number" step="any" min="0" aria-label="Maximum radius in Earth radii" placeholder="max">
+  </fieldset>
+  <fieldset class="field range">
+    <legend>Distance (pc)</legend>
+    <input id="f-dmin" type="number" step="any" min="0" aria-label="Minimum distance in parsecs" placeholder="min">
+    <span aria-hidden="true">–</span>
+    <input id="f-dmax" type="number" step="any" min="0" aria-label="Maximum distance in parsecs" placeholder="max">
+  </fieldset>
+  <div class="field">
+    <label for="f-scope">Telescope</label>
+    <select id="f-scope">
+      <option value="">any</option>
+      <option value="0.4">up to 0.4 m</option>
+      <option value="1.0">up to 1 m</option>
+      <option value="2.0">up to 2 m</option>
+    </select>
   </div>
-  <p class="small muted">Full downloads: <a href="data/tier1_strong_candidates.csv"><code>tier1_strong_candidates.csv</code></a> (70 Tier 1 Strong + archival audit), <a href="data/tier2_candidates.csv"><code>tier2_candidates.csv</code></a> (282 Tier 2), and <a href="data/tier3_watchlist.csv"><code>tier3_watchlist.csv</code></a> (649 archived Tier 3 watchlist signals between S/N 7.1 and 8.5).</p>
+  <fieldset class="field">
+    <legend>Show only</legend>
+    <label class="check"><input type="checkbox" id="f-new"> on no list checked</label>
+    <label class="check"><input type="checkbox" id="f-strongest"> the five strongest</label>
+  </fieldset>
+  <div class="field field-actions">
+    <button type="button" class="btn btn-small" id="f-reset">Reset</button>
+    <button type="button" class="btn btn-small" id="f-csv">Download view (CSV)</button>
+  </div>
+</form>
+
+<p class="row-count" id="row-count" role="status" aria-live="polite"></p>
+
+<div class="table-wrap explorer-wrap" tabindex="0" role="region" aria-labelledby="explorer-caption">
+  <table class="data-table explorer" id="explorer">
+    <caption id="explorer-caption">The full catalog. Sort by any column, or select a star for its details.</caption>
+    <thead>
+      <tr>
+        <th scope="col" data-key="tic" aria-sort="none"><button type="button">Star</button></th>
+        <th scope="col" data-key="tier" aria-sort="ascending"><button type="button">Tier</button></th>
+        <th scope="col" data-key="period_d" class="num" aria-sort="none"><button type="button">Period (d)</button></th>
+        <th scope="col" data-key="radius_earth" class="num" aria-sort="none"><button type="button">Radius (R⊕)</button></th>
+        <th scope="col" data-key="depth_ppm" class="num col-opt" aria-sort="none"><button type="button">Depth (ppm)</button></th>
+        <th scope="col" data-key="snr" class="num" aria-sort="none"><button type="button">S/N</button></th>
+        <th scope="col" data-key="fpp" class="num col-opt" aria-sort="none"><button type="button">FPP</button></th>
+        <th scope="col" data-key="distance_pc" class="num col-opt" aria-sort="none"><button type="button">Dist. (pc)</button></th>
+        <th scope="col" data-key="tmag" class="num col-opt" aria-sort="none"><button type="button">TESS mag</button></th>
+        <th scope="col" data-key="scope" class="col-opt" aria-sort="none"><button type="button">Telescope</button></th>
+        <th scope="col" data-key="listed_by" aria-sort="none"><button type="button">Listed by</button></th>
+      </tr>
+    </thead>
+    <tbody id="explorer-body"><tr><td colspan="11" class="muted">Loading the catalog…</td></tr></tbody>
+  </table>
+</div>
+<p class="small muted">"Telescope" is the smallest one on the ground that should see a single transit with an S/N of at least 5. It is an estimate from the star's brightness and the depth and length of the transit. Full tables: <a href="data/planet_candidates.csv"><code>planet_candidates.csv</code></a> and <a href="data/removed_signals.csv"><code>removed_signals.csv</code></a>.</p>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-meta">
-      <p>Published 15 December 2026 from the Zenodo release tables. Cite: <a href="https://doi.org/10.5281/zenodo.25256769">doi:10.5281/zenodo.25256769</a> (all versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>).</p>
+      <p>Austin Claybrook, ORCID <a href="https://orcid.org/0009-0002-7766-641X">0009-0002-7766-641X</a>. Please cite <a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>. Earlier versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>.</p>
     </div>
-    <p class="footer-ack">This research uses public data collected by NASA's TESS mission (MAST, STScI), the European Space Agency mission Gaia (DPAC), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).</p>
+    <p class="footer-ack">This research uses public data from NASA's TESS mission and Nancy Grace Roman Space Telescope (MAST, STScI), the ESA mission Gaia, SPHEREx, 2MASS, WISE and ZTF (IRSA), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).</p>
   </div>
 </footer>
 <script src="assets/common.js" defer></script>

@@ -6,6 +6,11 @@ Signal found in an independent search on 2026-11-26, first recorded about 23:00 
 Report of 2026-11-27. Not peer reviewed. This is a **planet candidate**, not
 a confirmed planet.
 
+**Earlier listing (note added 21 December 2026).** This signal was already public when this search found it.
+[arXiv:2607.23781](https://arxiv.org/abs/2607.23781), first posted on 26 July 2026, lists it as TOI-1467.02 with a period of
+3.1541296 d. That paper leaves the signal open, partly because Gaia's fit to the star hints at an unresolved companion. The
+detection described here was independent, but it was not the first.
+
 ![Summary figure](figures/toi1467_cand2_summary.png)
 
 ## Abstract
@@ -154,7 +159,7 @@ numbers were produced by the released code.
 ## 6. Status summary and other signals from the same first search
 
 Status as recorded in the repository's front page before the 30 November 2026 survey release
-([../tess-kmdwarf-search-2026-11/](../tess-kmdwarf-search-2026-11/)), which now carries this signal as a first report:
+([../tess-kmdwarf-search-2026-11/](../tess-kmdwarf-search-2026-11/)), which carries this signal as a first report. It was not the first: arXiv:2607.23781 listed it in July 2026.
 
 | Candidate | Host | Period (d) | Radius (R⊕) | Status | Report |
 |---|---|---|---|---|---|
@@ -175,6 +180,7 @@ checks.
 
 ## References
 
+- arXiv:2607.23781 (2026), uniform transit search of TESS M-dwarf TOI hosts (first listing of TOI-1467.02)
 - Giacalone et al. 2021, AJ 161, 24 (TRICERATOPS)
 - Hippke et al. 2019, AJ 158, 143 (wotan)
 - Hippke & Heller 2019, A&A 623, A39 (TLS)
