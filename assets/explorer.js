@@ -1,23 +1,27 @@
-/* Candidate explorer: quick presets, multi-field filters, sorting, rich 7-check dossiers,
+/* Candidate explorer: quick presets, multi-field filters, sorting, a detail panel for each signal,
    inline-SVG folded light curves, permalinks (#tic-<TIC>-<period>) and filtered CSV export. */
 (function () {
   "use strict";
   var TPC = window.TPC, $ = function (id) { return document.getElementById(id); };
-  var ROWS = [], COLUMNS = [], shown = [], open = {};
+  var ROWS = [], shown = [], open = {};
   var sort = { key: "tier", dir: 1 };
   var body = $("explorer-body");
 
-  var CHECKS = [
-    ["snr", "S/N ≥ 9.5"],
-    ["pixels", "Pixel fit ≥ 6σ, clean"],
-    ["fpp", "FPP < 0.10 & NFPP < 0.01"],
-    ["gaia", "Gaia DR3 RUWE < 1.4, single"],
-    ["sap", "Calm-sky raw SAP ≥ 3σ"],
-    ["holdout", "Left-out sector p < 0.05"],
-    ["size", "Radius ≤ 4.0 R⊕"]
-  ];
+  var TIERS = ["Tier 1", "Tier 2", "Tier 3", "On ExoFOP"];
+  // Where each limit of the paper's Table C1 stands for one signal: [label, state, value].
+  function checks(r) {
+    var prob = function (x, limit) { return x == null ? "no data" : (x <= limit ? "pass" : "caution"); };
+    var pix = { "on target": "pass", "passed the older test": "pass", unclear: "caution", "away from the star": "fail" }[r.pixel_test] || "no data";
+    return [
+      ["Signal strength", r.snr >= 8.5 ? "pass" : "caution", "S/N " + TPC.fmt(r.snr, 1)],
+      ["Source on the TESS images", pix, r.pixel_test],
+      ["False-positive probability", prob(r.fpp, 0.10), r.fpp == null ? "not run" : prob3(r.fpp) + " (limit 0.10)"],
+      ["Probability of a known neighbor", prob(r.nfpp, 0.05), r.nfpp == null ? "not run" : prob3(r.nfpp) + " (limit 0.05)"],
+      ["Full POD fit", prob(r.pod_fpp, 0.50), r.pod_fpp == null ? "not run" : "chance of a false positive " + prob3(r.pod_fpp)]
+    ];
+  }
+  function prob3(x) { return x < 0.01 ? x.toFixed(4) : x.toFixed(3); }
   var ICON = { pass: "✓", fail: "✕", caution: "!", "no data": "–" };
-  var LABEL = { pass: "Green (pass)", caution: "Yellow (inconclusive)", fail: "Red (fails)", "no data": "Gray (no data)" };
 
   function val(id) { var v = $(id).value.trim(); return v === "" ? null : Number(v); }
   function state() {
@@ -28,30 +32,28 @@
       rmin: val("f-rmin"), rmax: val("f-rmax"),
       dmin: val("f-dmin"), dmax: val("f-dmax"),
       scope: $("f-scope").value,
-      unlisted: $("f-unlisted").checked,
-      toiHost: $("f-toi").checked,
-      hz: $("f-hz").checked,
-      green: $("f-green").checked
+      fresh: $("f-new").checked,
+      strongest: $("f-strongest").checked
     };
   }
 
+  function preset(tiers, more) { return Object.assign({ tiers: tiers, scope: "", fresh: false, strongest: false }, more); }
   var PRESETS = {
-    all: { tiers: ["candidate", "strong"], scope: "", unlisted: false, toiHost: false, hz: false, green: false },
-    strong: { tiers: ["strong"], scope: "", unlisted: false, toiHost: false, hz: false, green: false },
-    "unlisted-strong": { tiers: ["strong"], scope: "", unlisted: true, toiHost: false, hz: false, green: false },
-    ground: { tiers: ["candidate", "strong"], scope: "2.0", unlisted: false, toiHost: false, hz: false, green: false },
-    companions: { tiers: ["candidate", "strong"], scope: "", unlisted: false, toiHost: true, hz: false, green: false },
-    hz: { tiers: ["candidate", "strong"], scope: "", unlisted: false, toiHost: false, hz: true, green: false },
-    green: { tiers: ["candidate", "strong"], scope: "", unlisted: false, toiHost: false, hz: false, green: true }
+    all: preset(TIERS),
+    tier1: preset(["Tier 1"]),
+    "new": preset(["Tier 1"], { fresh: true }),
+    strongest: preset(["Tier 1"], { fresh: true, strongest: true }),
+    ground: preset(["Tier 1"], { scope: "2.0" })
   };
+  var ALIAS = { strong: "tier1", "unlisted-strong": "new" };  // links from the previous release
 
   var qfButtons = document.querySelectorAll("#quick-filters [data-preset]");
   function currentPreset() {
-    var s = state(), t = s.tiers.slice().sort().join(",");
+    var s = state(), t = s.tiers.join(",");
     if (s.q || s.pmin != null || s.pmax != null || s.rmin != null || s.rmax != null || s.dmin != null || s.dmax != null) return null;
     for (var k in PRESETS) {
       var p = PRESETS[k];
-      if (p.tiers.join(",") === t && p.scope === s.scope && p.unlisted === s.unlisted && p.toiHost === s.toiHost && p.hz === s.hz && p.green === s.green) return k;
+      if (p.tiers.join(",") === t && p.scope === s.scope && p.fresh === s.fresh && p.strongest === s.strongest) return k;
     }
     return null;
   }
@@ -60,10 +62,8 @@
     $("filters").reset();
     document.querySelectorAll('input[name="tier"]').forEach(function (c) { c.checked = p.tiers.indexOf(c.value) >= 0; });
     $("f-scope").value = p.scope;
-    $("f-unlisted").checked = p.unlisted;
-    $("f-toi").checked = p.toiHost;
-    $("f-hz").checked = p.hz;
-    $("f-green").checked = p.green;
+    $("f-new").checked = p.fresh;
+    $("f-strongest").checked = p.strongest;
   }
   function syncQuick() {
     var k = currentPreset();
@@ -89,57 +89,47 @@
   }
   function passes(r, s) {
     var qDigits = s.q.replace(/\D/g, "");
-    var qMatch = !s.q || (qDigits && String(r.tic).indexOf(qDigits) >= 0) ||
-      (r.target_group && r.target_group.toLowerCase().indexOf(s.q) >= 0) ||
-      (r.toi_siblings && r.toi_siblings.toLowerCase().indexOf(s.q) >= 0);
+    var qMatch = !s.q || (qDigits.length > 2 && String(r.tic).indexOf(qDigits) >= 0) ||
+      r.listed_by.toLowerCase().indexOf(s.q) >= 0;
     return qMatch && s.tiers.indexOf(r.tier) >= 0 &&
       inRange(r.period_d, s.pmin, s.pmax) && inRange(r.radius_earth, s.rmin, s.rmax) && inRange(r.distance_pc, s.dmin, s.dmax) &&
-      scopeOk(r.min_aperture_m, s.scope) &&
-      (!s.unlisted || r.unlisted_exofop) &&
-      (!s.toiHost || r.known_toi_host || r.known_ctoi_host) &&
-      (!s.hz || r.in_hz) &&
-      (!s.green || r.traffic_light === "green");
+      scopeOk(r.scope, s.scope) && (!s.fresh || r.is_new) && (!s.strongest || r.strongest);
   }
 
   function cmp(a, b) {
     var k = sort.key, x, y;
-    if (k === "tier") { x = (a.tier === "strong" ? 0 : 1) * 1e4 + a.rank; y = (b.tier === "strong" ? 0 : 1) * 1e4 + b.rank; }
-    else if (k === "min_aperture_m") { x = TPC.scopeRank(a.min_aperture_m); y = TPC.scopeRank(b.min_aperture_m); }
-    else if (k === "traffic_light") {
-      var ord = { green: 0, yellow: 1, red: 2 };
-      x = ord[a.traffic_light] != null ? ord[a.traffic_light] : 3;
-      y = ord[b.traffic_light] != null ? ord[b.traffic_light] : 3;
-    } else { x = a[k]; y = b[k]; }
-    if (x == null && y == null) return a.rank - b.rank;
+    if (k === "tier") { x = TIERS.indexOf(a.tier); y = TIERS.indexOf(b.tier); }
+    else if (k === "scope") { x = TPC.scopeRank(a.scope); y = TPC.scopeRank(b.scope); }
+    else { x = a[k]; y = b[k]; }
+    if (x == null && y == null) return tie(a, b);
     if (x == null) return 1;
     if (y == null) return -1;
-    return (x < y ? -1 : x > y ? 1 : a.rank - b.rank) * sort.dir;
+    return x === y ? tie(a, b) : (x < y ? -1 : 1) * sort.dir;
   }
+  // Same order as the paper's Table 1: the strongest first, then new signals, then by false-positive probability.
+  function tie(a, b) { return (b.strongest - a.strongest) || (b.is_new - a.is_new) || ((a.fpp == null ? 1 : a.fpp) - (b.fpp == null ? 1 : b.fpp)); }
 
-  function gradeHtml(r) {
-    var g = r.traffic_light || "yellow";
-    var badge = '<span class="grade-dot grade-' + g + '" title="Overall readiness: ' + g + '"></span>' +
-      '<span class="code-mini" title="7 checks: S/N, Pix, FPP, Gaia, SAP, Holdout, Size">' + TPC.esc(r.check_code) + "</span>";
-    if (r.tier === "strong" && r.unlisted_exofop) badge += ' <span class="badge badge-first">unlisted</span>';
-    else if (r.in_hz) badge += ' <span class="badge badge-first">HZ</span>';
-    return badge;
+  function tierHtml(r) { return '<span class="tier tier-' + (r.tier === "Tier 1" ? "strong" : "candidate") + '">' + r.tier + "</span>"; }
+  function listedHtml(r) {
+    if (r.is_new) return '<span class="badge badge-first">none found' + (r.strongest ? " ★" : "") + "</span>";
+    return '<span class="small">' + TPC.esc(r.listed_by) + "</span>";
   }
 
   function rowHtml(r) {
     var o = !!open[r.id];
     return '<tr class="sig' + (o ? " is-open" : "") + '" id="' + r.id + '">' +
       '<th scope="row"><button type="button" class="expander" aria-expanded="' + o + '" aria-controls="d-' + r.id + '" data-id="' + r.id + '">' +
-      '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>TIC ' + r.tic + "</button></th>" +
-      '<td><span class="tier tier-' + r.tier + '">' + r.tier + "</span></td>" +
+      '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>TIC ' + r.tic + (r.planet ? " " + r.planet : "") + "</button></th>" +
+      "<td>" + tierHtml(r) + "</td>" +
       '<td class="num">' + TPC.fmt(r.period_d, 4) + "</td>" +
       '<td class="num">' + TPC.fmt(r.radius_earth, 2) + "</td>" +
       '<td class="num col-opt">' + TPC.fmtInt(r.depth_ppm) + "</td>" +
       '<td class="num">' + TPC.fmt(r.snr, 1) + "</td>" +
-      '<td class="num col-opt">' + (r.fpp == null ? "–" : (r.fpp < 0.01 ? r.fpp.toFixed(4) : r.fpp.toFixed(3))) + "</td>" +
+      '<td class="num col-opt">' + (r.fpp == null ? "–" : prob3(r.fpp)) + "</td>" +
       '<td class="num col-opt">' + TPC.fmt(r.distance_pc, 1) + "</td>" +
       '<td class="num col-opt">' + TPC.fmt(r.tmag, 2) + "</td>" +
-      '<td class="col-opt">' + TPC.esc(r.min_aperture_m || "–") + "</td>" +
-      "<td>" + gradeHtml(r) + "</td></tr>" +
+      '<td class="col-opt">' + TPC.esc(r.scope) + "</td>" +
+      "<td>" + listedHtml(r) + "</td></tr>" +
       (o ? detailHtml(r) : "");
   }
 
@@ -147,56 +137,41 @@
   function detailHtml(r) {
     var p = [
       kv("Period", TPC.pm(r.period_d, r.period_err_d, " d")),
-      kv("Epoch (BJD<sub>TDB</sub>)", TPC.pm(r.epoch_bjd_tdb, r.epoch_err_d)),
-      kv("Depth", TPC.pm(r.depth_ppm, r.depth_err_ppm, " ppm")),
+      kv("Mid-transit (BJD<sub>TDB</sub>)", TPC.pm(r.epoch_bjd_tdb, r.epoch_err_d)),
       kv("Duration", TPC.fmt(r.duration_h, 2) + " h"),
-      kv("Radius", TPC.pm(r.radius_earth, r.radius_err_earth, " R⊕")),
-      kv("Transit S/N", TPC.fmt(r.snr, 1)),
-      kv("Transits", r.n_transits == null ? "–" : r.n_transits),
-      kv("Insolation", r.insolation_earth == null ? "–" : TPC.fmt(r.insolation_earth, r.insolation_earth < 10 ? 2 : 0) + " S⊕" + (r.in_hz ? " (HZ)" : "")),
-      kv("Eq. temp. (A=0.3)", r.teq_k == null ? "–" : TPC.fmtInt(r.teq_k) + " K"),
-      kv("FPP / NFPP", (r.fpp == null ? "–" : r.fpp.toFixed(4)) + " / " + (r.nfpp == null ? "–" : r.nfpp.toFixed(4))),
-      kv("Pixel S/N", TPC.fmt(r.target_pixel_snr, 1)),
-      kv("Gaia RUWE", TPC.fmt(r.gaia_ruwe, 2)),
-      kv("Raw SAP (calm / all)", TPC.fmt(r.sap_calm_sigma, 1) + "σ / " + TPC.fmt(r.sap_all_sigma, 1) + "σ"),
-      kv("TESS mag / Dist.", TPC.fmt(r.tmag, 2) + " / " + TPC.fmt(r.distance_pc, 1) + " pc"),
-      kv("Host T<sub>eff</sub> / R<sub>*</sub>", (r.teff_k == null ? "–" : TPC.fmtInt(r.teff_k) + " K") + " / " + TPC.fmt(r.rstar_rsun, 2) + " R☉"),
-      kv("0.4 / 1.0 / 2.0 m S/N", TPC.fmt(r.ground_snr_0p4m, 1) + " / " + TPC.fmt(r.ground_snr_1p0m, 1) + " / " + TPC.fmt(r.ground_snr_2p0m, 1)),
-      kv("Smallest scope (S/N ≥ 5)", TPC.esc(r.min_aperture_m || "–")),
-      kv("Est. RV K", r.rv_k_ms == null ? "–" : TPC.fmt(r.rv_k_ms, 2) + " m/s")
+      kv("Depth", TPC.fmtInt(r.depth_ppm) + " ppm"),
+      kv("Radius", TPC.fmt(r.radius_earth, 2) + " R⊕"),
+      kv("TESS sectors", r.sectors),
+      kv("TESS mag / distance", TPC.fmt(r.tmag, 2) + " / " + TPC.fmt(r.distance_pc, 0) + " pc"),
+      kv("Star temperature", TPC.fmtInt(r.teff_k) + " K"),
+      kv("Star radius / mass", TPC.fmt(r.rstar, 2) + " R☉ / " + TPC.fmt(r.mstar, 2) + " M☉"),
+      kv("0.4 / 1 / 2 m telescope, S/N", r.ground_snr.map(function (x) { return TPC.fmt(x, 1); }).join(" / ")),
+      kv("Smallest telescope", TPC.esc(r.scope))
     ].join("");
 
-    var checks = CHECKS.map(function (c) {
-      var st = r["check_" + c[0]] || "no data", cls = "ck-" + st.replace(" ", "");
-      return '<li class="' + cls + '"><span class="ci" aria-hidden="true">' + (ICON[st] || "?") + '</span><span><span class="cl">' + c[1] +
-        '</span> <span class="cs">' + (LABEL[st] || st) + "</span></span></li>";
+    var list = checks(r).map(function (c) {
+      return '<li class="ck-' + c[1].replace(" ", "") + '"><span class="ci" aria-hidden="true">' + ICON[c[1]] + '</span><span><span class="cl">' + c[0] +
+        '</span> <span class="cs">' + TPC.esc(c[2]) + "</span></span></li>";
     }).join("");
 
-    var siblings = [];
-    if (r.toi_siblings) siblings.push("TOI: " + r.toi_siblings);
-    if (r.ctoi_siblings) siblings.push("CTOI: " + r.ctoi_siblings);
-    var auditStr = r.audit_verdict ? (r.audit_verdict + (r.audit_flags ? " (" + r.audit_flags + ")" : "")) : "Tier 2 (not in 60/60 Tier 1 archival audit)";
     var facts = [
-      kv("Target group", "<code>" + TPC.esc(r.target_group) + "</code>"),
-      kv("ExoFOP listing", r.unlisted_exofop ? '<span class="badge badge-first">Unlisted on ExoFOP</span>' : "Matches listed ExoFOP TOI/CTOI"),
-      kv("Known host TOI/CTOI", siblings.length ? TPC.esc(siblings.join("; ")) : "none"),
-      kv("Independent archival audit", TPC.esc(auditStr)),
-      kv("Catalog flags", r.catalog_flags ? "<code>" + TPC.esc(r.catalog_flags) + "</code>" : "none")
+      kv("Tier", r.tier + (r.reason ? ": " + TPC.esc(r.reason) : "")),
+      kv("Listed by", r.is_new ? "none of the public lists checked" : TPC.esc(r.listed_by)),
+      kv("Gaia DR4", r.gaia ? "<code>" + TPC.esc(r.gaia) + "</code>" : "–")
     ].join("");
 
     var url = location.href.split("#")[0] + "#" + r.id;
     return '<tr class="detail" id="d-' + r.id + '"><td colspan="11"><div class="dossier">' +
-      '<section aria-label="Parameters and checks"><h3>Key parameters &amp; follow-up</h3><dl class="kv">' + p + "</dl>" +
-      '<h3>Seven readiness checks (<code>' + TPC.esc(r.check_code) + '</code>)</h3><ul class="checklist">' + checks + "</ul>" +
-      '<h3>Provenance &amp; audit</h3><dl class="facts">' + facts + "</dl>" +
+      '<section aria-label="Parameters and checks"><h3>Signal and star</h3><dl class="kv">' + p + "</dl>" +
+      '<h3>Main checks</h3><ul class="checklist">' + list + "</ul>" +
+      '<h3>Status</h3><dl class="facts">' + facts + "</dl>" +
       '<div class="dossier-links"><a href="#' + r.id + '" data-copy="' + TPC.esc(url) + '">Copy permalink</a>' +
-      (r.tier === "strong" ? '<a href="transits.html#' + r.id + '">Upcoming transits</a>' : "") +
+      (r.tier === "Tier 1" ? '<a href="transits.html#' + r.id + '">Upcoming transits</a>' : "") +
       '<a href="https://exofop.ipac.caltech.edu/tess/target.php?id=' + r.tic + '" target="_blank" rel="noopener">ExoFOP target page</a>' +
       '<a href="https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html?searchQuery=TIC%20' + r.tic + '" target="_blank" rel="noopener">MAST archive</a></div></section>' +
       '<section aria-label="Light curve"><h3>Phase-folded TESS light curve</h3><div class="plots" data-plots="' + r.id + '">' +
       (r.plot ? '<div class="plot-loading">Loading folded light curve…</div>' :
-        '<p class="muted small">Interactive light-curve preview is pre-rendered for ' + document.querySelector('[data-stat="n_with_plots"]').textContent +
-        ' cached targets (including our six showcase Tier 1 targets in <a href="figures/fig8_showcase_lightcurves.png">Figure 8</a>). Full ephemerides and raw-flux verification are listed in the dossier and in <a href="data/tier1_strong_candidates.csv">tier1_strong_candidates.csv</a> / <a href="data/tier2_candidates.csv">tier2_candidates.csv</a>.</p>') +
+        '<p class="muted small">No light-curve plot is stored for this signal yet.</p>') +
       "</div></section></div></td></tr>";
   }
 
@@ -206,8 +181,8 @@
     TPC.signal(r.key).then(function (sig) {
       box = document.querySelector('[data-plots="' + r.id + '"]');
       if (!box) return;
-      box.innerHTML = '<figure class="plot">' + TPC.foldPlot(sig) + "<figcaption>Binned median of " + sig.n_obs + " observed TESS transits (±1σ errors) with fitted trapezoidal transit model (green line) and duration band.</figcaption></figure>" +
-        (sig.transits && sig.transits.t.length ? '<figure class="plot">' + TPC.depthPlot(sig) + "<figcaption>Individual transit depths (±1σ) over time against the fitted catalog depth (dashed line).</figcaption></figure>" : "");
+      box.innerHTML = '<figure class="plot">' + TPC.foldPlot(sig) + "<figcaption>TESS data folded so that every transit lines up (points, with 1σ errors), and a simple transit shape fitted to them (green). The band marks the duration.</figcaption></figure>" +
+        (sig.transits && sig.transits.t.length ? '<figure class="plot">' + TPC.depthPlot(sig) + "<figcaption>Depth of each transit over time, against the average (dashed line).</figcaption></figure>" : "");
     }).catch(function () {
       box.innerHTML = '<p class="muted small">Folded light-curve preview unavailable for this row.</p>';
     });
@@ -219,10 +194,8 @@
     body.innerHTML = shown.length ? shown.map(rowHtml).join("") : '<tr><td colspan="11" class="muted">No candidates match these filters.</td></tr>';
     shown.forEach(function (r) { if (open[r.id]) fillPlots(r); });
     syncQuick();
-    var nStrong = shown.filter(function (r) { return r.tier === "strong"; }).length;
-    var nGround = shown.filter(function (r) { return TPC.scopeRank(r.min_aperture_m) <= 3; }).length;
-    $("row-count").textContent = "Showing " + shown.length + " of " + ROWS.length + " primary candidates" +
-      (shown.length ? " (" + nStrong + " Tier 1 Strong, " + nGround + " reachable with ≤ 2 m ground telescopes)." : ".");
+    var nNew = shown.filter(function (r) { return r.is_new && r.tier === "Tier 1"; }).length;
+    $("row-count").textContent = "Showing " + shown.length + " of " + ROWS.length + " signals" + (nNew ? ", " + nNew + " of them new strong candidates." : ".");
     document.querySelectorAll("#explorer thead th[data-key]").forEach(function (th) {
       th.setAttribute("aria-sort", th.getAttribute("data-key") === sort.key ? (sort.dir > 0 ? "ascending" : "descending") : "none");
     });
@@ -249,6 +222,7 @@
 
   function fromHash() {
     var name = decodeURIComponent((location.hash || "").slice(1)).toLowerCase().replace(/[\s+_]+/g, "-");
+    name = ALIAS[name] || name;
     if (PRESETS[name]) { applyPreset(name); render(); syncHash(); return; }
     var m = (location.hash || "").match(/^#tic-?(\d+)(?:-([\d.]+))?$/);
     if (!m) return;
@@ -273,9 +247,12 @@
     render();
   }
 
-  function csvCell(v) { return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  var CSV = ["tic", "planet", "tier", "reason", "listed_by", "ra_deg", "dec_deg", "gaia", "tmag", "distance_pc", "teff_k", "rstar", "mstar",
+    "period_d", "period_err_d", "epoch_bjd_tdb", "epoch_err_d", "duration_h", "depth_ppm", "radius_earth", "snr", "fpp", "nfpp", "pod_fpp",
+    "pixel_test", "sectors", "scope"];
+  function csvCell(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function download() {
-    var lines = [COLUMNS.map(csvCell).join(",")].concat(shown.map(function (r) { return r.raw.map(csvCell).join(","); }));
+    var lines = [CSV.join(",")].concat(shown.map(function (r) { return CSV.map(function (c) { return csvCell(r[c]); }).join(","); }));
     var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -328,8 +305,8 @@
   fitWidth();
   window.addEventListener("resize", fitWidth);
 
-  Promise.all([TPC.candidates(), TPC.columnsOf()]).then(function (res) {
-    ROWS = res[0]; COLUMNS = res[1];
+  TPC.candidates().then(function (rows) {
+    ROWS = rows;
     render();
     fromHash();
   }).catch(function (err) {

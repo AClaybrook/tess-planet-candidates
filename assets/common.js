@@ -53,43 +53,7 @@
     return sigCache[key];
   };
 
-  var NUMERIC = [
-    "tic", "rank", "period_d", "period_err_d", "epoch_bjd_tdb", "epoch_err_d",
-    "depth_ppm", "depth_err_ppm", "duration_h", "radius_earth", "radius_err_earth",
-    "snr", "n_transits", "tmag", "teff_k", "rstar_rsun", "distance_pc",
-    "insolation_earth", "teq_k", "fpp", "nfpp", "target_pixel_snr", "gaia_ruwe",
-    "sap_calm_sigma", "sap_all_sigma", "ground_snr_0p4m", "ground_snr_1p0m",
-    "ground_snr_2p0m", "rv_k_ms", "ra_deg", "dec_deg"
-  ];
-
-  TPC.candidates = function () {
-    return TPC.data("candidates").then(function (d) {
-      return d.rows.map(function (row, i) {
-        var cxy = d.coords && d.coords[i];
-        var o = {
-          raw: row,
-          id: d.id[i],
-          key: d.id[i].replace(/^tic-/, "").replace(/-(?=[\d.]+$)/, "_"),
-          plot: !!d.plot[i],
-          ra_deg: cxy ? cxy[0] : null,
-          dec_deg: cxy ? cxy[1] : null
-        };
-        d.columns.forEach(function (c, j) {
-          var v = row[j];
-          if (NUMERIC.indexOf(c) >= 0) {
-            var x = v === "" ? null : Number(v);
-            o[c] = x === null || isNaN(x) ? null : x;
-          } else if (v === "True" || v === "False") {
-            o[c] = v === "True";
-          } else {
-            o[c] = v;
-          }
-        });
-        return o;
-      });
-    });
-  };
-  TPC.columnsOf = function () { return TPC.data("candidates").then(function (d) { return d.columns; }); };
+  TPC.candidates = function () { return TPC.data("candidates").then(function (d) { return d.rows; }); };
 
   TPC.esc = function (s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

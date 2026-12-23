@@ -1,4 +1,4 @@
-/* Upcoming transits for all 60 Tier 1 Strong candidates, computed live in the browser
+/* Upcoming transits for every Tier 1 candidate, computed live in the browser
    in geocentric UTC using ephem.js with propagated 1-sigma timing uncertainties. */
 (function () {
   "use strict";
@@ -12,7 +12,7 @@
     ROWS.forEach(function (r) {
       if (r.period_d == null || r.epoch_bjd_tdb == null) return;
       var b0 = EPH.utcMsToBjd(now, r.ra_deg, r.dec_deg), b1 = b0 + days;
-      var known = r.period_err_d != null && r.epoch_err_d != null;
+      var known = r.epoch_err_d != null;
       var P = r.period_d, sp = r.period_err_d || 0, se = r.epoch_err_d || 0, half = (r.duration_h || 0) / 48;
       for (var n = Math.ceil((b0 - 0.01 - half - r.epoch_bjd_tdb) / P); ; n++) {
         var t = r.epoch_bjd_tdb + n * P;
@@ -76,17 +76,17 @@
     var only = single();
     LIST = predict(days).filter(function (e) {
       if (only) return only.indexOf(e.r) >= 0;
-      return (e.known ? e.sig <= maxSig : maxSig === Infinity) &&
-        scopeOk(e.r.min_aperture_m, scope) &&
+      return (e.known ? e.sig <= maxSig : maxSig === Infinity) && (!$("t-new").checked || e.r.is_new) &&
+        scopeOk(e.r.scope, scope) &&
         (e.r.tmag == null || e.r.tmag <= tmag) &&
         (!q || String(e.r.tic).indexOf(q) >= 0);
     });
     $("t-single").hidden = !only;
     if (only) $("t-single").innerHTML = "Showing only TIC " + only[0].tic + (only.length === 1 ? " at " + only[0].period_d.toFixed(4) + " days" : "") +
-      '. <a href="transits.html">Show all 60 Strong targets</a> · <a href="candidates.html#' + only[0].id + '">Open its dossier</a>';
+      '. <a href="transits.html">Show all targets</a> · <a href="candidates.html#' + only[0].id + '">Open its dossier</a>';
     var stars = {};
     LIST.forEach(function (e) { stars[e.r.id] = 1; });
-    $("t-count").textContent = LIST.length + " predicted transits of " + Object.keys(stars).length + " Tier 1 Strong candidates in the next " +
+    $("t-count").textContent = LIST.length + " predicted transits of " + Object.keys(stars).length + " Tier 1 candidates in the next " +
       (days === 1 ? "24 hours" : days + " days") + ", from " + fmtTime(now, local) + (local ? " local time" : " UTC") + ". Times are geocentric.";
     var zone = local ? "local time (geocentric)" : "UTC (geocentric)";
     document.querySelector("#t-table thead th").textContent = "Mid-transit, " + zone;
@@ -98,7 +98,7 @@
         '<td><a href="candidates.html#' + r.id + '">TIC ' + r.tic + "</a></td>" +
         '<td class="num">' + TPC.fmt(r.period_d, 4) + '</td><td class="num col-opt">' + TPC.fmtInt(r.depth_ppm) +
         '</td><td class="num col-opt">' + TPC.fmt(r.duration_h, 2) + '</td><td class="num col-opt">' + TPC.fmt(r.tmag, 2) +
-        '</td><td class="col-opt">' + TPC.esc(r.min_aperture_m || "–") + "</td></tr>";
+        '</td><td class="col-opt">' + TPC.esc(r.scope || "–") + "</td></tr>";
     });
     $("t-body").innerHTML = rows.length ? rows.join("") : '<tr><td colspan="10" class="muted">No predicted transits match these filters.</td></tr>';
     $("t-more").hidden = LIST.length <= limit;
@@ -111,7 +111,7 @@
   window.addEventListener("hashchange", function () { limit = 150; render(); });
 
   TPC.candidates().then(function (rows) {
-    ROWS = rows.filter(function (r) { return r.tier === "strong"; });
+    ROWS = rows.filter(function (r) { return r.tier === "Tier 1"; });
     now = Date.now();
     render();
   }).catch(function (err) {

@@ -49,7 +49,7 @@
     lo = Math.min(lo, -dep - 3 * medErr); hi = Math.max(hi, 3 * medErr);
     var o = { w: 640, h: 300, l: 58, r: 14, t: 14, b: 40, x0: -win, x1: win, y0: lo, y1: hi, xlabel: "Hours from mid-transit",
       ylabel: "Relative flux (ppm)", title: "Folded light curve of TIC " + sig.tic,
-      desc: "Median flux of " + sig.n_obs + " observed transits in 10-minute slices, folded on the " + sig.P.toFixed(5) +
+      desc: "TESS flux folded on the " + sig.P.toFixed(5) +
         "-day period, with the fitted transit model. Depth " + Math.round(sig.depth) + " ppm, duration " + sig.dur_h.toFixed(2) + " hours." };
     var F = frame(o), s = F.s, X = F.X, Y = F.Y;
     s.push('<rect class="pl-band" x="' + X(-sig.dur_h / 2).toFixed(1) + '" width="' + (X(sig.dur_h / 2) - X(-sig.dur_h / 2)).toFixed(1) + '" y="' + o.t + '" height="' + (o.h - o.t - o.b) + '"/>');
