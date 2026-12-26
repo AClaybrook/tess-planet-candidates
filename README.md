@@ -6,6 +6,7 @@ The catalog holds 450 signals. Tier 1, the highest of its three tiers, has 130, 
 
 - **Website:** https://aclaybrook.github.io/tess-planet-candidates/
 - **Orbits in 3D:** https://aclaybrook.github.io/tess-planet-candidates/orbits.html, one address per star, such as `orbits.html#tic-262843927`
+- **Sky pictures:** each star has a picture of its neighbors from Gaia DR4 ([`data/sky.json`](data/sky.json)), and six have images from Roman ([`figures/roman/`](figures/roman/))
 - **Paper:** [`files/planet_candidates.pdf`](files/planet_candidates.pdf)
 - **Catalog:** [`data/planet_candidates.csv`](data/planet_candidates.csv), 450 rows. The `tier` column separates Tier 1 from the rest.
 - **Removed signals:** [`data/removed_signals.csv`](data/removed_signals.csv), 95 rows, each with the main reason.

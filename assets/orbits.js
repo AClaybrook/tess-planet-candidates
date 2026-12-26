@@ -27,6 +27,7 @@
     $("page-title").textContent = "TIC " + r.tic;
     document.title = `TIC ${r.tic} · Orbits · TESS Nearby-Star Transit Survey`;
     $("star-line").textContent = `${COUNT[mine.length] || mine.length + " signals"} on a star of ${TPC.fmtInt(r.teff_k)} K and ${TPC.fmt(r.rstar, 2)} Sun radii, ${TPC.fmt(r.distance_pc, 0)} parsecs away.`;
+    TPC.sky($("sky"), r);
     $("facts").innerHTML = `<h2>The ${r.period_d.toFixed(2)}-day signal</h2><dl class="kv">` +
       kv("Tier", r.tier) + kv("Period", TPC.pm(r.period_d, r.period_err_d, " days")) + kv("Radius", r.radius_err_earth ? `${TPC.round1(r.radius_earth)} ± ${TPC.round1(r.radius_err_earth)} Earth radii` : `${TPC.round1(r.radius_earth)} Earth radii`) +
       kv("Depth", TPC.fmtInt(r.depth_ppm) + " ppm") + kv("Duration", r.duration_h.toFixed(1) + " hours") + kv("S/N", r.snr.toFixed(1)) +

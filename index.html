@@ -15,6 +15,7 @@
 <script>(function(){try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();</script>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/orbit.css">
+<link rel="stylesheet" href="assets/sky.css">
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
@@ -147,6 +148,13 @@
   </div>
 </section>
 
+<section class="section" aria-labelledby="h-roman">
+  <h2 id="h-roman">Six stars imaged by Roman</h2>
+  <p>Commissioning images from the Nancy Grace Roman Space Telescope cover six of the stars with TESS signals. The dashed square is one TESS pixel, and Roman separates the stars inside it. Circles mark neighbors that could affect the signal, with their distance in arcseconds.</p>
+  <div class="sky-gallery" id="roman-gallery"></div>
+  <p class="small muted">Infrared images on a logarithmic scale, north up. The dark patch beside TIC 123233041 is saturated and masked.</p>
+</section>
+
 <section class="section" aria-labelledby="h-links">
   <h2 id="h-links">Paper and data</h2>
   <ul class="links">
@@ -172,6 +180,7 @@
 <script src="assets/common.js" defer></script>
 <script src="assets/orbit-model.js" defer></script>
 <script src="assets/orbit-view.js" defer></script>
+<script src="assets/sky.js" defer></script>
 <script src="assets/home.js" defer></script>
 </body>
 </html>
