@@ -35,7 +35,7 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, 23 December 2026 (<a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, Christmas 2026 (<a href="https://doi.org/10.5281/zenodo.25648885">doi:10.5281/zenodo.25648885</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
 
 <main id="main" class="container">
 <header class="page-head">
@@ -46,8 +46,8 @@
 <section class="section" aria-labelledby="h-problem">
   <h2 id="h-problem">What can look like a planet</h2>
   <figure class="figure-wide">
-  <a href="figures/fig1_impostors.png"><img src="figures/fig1_impostors.png" alt="A planet and three kinds of binary star with nearly the same light curve." loading="lazy"></a>
-  <figcaption>Four scenarios with nearly the same transit signal. Different observations identify each one. The drawings are not to scale, and the light curves are simulated.</figcaption>
+  <a href="figures/fig1_impostors.png"><img src="figures/fig1_impostors.png" alt="A planet and three star system configurations with similar light curves." loading="lazy"></a>
+  <figcaption>Four star system configurations with similar transit signals. Different observations identify each one. The drawings are not to scale. The light curves are simulated, with noise added.</figcaption>
 </figure>
 </section>
 
@@ -55,8 +55,8 @@
   <h2 id="h-funnel">From stars to candidates</h2>
   <p>The search combines every TESS visit to a star, masks known planets, removes slow changes such as starspots, and looks for repeated dips. Checks of the light curve, the TESS images and the new data then narrow the list.</p>
   <figure class="figure-wide">
-  <a href="figures/fig2_funnel.png"><img src="figures/fig2_funnel.png" alt="Funnel from about 340,000 stars to the five strongest new candidates, and the reasons signals were removed." loading="lazy"></a>
-  <figcaption>Left: how many remain after each stage. The widths are not to scale. Right: the main reason each removed signal was rejected.</figcaption>
+  <a href="figures/fig2_funnel.png"><img src="figures/fig2_funnel.png" alt="Funnel from about 340,000 stars to the six strongest new candidates, and the reasons signals were removed." loading="lazy"></a>
+  <figcaption>Signal classification pipeline, not to scale. Left: the stars and signals that remain after each stage. Right: the main reason for each rejection.</figcaption>
 </figure>
 </section>
 
@@ -69,6 +69,7 @@
         <tr><th scope="row">TESS images</th><td>Whether the signal comes from a neighboring star</td></tr>
         <tr><th scope="row">Gaia DR4 positions</th><td>A close second star, or a heavy companion pulling on the star</td></tr>
         <tr><th scope="row">Gaia DR4 velocities</th><td>A second star in a close orbit</td></tr>
+        <tr><th scope="row">Ground-based velocities from public archives</th><td>Motion caused by a heavy companion</td></tr>
         <tr><th scope="row">SPHEREx and Gaia spectra</th><td>The light of a nearly identical second star</td></tr>
         <tr><th scope="row">ZTF light curves</th><td>Eclipses that differ by color</td></tr>
         <tr><th scope="row">Roman images</th><td>Faint stars close to the target</td></tr>
@@ -77,6 +78,10 @@
     </table>
   </div>
   <p>Not every check reaches every signal. A missing check is recorded as missing and never counted as a pass.</p>
+  <figure class="figure-wide">
+  <a href="figures/fig1_sky_overlap.png"><img src="figures/fig1_sky_overlap.png" alt="Sky map of the TESS, PLATO and Roman fields with every signal in the catalog." loading="lazy"></a>
+  <figcaption>Sky coverage of the surveys, with every signal in the catalog. Gaia and SPHEREx cover the whole sky and are not drawn. Ground-based data were available only for individual stars.</figcaption>
+</figure>
 </section>
 
 <section class="section" aria-labelledby="h-pod">
@@ -90,20 +95,20 @@
 
 <section class="section" id="validation" aria-labelledby="h-validation">
   <h2 id="h-validation">How well it works</h2>
-  <p>The whole pipeline was tested on 200 stars with confirmed planets and 200 with known false positives. It recovers just over half of the planets and passes almost none of the false positives. A star missing from this catalog may therefore still have planets.</p>
+  <p>The whole pipeline was tested on 200 stars with confirmed planets and 200 with known false positives. It recovers just over half of the planets and passes almost none of the false positives. A second set of 300 known stars gives the same picture. A star missing from this catalog may therefore still have planets.</p>
   <figure class="figure-wide">
   <a href="figures/fig8_known_stars.png"><img src="figures/fig8_known_stars.png" alt="POD and TRICERATOPS compared on real TESS signals with known answers." loading="lazy"></a>
-  <figcaption>POD and the public tool TRICERATOPS on the same real TESS signals from known planets and known false positives. They perform about equally well, and using both works better than TRICERATOPS alone.</figcaption>
+  <figcaption>POD and the public tool TRICERATOPS on the same real TESS signals from known planets and known false positives. With TESS data alone they perform about equally well. They make different mistakes, so one is a useful check of the other.</figcaption>
 </figure>
-  <p>Noise can also look like a planet. For signals strong enough for the catalog, with orbits longer than half a day, it explains roughly one in twenty. That estimate rests on only two false alarms, so the true share could be much higher.</p>
+  <p>Noise can also look like a planet. For signals strong enough for the catalog, with orbits longer than half a day, it explains roughly one in twelve. That estimate rests on only four false alarms, so the true share could be as low as one in 30 or as high as one in six.</p>
 </section>
 
 <section class="section" aria-labelledby="h-next">
   <h2 id="h-next">What comes next</h2>
-  <p>The candidates have no measured masses yet, and the new ones still need a full transit fit with error bars. Sharp ground-based images, velocities and the PLATO mission would help most.</p>
+  <p>The candidates have no measured masses yet. High-angular-resolution imaging, radial velocities and the PLATO mission would help most.</p>
   <figure class="figure-wide">
   <a href="figures/fig9_follow_up.png"><img src="figures/fig9_follow_up.png" alt="What current data and the next observations can detect, by mass and distance from the star." loading="lazy"></a>
-  <figcaption>How the methods overlap for a typical star in the catalog. Left: the current data. Right: what the next observations add, in orange. All limits are approximate.</figcaption>
+  <figcaption>Reach of the data used here (blue) and of future observations (orange). (a) The lightest companion each method can find. (b) Depth of the Tier 1 candidates, and what a telescope of each size can see. (c) Expected radial-velocity signal of each planet. All limits are approximate.</figcaption>
 </figure>
 </section>
 </main>
@@ -111,7 +116,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-meta">
-      <p>Austin Claybrook, ORCID <a href="https://orcid.org/0009-0002-7766-641X">0009-0002-7766-641X</a>. Please cite <a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>. Earlier versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>.</p>
+      <p>Austin Claybrook, ORCID <a href="https://orcid.org/0009-0002-7766-641X">0009-0002-7766-641X</a>. Please cite <a href="https://doi.org/10.5281/zenodo.25648885">doi:10.5281/zenodo.25648885</a>. Earlier versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>.</p>
     </div>
     <p class="footer-ack">This research uses public data from NASA's TESS mission and Nancy Grace Roman Space Telescope (MAST, STScI), the ESA mission Gaia, SPHEREx, 2MASS, WISE and ZTF (IRSA), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).</p>
   </div>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Candidates · TESS Nearby-Star Transit Survey</title>
-<meta name="description" content="Search, sort and inspect all 445 TESS signals in the catalog, with their checks, light curves and earlier listings.">
+<meta name="description" content="Search, sort and inspect all 450 TESS signals in the catalog, with their checks, light curves and earlier listings.">
 <meta property="og:title" content="Candidates · TESS Nearby-Star Transit Survey">
-<meta property="og:description" content="Search, sort and inspect all 445 TESS signals in the catalog, with their checks, light curves and earlier listings.">
+<meta property="og:description" content="Search, sort and inspect all 450 TESS signals in the catalog, with their checks, light curves and earlier listings.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, 23 December 2026 (<a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, Christmas 2026 (<a href="https://doi.org/10.5281/zenodo.25648885">doi:10.5281/zenodo.25648885</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
 
 <main id="main" class="container">
 <header class="page-head">
@@ -46,20 +46,20 @@
 <section class="legend" aria-labelledby="h-legend">
   <h2 id="h-legend" class="legend-title">What the tiers mean</h2>
   <dl class="legend-list">
-    <div><dt><span class="tier tier-strong">Tier 1</span></dt><dd>Strong candidates. They stand clearly above the noise, have a false-positive probability (FPP) of at most 0.10, sit on the target star in the TESS images, and are not on ExoFOP.</dd></div>
+    <div><dt><span class="tier tier-strong">Tier 1</span></dt><dd>The highest tier. These signals stand clearly above the noise, have a false-positive probability (FPP) of at most 0.10, sit on the target star in the TESS images, show a consistent depth, and are not on ExoFOP.</dd></div>
     <div><dt><span class="tier tier-candidate">Tier 2</span></dt><dd>The signal misses one of those limits, or a check raised a question. The reason is given for each one.</dd></div>
     <div><dt><span class="tier tier-candidate">Tier 3</span></dt><dd>Weak signals (S/N below 8.5) that could easily be noise.</dd></div>
     <div><dt><span class="tier tier-candidate">On ExoFOP</span></dt><dd>Already on the official list of TESS candidates.</dd></div>
-    <div><dt><span class="badge badge-first">none found</span></dt><dd>On none of the public lists checked. ★ marks the five strongest. Otherwise the last column names the list. "eumemic" is the public list <a href="https://github.com/eumemic/exoplanets">eumemic/exoplanets</a>, RAVEN is an automatic search (<a href="https://arxiv.org/abs/2603.22597">arXiv:2603.22597</a>), and SPOC is NASA's TESS pipeline.</dd></div>
+    <div><dt><span class="badge badge-first">none found</span></dt><dd>On none of the public lists checked. ★ marks the six strongest. Otherwise the last column names the list. "eumemic" is the public list <a href="https://github.com/eumemic/exoplanets">eumemic/exoplanets</a>, RAVEN is an automatic search (<a href="https://arxiv.org/abs/2603.22597">arXiv:2603.22597</a>), and SPOC is NASA's TESS pipeline.</dd></div>
   </dl>
 </section>
 
 <div class="quick-filters" id="quick-filters" role="group" aria-label="Quick filters">
-  <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n" data-stat="n_signals">445</span></button>
-  <button type="button" class="qf" data-preset="tier1" aria-pressed="false">Tier 1 <span class="qf-n" data-stat="n_tier1">101</span></button>
-  <button type="button" class="qf qf-new" data-preset="new" aria-pressed="false">New in Tier 1 <span class="qf-n" data-stat="n_new">26</span></button>
-  <button type="button" class="qf qf-new" data-preset="strongest" aria-pressed="false">Strongest new <span class="qf-n" data-stat="n_strongest">5</span></button>
-  <button type="button" class="qf" data-preset="ground" aria-pressed="false">Tier 1, telescope up to 2 m <span class="qf-n" data-stat="n_tier1_ground">57</span></button>
+  <button type="button" class="qf" data-preset="all" aria-pressed="true">All <span class="qf-n" data-stat="n_signals">450</span></button>
+  <button type="button" class="qf" data-preset="tier1" aria-pressed="false">Tier 1 <span class="qf-n" data-stat="n_tier1">130</span></button>
+  <button type="button" class="qf qf-new" data-preset="new" aria-pressed="false">New in Tier 1 <span class="qf-n" data-stat="n_new">34</span></button>
+  <button type="button" class="qf qf-new" data-preset="strongest" aria-pressed="false">Strongest new <span class="qf-n" data-stat="n_strongest">6</span></button>
+  <button type="button" class="qf" data-preset="ground" aria-pressed="false">Tier 1, telescope up to 2 m <span class="qf-n" data-stat="n_tier1_ground">67</span></button>
 </div>
 
 <form class="filters" id="filters" aria-labelledby="h-filters" onsubmit="return false">
@@ -105,7 +105,7 @@
   <fieldset class="field">
     <legend>Show only</legend>
     <label class="check"><input type="checkbox" id="f-new"> on no list checked</label>
-    <label class="check"><input type="checkbox" id="f-strongest"> the five strongest</label>
+    <label class="check"><input type="checkbox" id="f-strongest"> the six strongest</label>
   </fieldset>
   <div class="field field-actions">
     <button type="button" class="btn btn-small" id="f-reset">Reset</button>
@@ -142,7 +142,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-meta">
-      <p>Austin Claybrook, ORCID <a href="https://orcid.org/0009-0002-7766-641X">0009-0002-7766-641X</a>. Please cite <a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>. Earlier versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>.</p>
+      <p>Austin Claybrook, ORCID <a href="https://orcid.org/0009-0002-7766-641X">0009-0002-7766-641X</a>. Please cite <a href="https://doi.org/10.5281/zenodo.25648885">doi:10.5281/zenodo.25648885</a>. Earlier versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>.</p>
     </div>
     <p class="footer-ack">This research uses public data from NASA's TESS mission and Nancy Grace Roman Space Telescope (MAST, STScI), the ESA mission Gaia, SPHEREx, 2MASS, WISE and ZTF (IRSA), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).</p>
   </div>

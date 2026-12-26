@@ -195,7 +195,7 @@
     shown.forEach(function (r) { if (open[r.id]) fillPlots(r); });
     syncQuick();
     var nNew = shown.filter(function (r) { return r.is_new && r.tier === "Tier 1"; }).length;
-    $("row-count").textContent = "Showing " + shown.length + " of " + ROWS.length + " signals" + (nNew ? ", " + nNew + " of them new strong candidates." : ".");
+    $("row-count").textContent = "Showing " + shown.length + " of " + ROWS.length + " signals" + (nNew ? ", " + nNew + " of them new Tier 1 candidates." : ".");
     document.querySelectorAll("#explorer thead th[data-key]").forEach(function (th) {
       th.setAttribute("aria-sort", th.getAttribute("data-key") === sort.key ? (sort.dir > 0 ? "ascending" : "descending") : "none");
     });
