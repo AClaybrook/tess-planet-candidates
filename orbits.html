@@ -15,6 +15,7 @@
 <script>(function(){try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();</script>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/orbit.css">
+<link rel="stylesheet" href="assets/sky.css">
 </head>
 <body data-page="orbits">
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +54,7 @@
   </div>
 </div>
 <section aria-label="Orbit view"><div id="view" class="ov"><noscript><p class="ov-note">The orbit view needs JavaScript. The same values are in the <a href="data/planet_candidates.csv">catalog</a>.</p></noscript></div></section>
+<section class="star-sky" id="sky" aria-label="The star and its surroundings"></section>
 <section class="star-facts" id="facts" aria-label="Values of the selected signal" aria-live="polite"></section>
 </main>
 
@@ -67,6 +69,7 @@
 <script src="assets/common.js" defer></script>
 <script src="assets/orbit-model.js" defer></script>
 <script src="assets/orbit-view.js" defer></script>
+<script src="assets/sky.js" defer></script>
 <script src="assets/orbits.js" defer></script>
 </body>
 </html>

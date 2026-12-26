@@ -172,10 +172,12 @@
       '<section aria-label="Light curve"><h3>Phase-folded TESS light curve</h3><div class="plots" data-plots="' + r.id + '">' +
       (r.plot ? '<div class="plot-loading">Loading folded light curve…</div>' :
         '<p class="muted small">No light-curve plot is stored for this signal yet.</p>') +
-      '</div><a class="btn btn-small" href="orbits.html#' + r.id + '">See the orbit in 3D</a></section></div></td></tr>';
+      '</div><div class="sky-box" data-skybox="' + r.id + '"></div><a class="btn btn-small" href="orbits.html#' + r.id + '">See the orbit in 3D</a></section></div></td></tr>';
   }
 
   function fillPlots(r) {
+    var around = document.querySelector('[data-skybox="' + r.id + '"]');
+    if (around) TPC.sky(around, r);
     var box = document.querySelector('[data-plots="' + r.id + '"]');
     if (!box || !r.plot) return;
     TPC.signal(r.key).then(function (sig) {

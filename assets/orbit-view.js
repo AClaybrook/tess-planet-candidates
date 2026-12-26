@@ -22,6 +22,10 @@
       image: { src: "assets/roman-tic159717868.jpg", size: 421, star: [215, 216], arcsec: 46, circles: [[45.5, 183.5], [359.2, 286.3], [221.9, 404.6]] },
       note: "The picture behind the system is the image of this star from Roman. Circles mark the three neighbors that could have mimicked the signals and were ruled out."
     },
+    158925153: {
+      image: { src: "figures/roman/tic158925153.jpg", size: 420, star: [210, 210], arcsec: 46, circles: [[184.6, 155.9]] },
+      note: "The picture behind the system is the image of this star from Roman. The circle marks a neighbor 6.6 arcseconds away that could affect the signal."
+    },
     43612348: {
       giant: { P: 571, e: 0.17 },
       note: "Gaia found the giant companion, near nine times the mass of Jupiter, on an orbit of 571 days. Its orientation and its place on the orbit are arbitrary here."

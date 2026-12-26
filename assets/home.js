@@ -68,5 +68,6 @@
     new ResizeObserver(() => { leave(); draw(); }).observe(plot);
   }
 
+  TPC.skyGallery($("roman-gallery"));
   TPC.candidates().then(rows => { six(rows); map(rows); }).catch(() => {});
 })();
