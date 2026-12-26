@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
 <script>(function(){try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();</script>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/orbit.css">
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +27,7 @@
     <nav class="site-nav" aria-label="Site">
       <a href="index.html" aria-current="page">Overview</a>
       <a href="candidates.html">Candidates</a>
+      <a href="orbits.html">Orbits</a>
       <a href="transits.html">Upcoming transits</a>
       <a href="pipeline.html">Methods</a>
     </nav>
@@ -38,10 +40,9 @@
 <div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, Christmas 2026 (<a href="https://doi.org/10.5281/zenodo.25648885">doi:10.5281/zenodo.25648885</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
 
 <main id="main" class="container">
-<section class="hero" aria-labelledby="page-title">
-  <h1 id="page-title">Planet Candidates from Combined TESS, Gaia, SPHEREx and Nancy Grace Roman Data</h1>
-  <p class="lede">A search of about 340,000 nearby stars in public TESS data. Each signal was then checked against the newest data from other telescopes, including Gaia DR4 and the first images from Roman.</p>
-  <p class="lede">The result is <span data-stat="n_tier1">130</span> Tier 1 candidates. Of these, <span data-stat="n_new">34</span> were on none of the public candidate lists checked, and six of those stand out.</p>
+<section class="opening" aria-labelledby="page-title">
+  <h1 id="page-title"><span data-stat="n_tier1">130</span> Tier 1 planet candidates, <span data-stat="n_new">34</span> of them new</h1>
+  <p class="lede">From a search of about 340,000 nearby stars in public TESS data, checked against Gaia DR4, SPHEREx and the first images from Roman. "New" means found on none of the public lists checked.</p>
   <div class="cta-row">
     <a class="btn btn-primary" href="files/planet_candidates.pdf">Read the paper (PDF)</a>
     <a class="action-link" href="candidates.html">Explore the catalog</a>
@@ -49,28 +50,38 @@
   </div>
 </section>
 
+<section aria-label="Orbits of four systems">
+  <div class="picks" role="group" aria-label="System to show">
+    <button type="button" class="pick" data-tic="262843927" data-id="tic-262843927-30.2344" aria-pressed="true"><b>Three similar signals</b><span>Around a red dwarf, <span>TIC 262843927</span></span></button>
+    <button type="button" class="pick" data-tic="159717868" data-id="tic-159717868-2.1279" aria-pressed="false"><b>Imaged by Roman</b><span>Two candidates, <span>TIC 159717868</span></span></button>
+    <button type="button" class="pick" data-tic="43612348" data-id="tic-43612348-7.2257" aria-pressed="false"><b>With a giant companion</b><span>Measured by Gaia, <span>TIC 43612348</span></span></button>
+    <button type="button" class="pick" data-tic="31693627" data-id="tic-31693627-9.9867" aria-pressed="false"><b>Two new candidates</b><span>One star, <span>TIC 31693627</span></span></button>
+  </div>
+  <div id="view" class="ov"><noscript><p class="ov-note">The orbit view needs JavaScript. The paper and the tables below do not.</p></noscript></div>
+</section>
+
 <section aria-labelledby="h-counts">
   <h2 id="h-counts" class="visually-hidden">Main counts</h2>
   <dl class="stat-grid">
     <div class="stat"><dt>Stars searched</dt><dd>340,000</dd></div>
     <div class="stat"><dt>Signals in the catalog</dt><dd><span data-stat="n_signals">450</span></dd></div>
-    <div class="stat stat-strong"><dt>Tier 1 candidates</dt><dd><span data-stat="n_tier1">130</span></dd></div>
-    <div class="stat stat-first"><dt>New Tier 1 candidates</dt><dd><span data-stat="n_new">34</span></dd></div>
+    <div class="stat"><dt>Tier 1 candidates</dt><dd><span data-stat="n_tier1">130</span></dd></div>
+    <div class="stat"><dt>New Tier 1 candidates</dt><dd><span data-stat="n_new">34</span></dd></div>
     <div class="stat"><dt>Removed by the checks</dt><dd><span data-stat="n_removed">95</span></dd></div>
   </dl>
 </section>
 
 <section class="section" aria-labelledby="h-strongest">
-  <h2 id="h-strongest">The strongest new candidates</h2>
-  <p>Six of the new candidates combine a very low false-positive probability with almost no risk from known neighboring stars: TIC 31693627, TIC 262607758, TIC 462546761, TIC 229943229, TIC 141207542 and TIC 365950339. Each would be about the size of Neptune or somewhat smaller, and their transits show the same depth each time. For all six, the best next step is high-angular-resolution imaging of the sky close to the star.</p>
-  <figure class="figure-wide">
-  <a href="figures/fig4_transits.png"><img src="figures/fig4_transits.png" alt="Folded transits of 12 signals, including the six strongest new candidates." loading="lazy"></a>
-  <figcaption>Phase-folded transits of 12 signals. Points are binned TESS measurements, blue curves and shaded bands show the fitted transit models with their errors, and lower panels show the residuals. The first six panels show the six strongest new candidates.</figcaption>
-</figure>
+  <h2 id="h-strongest">The six strongest new candidates</h2>
+  <p>They combine a very low false-positive probability with almost no risk from known neighboring stars. Each would be about the size of Neptune or somewhat smaller. The best next step for all six is high-angular-resolution imaging of the sky close to the star.</p>
+  <div class="six" id="six"></div>
+  <p class="small muted">Points: TESS brightness folded so that every transit lines up, with 1σ errors. Line: fitted transit.</p>
 </section>
 
-<section class="section" aria-labelledby="h-new">
-  <h2 id="h-new">All <span data-stat="n_new">34</span> new Tier 1 candidates</h2>
+<section class="section" id="new" aria-labelledby="h-new">
+  <h2 id="h-new" class="visually-hidden">All new Tier 1 candidates</h2>
+  <details class="fold">
+  <summary>All <span data-stat="n_new">34</span> new Tier 1 candidates in a table</summary>
   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="new-caption">
     <table class="data-table">
       <caption id="new-caption">The six strongest come first, and each group is ordered by false-positive probability (FPP). Sizes come from the transit fits. Select a star for its details.</caption>
@@ -118,36 +129,34 @@
     </table>
   </div>
   <p class="small muted">* The depths of single transits vary by more than the noise allows, so these need a closer look before telescope time is requested. "New" means found on none of the lists checked in late December 2026. A list that was not checked may still carry the signal.</p>
+  </details>
 </section>
 
-<section class="section" aria-labelledby="h-systems">
-  <h2 id="h-systems">Systems that stand out</h2>
-  <figure class="figure-wide">
-  <a href="figures/fig6_orbits_over_roman.png"><img src="figures/fig6_orbits_over_roman.png" alt="Two candidate orbits drawn in front of a Roman image of the star field, with the TESS view of the same field." loading="lazy"></a>
-  <figcaption><strong>TIC 159717868, imaged by Roman.</strong> Two signals from planets a little larger than Earth, around a close match to the Sun. The inset shows the same field from TESS. Circles mark the three neighbors that could have mimicked the signals and were ruled out. The planets are enlarged, and the image is not to scale with the orbits.</figcaption>
-</figure>
-  <div class="figure-grid">
-  <figure class="figure">
-  <a href="figures/fig5_giant_and_inner_planet.png"><img src="figures/fig5_giant_and_inner_planet.png" alt="Orbits of the TIC 43612348 system and the wobble of the star measured by Gaia." loading="lazy"></a>
-  <figcaption><strong>TIC 43612348, a small candidate with a giant companion.</strong> TESS shows a new candidate somewhat smaller than Neptune. Gaia discovered a much heavier object farther out, near nine times the mass of Jupiter.</figcaption>
-</figure>
-  <figure class="figure">
-  <a href="figures/fig3_candidate_map.png"><img src="figures/fig3_candidate_map.png" alt="Every signal in the catalog by orbital period and radius." loading="lazy"></a>
-  <figcaption><strong>Orbital period and size of the signals.</strong> Most Tier 1 candidates are between the sizes of Earth and Neptune. The search is most sensitive there, so this distribution does not represent the true planet population.</figcaption>
-</figure>
+<section class="section" aria-labelledby="h-map">
+  <h2 id="h-map">Every signal in the catalog</h2>
+  <p>Select a point to see its orbit. Most Tier 1 candidates are between the sizes of Earth and Neptune. The search is most sensitive there, so this distribution does not represent the true planet population.</p>
+  <div class="map">
+    <ul class="map-key">
+      <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="m-new" d="M0-7.5L2.2-2.4 7.6-2 3.5 1.6 4.8 7 0 4.1-4.8 7-3.5 1.6-7.6-2-2.2-2.4Z"/></svg>Six Strongest New Candidates</li>
+      <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="m-new" d="M0-5.5L5.5 0 0 5.5-5.5 0Z"/></svg>Other New Tier 1 Candidates</li>
+      <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-tier1" r="4.5"/></svg>Tier 1, on Another List</li>
+      <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-other" r="4"/></svg>Tier 2, Tier 3 or on ExoFOP</li>
+    </ul>
+    <div class="map-plot" id="map-plot"></div>
+    <div class="map-tip" id="map-tip" hidden></div>
   </div>
 </section>
 
 <section class="section" aria-labelledby="h-links">
   <h2 id="h-links">Paper and data</h2>
-  <div class="card-grid">
-    <a class="card" href="files/planet_candidates.pdf"><span class="card-title">Paper (PDF)</span><span class="card-text">The candidates, how they were checked, and what to observe next. Tests and limits are in the appendix.</span><span class="card-meta">25 pages</span></a>
-    <a class="card" href="https://doi.org/10.5281/zenodo.25648885"><span class="card-title">Zenodo record</span><span class="card-text">The archived version to cite, with the paper and both tables.</span><span class="card-meta">doi:10.5281/zenodo.25648885</span></a>
-    <a class="card" href="data/planet_candidates.csv"><span class="card-title">Candidate catalog (CSV)</span><span class="card-text">Every signal that was kept, with its tier and the list that already carries it, if any.</span><span class="card-meta"><span data-stat="n_signals">450</span> rows</span></a>
-    <a class="card" href="data/removed_signals.csv"><span class="card-title">Removed signals (CSV)</span><span class="card-text">Signals that failed a check, each with the main reason.</span><span class="card-meta"><span data-stat="n_removed">95</span> rows</span></a>
-    <a class="card" href="https://doi.org/10.5281/zenodo.25560509"><span class="card-title">Earlier catalog</span><span class="card-text">The release of 23 December 2026. This one replaces it.</span><span class="card-meta">doi:10.5281/zenodo.25560509</span></a>
-    <a class="card" href="TOI-1467-candidate-2/index.html"><span class="card-title">TOI-1467 candidate 2</span><span class="card-text">Earlier study of a short-period inner companion, found independently in November 2026. arXiv:2607.23781 had already listed the signal in July 2026.</span><span class="card-meta">Archived sub-study</span></a>
-  </div>
+  <ul class="links">
+    <li><a href="files/planet_candidates.pdf">Paper (PDF)</a><span>Planet Candidates from Combined TESS, Gaia, SPHEREx and Nancy Grace Roman Data. 25 pages, with tests and limits in the appendix.</span></li>
+    <li><a href="https://doi.org/10.5281/zenodo.25648885">Zenodo record</a><span>The archived version to cite, with the paper and both tables: doi:10.5281/zenodo.25648885</span></li>
+    <li><a href="data/planet_candidates.csv">Candidate catalog (CSV)</a><span><span data-stat="n_signals">450</span> signals, each with its tier and the list that already carries it, if any.</span></li>
+    <li><a href="data/removed_signals.csv">Removed signals (CSV)</a><span><span data-stat="n_removed">95</span> signals that failed a check, each with the main reason.</span></li>
+    <li><a href="https://doi.org/10.5281/zenodo.25560509">Earlier catalog</a><span>The release of 23 December 2026, which this one replaces: doi:10.5281/zenodo.25560509</span></li>
+    <li><a href="TOI-1467-candidate-2/index.html">TOI-1467 candidate 2</a><span>Archived study of a short-period inner companion, found independently in November 2026. arXiv:2607.23781 had already listed the signal in July 2026.</span></li>
+  </ul>
   <p>Would you like to follow up a candidate, share a measurement or report an earlier listing? Please get in touch through the <a href="https://orcid.org/0009-0002-7766-641X">ORCID page</a>.</p>
 </section>
 </main>
@@ -161,5 +170,8 @@
   </div>
 </footer>
 <script src="assets/common.js" defer></script>
+<script src="assets/orbit-model.js" defer></script>
+<script src="assets/orbit-view.js" defer></script>
+<script src="assets/home.js" defer></script>
 </body>
 </html>
