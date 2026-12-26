@@ -290,7 +290,7 @@
         o.hidden = o.c[2] < 0 && Math.hypot(o.x - W / 2 - cam.x, o.y - H / 2 + cam.y) < starPx;
       });
       const tip = screen(toCam([0, 0, sys.sight])), from = screen(toCam([0, 0, sys.sight * .9])), turn = Math.atan2(tip[1] - from[1], tip[0] - from[0]), sight = (1 - cam.earth) * smooth(4, 14, Math.hypot(tip[0] - from[0], tip[1] - from[1]));
-      const ring = o => o.giant ? smooth(.8, .5, cam.q * sys.giant.a * 1.17) : 1;
+      const ring = o => o.giant ? smooth(.8, .5, cam.q * sys.giant.a * 1.17) * (1 - cam.earth) : 1;
 
       if (G) {
         const d = ratio, R = new Float32Array([B[0][0], B[1][0], B[2][0], B[0][1], B[1][1], B[2][1], B[0][2], B[1][2], B[2][2]]);
