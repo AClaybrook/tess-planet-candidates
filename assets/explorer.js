@@ -172,7 +172,7 @@
       '<section aria-label="Light curve"><h3>Phase-folded TESS light curve</h3><div class="plots" data-plots="' + r.id + '">' +
       (r.plot ? '<div class="plot-loading">Loading folded light curve…</div>' :
         '<p class="muted small">No light-curve plot is stored for this signal yet.</p>') +
-      "</div></section></div></td></tr>";
+      '</div><a class="btn btn-small" href="orbits.html#' + r.id + '">See the orbit in 3D</a></section></div></td></tr>';
   }
 
   function fillPlots(r) {
