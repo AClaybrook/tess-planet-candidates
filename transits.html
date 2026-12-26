@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Upcoming transits · TESS Nearby-Star Transit Survey</title>
-<meta name="description" content="Predicted transit times for all 101 strong candidates, computed in your browser, with timing errors where they are known.">
+<meta name="description" content="Predicted transit times for all 130 Tier 1 candidates, computed in your browser, with timing errors.">
 <meta property="og:title" content="Upcoming transits · TESS Nearby-Star Transit Survey">
-<meta property="og:description" content="Predicted transit times for all 101 strong candidates, computed in your browser, with timing errors where they are known.">
+<meta property="og:description" content="Predicted transit times for all 130 Tier 1 candidates, computed in your browser, with timing errors.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,7 @@
     <nav class="site-nav" aria-label="Site">
       <a href="index.html">Overview</a>
       <a href="candidates.html">Candidates</a>
+      <a href="orbits.html">Orbits</a>
       <a href="transits.html" aria-current="page">Upcoming transits</a>
       <a href="pipeline.html">Methods</a>
     </nav>
@@ -35,13 +36,13 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, 23 December 2026 (<a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, Christmas 2026 (<a href="https://doi.org/10.5281/zenodo.25648885">doi:10.5281/zenodo.25648885</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
 
 <main id="main" class="container">
 <header class="page-head">
   <h1 id="page-title">Upcoming transits</h1>
-  <p class="lede">Predicted transit times for all <span data-stat="n_tier1">101</span> strong candidates, computed live in your browser. A transit seen from the ground at the right time, with the same depth, is strong support for a candidate.</p>
-  <p>Check the timing error before you plan an observation. For 53 of the candidates it comes from the fits of the earlier release. For the other 48 it is not measured yet, so treat those times as rough.</p>
+  <p class="lede">Predicted transit times for all <span data-stat="n_tier1">130</span> Tier 1 candidates, computed live in your browser. A transit seen from the ground at the right time, with the same depth, is strong support for a candidate.</p>
+  <p>Check the timing error before you plan an observation. It comes from the transit fits in the paper, and it grows with the time since the last TESS data.</p>
 </header>
 
 <form class="filters" id="t-filters" aria-labelledby="h-tfilters" onsubmit="return false">
@@ -120,7 +121,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-meta">
-      <p>Austin Claybrook, ORCID <a href="https://orcid.org/0009-0002-7766-641X">0009-0002-7766-641X</a>. Please cite <a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>. Earlier versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>.</p>
+      <p>Austin Claybrook, ORCID <a href="https://orcid.org/0009-0002-7766-641X">0009-0002-7766-641X</a>. Please cite <a href="https://doi.org/10.5281/zenodo.25648885">doi:10.5281/zenodo.25648885</a>. Earlier versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>.</p>
     </div>
     <p class="footer-ack">This research uses public data from NASA's TESS mission and Nancy Grace Roman Space Telescope (MAST, STScI), the ESA mission Gaia, SPHEREx, 2MASS, WISE and ZTF (IRSA), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).</p>
   </div>

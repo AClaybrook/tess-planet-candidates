@@ -68,6 +68,8 @@
     if (x == null || !isFinite(x)) return "–";
     return Math.round(x).toLocaleString("en-US");
   };
+  // One decimal, halves rounded up as in the tables of the paper (1.95 becomes 2.0).
+  TPC.round1 = function (x) { return (Math.round(x * 10 + 1e-6) / 10).toFixed(1); };
   TPC.pm = function (x, e, unit) {
     if (x == null) return "–";
     if (e == null || !(e > 0)) return TPC.fmt(x, 3) + (unit || "");

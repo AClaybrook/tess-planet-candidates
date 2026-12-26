@@ -172,7 +172,7 @@
       '<section aria-label="Light curve"><h3>Phase-folded TESS light curve</h3><div class="plots" data-plots="' + r.id + '">' +
       (r.plot ? '<div class="plot-loading">Loading folded light curve…</div>' :
         '<p class="muted small">No light-curve plot is stored for this signal yet.</p>') +
-      "</div></section></div></td></tr>";
+      '</div><a class="btn btn-small" href="orbits.html#' + r.id + '">See the orbit in 3D</a></section></div></td></tr>';
   }
 
   function fillPlots(r) {
@@ -195,7 +195,7 @@
     shown.forEach(function (r) { if (open[r.id]) fillPlots(r); });
     syncQuick();
     var nNew = shown.filter(function (r) { return r.is_new && r.tier === "Tier 1"; }).length;
-    $("row-count").textContent = "Showing " + shown.length + " of " + ROWS.length + " signals" + (nNew ? ", " + nNew + " of them new strong candidates." : ".");
+    $("row-count").textContent = "Showing " + shown.length + " of " + ROWS.length + " signals" + (nNew ? ", " + nNew + " of them new Tier 1 candidates." : ".");
     document.querySelectorAll("#explorer thead th[data-key]").forEach(function (th) {
       th.setAttribute("aria-sort", th.getAttribute("data-key") === sort.key ? (sort.dir > 0 ? "ascending" : "descending") : "none");
     });

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Overview · TESS Nearby-Star Transit Survey</title>
-<meta name="description" content="101 strong planet candidates from TESS, checked against Gaia DR4, SPHEREx and Roman data. 26 of them were on no public list checked.">
+<meta name="description" content="130 Tier 1 planet candidates from TESS, checked against Gaia DR4, SPHEREx and Roman data. 34 of them were on no public list checked.">
 <meta property="og:title" content="Overview · TESS Nearby-Star Transit Survey">
-<meta property="og:description" content="101 strong planet candidates from TESS, checked against Gaia DR4, SPHEREx and Roman data. 26 of them were on no public list checked.">
+<meta property="og:description" content="130 Tier 1 planet candidates from TESS, checked against Gaia DR4, SPHEREx and Roman data. 34 of them were on no public list checked.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap">
 <script>(function(){try{var t=localStorage.getItem('tpc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(_){}})();</script>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/orbit.css">
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +27,7 @@
     <nav class="site-nav" aria-label="Site">
       <a href="index.html" aria-current="page">Overview</a>
       <a href="candidates.html">Candidates</a>
+      <a href="orbits.html">Orbits</a>
       <a href="transits.html">Upcoming transits</a>
       <a href="pipeline.html">Methods</a>
     </nav>
@@ -35,13 +37,12 @@
     </button>
   </div>
 </header>
-<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, 23 December 2026 (<a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
+<div class="draft-banner" role="note"><div class="container"><span class="status-lead">Preprint, Christmas 2026 (<a href="https://doi.org/10.5281/zenodo.25648885">doi:10.5281/zenodo.25648885</a>).</span> Every entry is an <em>unconfirmed planet candidate</em>. The paper has not been peer reviewed yet.</div></div>
 
 <main id="main" class="container">
-<section class="hero" aria-labelledby="page-title">
-  <h1 id="page-title">Planet Candidates from Combined TESS, Gaia, SPHEREx and Nancy Grace Roman Data</h1>
-  <p class="lede">A search of about 340,000 nearby stars in public TESS data. Each signal was then checked against the newest data from other telescopes, including Gaia DR4 and the first images from Roman.</p>
-  <p class="lede">The result is <span data-stat="n_tier1">101</span> strong candidates. Of these, <span data-stat="n_new">26</span> were on none of the public candidate lists checked, and five of those stand out.</p>
+<section class="opening" aria-labelledby="page-title">
+  <h1 id="page-title"><span data-stat="n_tier1">130</span> Tier 1 planet candidates, <span data-stat="n_new">34</span> of them new</h1>
+  <p class="lede">From a search of about 340,000 nearby stars in public TESS data, checked against Gaia DR4, SPHEREx and the first images from Roman. "New" means found on none of the public lists checked.</p>
   <div class="cta-row">
     <a class="btn btn-primary" href="files/planet_candidates.pdf">Read the paper (PDF)</a>
     <a class="action-link" href="candidates.html">Explore the catalog</a>
@@ -49,95 +50,113 @@
   </div>
 </section>
 
+<section aria-label="Orbits of four systems">
+  <div class="picks" role="group" aria-label="System to show">
+    <button type="button" class="pick" data-tic="262843927" data-id="tic-262843927-30.2344" aria-pressed="true"><b>Three similar signals</b><span>Around a red dwarf, <span>TIC 262843927</span></span></button>
+    <button type="button" class="pick" data-tic="159717868" data-id="tic-159717868-2.1279" aria-pressed="false"><b>Imaged by Roman</b><span>Two candidates, <span>TIC 159717868</span></span></button>
+    <button type="button" class="pick" data-tic="43612348" data-id="tic-43612348-7.2257" aria-pressed="false"><b>With a giant companion</b><span>Measured by Gaia, <span>TIC 43612348</span></span></button>
+    <button type="button" class="pick" data-tic="31693627" data-id="tic-31693627-9.9867" aria-pressed="false"><b>Two new candidates</b><span>One star, <span>TIC 31693627</span></span></button>
+  </div>
+  <div id="view" class="ov"><noscript><p class="ov-note">The orbit view needs JavaScript. The paper and the tables below do not.</p></noscript></div>
+</section>
+
 <section aria-labelledby="h-counts">
   <h2 id="h-counts" class="visually-hidden">Main counts</h2>
   <dl class="stat-grid">
     <div class="stat"><dt>Stars searched</dt><dd>340,000</dd></div>
-    <div class="stat"><dt>Signals in the catalog</dt><dd><span data-stat="n_signals">445</span></dd></div>
-    <div class="stat stat-strong"><dt>Strong candidates</dt><dd><span data-stat="n_tier1">101</span></dd></div>
-    <div class="stat stat-first"><dt>New strong candidates</dt><dd><span data-stat="n_new">26</span></dd></div>
-    <div class="stat"><dt>Removed by the checks</dt><dd><span data-stat="n_removed">94</span></dd></div>
+    <div class="stat"><dt>Signals in the catalog</dt><dd><span data-stat="n_signals">450</span></dd></div>
+    <div class="stat"><dt>Tier 1 candidates</dt><dd><span data-stat="n_tier1">130</span></dd></div>
+    <div class="stat"><dt>New Tier 1 candidates</dt><dd><span data-stat="n_new">34</span></dd></div>
+    <div class="stat"><dt>Removed by the checks</dt><dd><span data-stat="n_removed">95</span></dd></div>
   </dl>
 </section>
 
 <section class="section" aria-labelledby="h-strongest">
-  <h2 id="h-strongest">The strongest new candidates</h2>
-  <p>Five of the new candidates also meet the false-positive limits usually used for statistical validation: TIC 31693627, TIC 262607758, TIC 462546761, TIC 229943229 and TIC 141207542. Each would be about the size of Neptune or somewhat smaller, and their transits show the same depth each time. The best next step for all five is a sharp image of the sky close to the star.</p>
-  <figure class="figure-wide">
-  <a href="figures/fig4_transits.png"><img src="figures/fig4_transits.png" alt="Folded transits of 12 signals, including the five strongest new candidates." loading="lazy"></a>
-  <figcaption>TESS data folded so that every transit lines up, with a simple transit shape fitted to them. The first six panels show the stars of the five strongest new candidates, including the second signal of TIC 31693627.</figcaption>
-</figure>
+  <h2 id="h-strongest">The six strongest new candidates</h2>
+  <p>They combine a very low false-positive probability with almost no risk from known neighboring stars. Each would be about the size of Neptune or somewhat smaller. The best next step for all six is high-angular-resolution imaging of the sky close to the star.</p>
+  <div class="six" id="six"></div>
+  <p class="small muted">Points: TESS brightness folded so that every transit lines up, with 1σ errors. Line: fitted transit.</p>
 </section>
 
-<section class="section" aria-labelledby="h-new">
-  <h2 id="h-new">All 26 new strong candidates</h2>
+<section class="section" id="new" aria-labelledby="h-new">
+  <h2 id="h-new" class="visually-hidden">All new Tier 1 candidates</h2>
+  <details class="fold">
+  <summary>All <span data-stat="n_new">34</span> new Tier 1 candidates in a table</summary>
   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="new-caption">
     <table class="data-table">
-      <caption id="new-caption">Lowest false-positive probability (FPP) first. Select a star for its details.</caption>
+      <caption id="new-caption">The six strongest come first, and each group is ordered by false-positive probability (FPP). Sizes come from the transit fits. Select a star for its details.</caption>
       <thead><tr><th scope="col">Star</th><th scope="col" class="num">TESS mag</th><th scope="col" class="num">Distance (pc)</th><th scope="col" class="num">Period (days)</th><th scope="col" class="num">Radius (Earth radii)</th><th scope="col" class="num">S/N</th><th scope="col" class="num">FPP</th></tr></thead>
       <tbody>
-<tr class="total"><th scope="rowgroup" colspan="7">The five strongest</th></tr>
-<tr><th scope="row"><a href="candidates.html#tic-141207542-10.9558">TIC 141207542</a></th><td class="num">13.2</td><td class="num">159</td><td class="num">10.9558</td><td class="num">3.6</td><td class="num">9.9</td><td class="num">0.0078</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-462546761-24.0993">TIC 462546761</a></th><td class="num">12.7</td><td class="num">205</td><td class="num">24.0993</td><td class="num">3.7</td><td class="num">12.9</td><td class="num">0.0089</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-31693627-9.9867">TIC 31693627</a></th><td class="num">10.5</td><td class="num">165</td><td class="num">9.9867</td><td class="num">3.5</td><td class="num">17.5</td><td class="num">0.0095</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-229943229-11.7618">TIC 229943229</a></th><td class="num">12.5</td><td class="num">210</td><td class="num">11.7618</td><td class="num">3.0</td><td class="num">11.7</td><td class="num">0.013</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-262607758-17.3542">TIC 262607758</a></th><td class="num">12.1</td><td class="num">102</td><td class="num">17.3542</td><td class="num">3.9</td><td class="num">16.7</td><td class="num">0.013</td></tr>
-<tr class="total"><th scope="rowgroup" colspan="7">Other new strong candidates</th></tr>
-<tr><th scope="row"><a href="candidates.html#tic-71503196-1.5699">TIC 71503196</a></th><td class="num">13.3</td><td class="num">62</td><td class="num">1.5699</td><td class="num">3.1</td><td class="num">15.6</td><td class="num">0.013</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-453624696-7.4402">TIC 453624696</a>*</th><td class="num">11.2</td><td class="num">182</td><td class="num">7.4402</td><td class="num">3.3</td><td class="num">11.3</td><td class="num">0.016</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-52285162-14.5372">TIC 52285162</a>*</th><td class="num">12.4</td><td class="num">330</td><td class="num">14.5372</td><td class="num">3.3</td><td class="num">9.7</td><td class="num">0.017</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-322307413-13.6229">TIC 322307413</a></th><td class="num">11.3</td><td class="num">156</td><td class="num">13.6229</td><td class="num">2.5</td><td class="num">13.2</td><td class="num">0.017</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-260505562-21.4143">TIC 260505562</a></th><td class="num">12.4</td><td class="num">273</td><td class="num">21.4143</td><td class="num">2.5</td><td class="num">11.0</td><td class="num">0.018</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-302515524-10.4886">TIC 302515524</a></th><td class="num">10.7</td><td class="num">192</td><td class="num">10.4886</td><td class="num">2.9</td><td class="num">8.5</td><td class="num">0.019</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-418211554-8.8056">TIC 418211554</a></th><td class="num">11.9</td><td class="num">170</td><td class="num">8.8056</td><td class="num">3.0</td><td class="num">10.7</td><td class="num">0.021</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-165295339-36.9892">TIC 165295339</a></th><td class="num">10.5</td><td class="num">124</td><td class="num">36.9892</td><td class="num">2.7</td><td class="num">9.2</td><td class="num">0.023</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-262843927-30.2344">TIC 262843927</a></th><td class="num">12.0</td><td class="num">83</td><td class="num">30.2344</td><td class="num">1.9</td><td class="num">10.8</td><td class="num">0.024</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-188725145-31.8559">TIC 188725145</a></th><td class="num">11.7</td><td class="num">102</td><td class="num">31.8559</td><td class="num">2.5</td><td class="num">12.5</td><td class="num">0.024</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-206469244-3.7693">TIC 206469244</a></th><td class="num">13.1</td><td class="num">148</td><td class="num">3.7693</td><td class="num">2.6</td><td class="num">9.7</td><td class="num">0.025</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-327937530-36.0228">TIC 327937530</a></th><td class="num">11.8</td><td class="num">147</td><td class="num">36.0228</td><td class="num">3.4</td><td class="num">10.8</td><td class="num">0.025</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-468413431-22.8442">TIC 468413431</a></th><td class="num">10.9</td><td class="num">159</td><td class="num">22.8442</td><td class="num">3.3</td><td class="num">10.8</td><td class="num">0.026</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-50099421-12.2619">TIC 50099421</a></th><td class="num">10.8</td><td class="num">67</td><td class="num">12.2619</td><td class="num">2.2</td><td class="num">9.5</td><td class="num">0.026</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-309616710-21.6875">TIC 309616710</a></th><td class="num">11.6</td><td class="num">222</td><td class="num">21.6875</td><td class="num">2.4</td><td class="num">17.3</td><td class="num">0.026</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-43612348-7.2257">TIC 43612348</a></th><td class="num">11.5</td><td class="num">196</td><td class="num">7.2257</td><td class="num">2.7</td><td class="num">9.6</td><td class="num">0.031</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-31693627-18.8014">TIC 31693627</a></th><td class="num">10.5</td><td class="num">165</td><td class="num">18.8014</td><td class="num">3.7</td><td class="num">10.8</td><td class="num">0.036</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-358401803-16.9381">TIC 358401803</a></th><td class="num">12.4</td><td class="num">332</td><td class="num">16.9381</td><td class="num">2.5</td><td class="num">8.9</td><td class="num">0.037</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-262843927-24.1089">TIC 262843927</a></th><td class="num">12.0</td><td class="num">83</td><td class="num">24.1089</td><td class="num">2.0</td><td class="num">11.2</td><td class="num">0.046</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-166760940-3.1028">TIC 166760940</a></th><td class="num">14.7</td><td class="num">88</td><td class="num">3.1028</td><td class="num">3.5</td><td class="num">14.4</td><td class="num">0.067</td></tr>
-<tr><th scope="row"><a href="candidates.html#tic-406239216-2.7701">TIC 406239216</a></th><td class="num">9.8</td><td class="num">93</td><td class="num">2.7701</td><td class="num">1.5</td><td class="num">10.9</td><td class="num">0.095</td></tr>
+<!-- new:start -->
+<tr class="total"><th scope="rowgroup" colspan="7">The six strongest</th></tr>
+<tr><th scope="row"><a href="candidates.html#tic-141207542-10.9559">TIC 141207542</a></th><td class="num">13.2</td><td class="num">159</td><td class="num">10.9559</td><td class="num">3.6 ± 0.3</td><td class="num">9.9</td><td class="num">0.0078</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-462546761-24.0991">TIC 462546761</a></th><td class="num">12.7</td><td class="num">205</td><td class="num">24.0991</td><td class="num">3.6 ± 0.4</td><td class="num">12.9</td><td class="num">0.0089</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-31693627-9.9867">TIC 31693627</a></th><td class="num">10.5</td><td class="num">165</td><td class="num">9.9867</td><td class="num">3.4 ± 0.2</td><td class="num">17.5</td><td class="num">0.0095</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-229943229-11.7618">TIC 229943229</a></th><td class="num">12.5</td><td class="num">210</td><td class="num">11.7618</td><td class="num">3.0 ± 0.3</td><td class="num">11.7</td><td class="num">0.013</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-262607758-17.3542">TIC 262607758</a></th><td class="num">12.1</td><td class="num">102</td><td class="num">17.3542</td><td class="num">3.8 ± 0.2</td><td class="num">16.7</td><td class="num">0.013</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-365950339-8.6887">TIC 365950339</a></th><td class="num">12.7</td><td class="num">224</td><td class="num">8.6887</td><td class="num">2.8 ± 0.4</td><td class="num">9.2</td><td class="num">0.013</td></tr>
+<tr class="total"><th scope="rowgroup" colspan="7">Other new Tier 1 candidates</th></tr>
+<tr><th scope="row"><a href="candidates.html#tic-71503196-1.5699">TIC 71503196</a></th><td class="num">13.3</td><td class="num">62</td><td class="num">1.5699</td><td class="num">3.1 ± 0.2</td><td class="num">15.6</td><td class="num">0.013</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-320323342-18.8917">TIC 320323342</a></th><td class="num">11.8</td><td class="num">197</td><td class="num">18.8917</td><td class="num">3.2 ± 0.3</td><td class="num">8.8</td><td class="num">0.016</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-453624696-7.4402">TIC 453624696</a>*</th><td class="num">11.2</td><td class="num">182</td><td class="num">7.4402</td><td class="num">3.3 ± 0.2</td><td class="num">11.3</td><td class="num">0.016</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-260505562-21.4144">TIC 260505562</a></th><td class="num">12.4</td><td class="num">273</td><td class="num">21.4144</td><td class="num">2.5 ± 0.2</td><td class="num">11.0</td><td class="num">0.018</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-206464760-11.4379">TIC 206464760</a></th><td class="num">11.9</td><td class="num">169</td><td class="num">11.4379</td><td class="num">2.8 ± 0.3</td><td class="num">8.7</td><td class="num">0.018</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-302515524-10.4886">TIC 302515524</a></th><td class="num">10.7</td><td class="num">192</td><td class="num">10.4886</td><td class="num">2.8 ± 0.2</td><td class="num">8.5</td><td class="num">0.019</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-165295339-36.9892">TIC 165295339</a></th><td class="num">10.5</td><td class="num">124</td><td class="num">36.9892</td><td class="num">2.6 ± 0.2</td><td class="num">9.2</td><td class="num">0.023</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-262843927-30.2344">TIC 262843927</a></th><td class="num">12.0</td><td class="num">83</td><td class="num">30.2344</td><td class="num">2.0 ± 0.2</td><td class="num">10.8</td><td class="num">0.024</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-188725145-31.8559">TIC 188725145</a></th><td class="num">11.7</td><td class="num">102</td><td class="num">31.8559</td><td class="num">2.4 ± 0.2</td><td class="num">12.5</td><td class="num">0.024</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-206469244-3.7693">TIC 206469244</a></th><td class="num">13.1</td><td class="num">148</td><td class="num">3.7693</td><td class="num">2.6 ± 0.2</td><td class="num">9.7</td><td class="num">0.025</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-327937530-36.0228">TIC 327937530</a></th><td class="num">11.8</td><td class="num">147</td><td class="num">36.0228</td><td class="num">3.4 ± 0.3</td><td class="num">10.8</td><td class="num">0.025</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-468413431-22.8442">TIC 468413431</a></th><td class="num">10.9</td><td class="num">159</td><td class="num">22.8442</td><td class="num">3.3 ± 0.2</td><td class="num">10.8</td><td class="num">0.026</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-50099421-12.2619">TIC 50099421</a></th><td class="num">10.8</td><td class="num">67</td><td class="num">12.2619</td><td class="num">2.1 ± 0.2</td><td class="num">9.5</td><td class="num">0.026</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-441158994-5.4687">TIC 441158994</a></th><td class="num">10.6</td><td class="num">57</td><td class="num">5.4687</td><td class="num">1.6 ± 0.2</td><td class="num">10.3</td><td class="num">0.026</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-309616710-21.6875">TIC 309616710</a></th><td class="num">11.6</td><td class="num">222</td><td class="num">21.6875</td><td class="num">2.4 ± 0.2</td><td class="num">17.3</td><td class="num">0.026</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-402992801-6.5636">TIC 402992801</a></th><td class="num">11.8</td><td class="num">175</td><td class="num">6.5636</td><td class="num">3.2 ± 0.4</td><td class="num">8.9</td><td class="num">0.027</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-43612348-7.2257">TIC 43612348</a></th><td class="num">11.5</td><td class="num">196</td><td class="num">7.2257</td><td class="num">2.5 ± 0.2</td><td class="num">9.6</td><td class="num">0.031</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-101414291-7.4797">TIC 101414291</a></th><td class="num">11.9</td><td class="num">218</td><td class="num">7.4797</td><td class="num">2.7 ± 0.3</td><td class="num">9.4</td><td class="num">0.031</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-31693627-18.8015">TIC 31693627</a></th><td class="num">10.5</td><td class="num">165</td><td class="num">18.8015</td><td class="num">3.6 ± 0.3</td><td class="num">10.8</td><td class="num">0.036</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-358401803-16.9380">TIC 358401803</a></th><td class="num">12.4</td><td class="num">332</td><td class="num">16.9380</td><td class="num">2.5 ± 0.2</td><td class="num">8.9</td><td class="num">0.037</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-320346842-21.3460">TIC 320346842</a></th><td class="num">11.3</td><td class="num">172</td><td class="num">21.3460</td><td class="num">3.5 ± 0.3</td><td class="num">8.5</td><td class="num">0.042</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-305518740-14.6825">TIC 305518740</a></th><td class="num">11.2</td><td class="num">178</td><td class="num">14.6825</td><td class="num">3.0 ± 0.3</td><td class="num">9.3</td><td class="num">0.049</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-38681609-10.9185">TIC 38681609</a></th><td class="num">13.3</td><td class="num">125</td><td class="num">10.9185</td><td class="num">2.5 ± 0.1</td><td class="num">14.3</td><td class="num">0.055</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-358617154-15.4126">TIC 358617154</a></th><td class="num">11.5</td><td class="num">189</td><td class="num">15.4126</td><td class="num">2.1 ± 0.2</td><td class="num">8.5</td><td class="num">0.057</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-172463434-17.2976">TIC 172463434</a></th><td class="num">11.2</td><td class="num">233</td><td class="num">17.2976</td><td class="num">3.5 ± 0.4</td><td class="num">8.5</td><td class="num">0.058</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-468979441-1.9526">TIC 468979441</a></th><td class="num">10.7</td><td class="num">221</td><td class="num">1.9526</td><td class="num">1.6 ± 0.1</td><td class="num">8.6</td><td class="num">0.076</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-257387039-13.3535">TIC 257387039</a></th><td class="num">12.5</td><td class="num">101</td><td class="num">13.3535</td><td class="num">2.2 ± 0.2</td><td class="num">8.5</td><td class="num">0.076</td></tr>
+<tr><th scope="row"><a href="candidates.html#tic-406239216-2.7701">TIC 406239216</a>*</th><td class="num">9.8</td><td class="num">93</td><td class="num">2.7701</td><td class="num">1.5 ± 0.1</td><td class="num">10.9</td><td class="num">0.095</td></tr>
+<!-- new:end -->
       </tbody>
     </table>
   </div>
-  <p class="small muted">* The transits of this star are uneven. Study them one by one before asking for telescope time. "New" means found on none of the lists checked on 21 December 2026. A list that was not checked may still carry the signal.</p>
+  <p class="small muted">* The depths of single transits vary by more than the noise allows, so these need a closer look before telescope time is requested. "New" means found on none of the lists checked in late December 2026. A list that was not checked may still carry the signal.</p>
+  </details>
 </section>
 
-<section class="section" aria-labelledby="h-systems">
-  <h2 id="h-systems">Systems that stand out</h2>
-  <figure class="figure-wide">
-  <a href="figures/fig6_orbits_over_roman.png"><img src="figures/fig6_orbits_over_roman.png" alt="Two candidate orbits drawn in front of a Roman image of the star field, with the TESS view of the same field." loading="lazy"></a>
-  <figcaption><strong>TIC 159717868, imaged by Roman.</strong> Two signals from planets a little larger than Earth, around a close match to the Sun. TESS sees the whole field in a few pixels, and Roman resolves the stars in it. The planets are enlarged, and the image is not to scale with the orbits.</figcaption>
-</figure>
-  <div class="figure-grid">
-  <figure class="figure">
-  <a href="figures/fig5_giant_and_inner_planet.png"><img src="figures/fig5_giant_and_inner_planet.png" alt="Orbits of the TIC 43612348 system and the wobble of the star measured by Gaia." loading="lazy"></a>
-  <figcaption><strong>TIC 43612348, a small candidate with a giant companion.</strong> TESS shows a new candidate somewhat smaller than Neptune. Gaia discovered a much heavier object farther out, near nine times the mass of Jupiter.</figcaption>
-</figure>
-  <figure class="figure">
-  <a href="figures/fig3_candidate_map.png"><img src="figures/fig3_candidate_map.png" alt="Every signal in the catalog by orbital period and radius." loading="lazy"></a>
-  <figcaption><strong>Every signal by orbit and size.</strong> Most strong candidates are between the sizes of Earth and Neptune. The search works best there, so the shape of the cloud says little about planets themselves.</figcaption>
-</figure>
+<section class="section" aria-labelledby="h-map">
+  <h2 id="h-map">Every signal in the catalog</h2>
+  <p>Select a point to see its orbit. Most Tier 1 candidates are between the sizes of Earth and Neptune. The search is most sensitive there, so this distribution does not represent the true planet population.</p>
+  <div class="map">
+    <ul class="map-key">
+      <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="m-new" d="M0-7.5L2.2-2.4 7.6-2 3.5 1.6 4.8 7 0 4.1-4.8 7-3.5 1.6-7.6-2-2.2-2.4Z"/></svg>Six Strongest New Candidates</li>
+      <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="m-new" d="M0-5.5L5.5 0 0 5.5-5.5 0Z"/></svg>Other New Tier 1 Candidates</li>
+      <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-tier1" r="4.5"/></svg>Tier 1, on Another List</li>
+      <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="m-other" r="4"/></svg>Tier 2, Tier 3 or on ExoFOP</li>
+    </ul>
+    <div class="map-plot" id="map-plot"></div>
+    <div class="map-tip" id="map-tip" hidden></div>
   </div>
 </section>
 
 <section class="section" aria-labelledby="h-links">
   <h2 id="h-links">Paper and data</h2>
-  <div class="card-grid">
-    <a class="card" href="files/planet_candidates.pdf"><span class="card-title">Paper (PDF)</span><span class="card-text">The candidates, how they were checked, and what to observe next. Tests and limits are in the appendix.</span><span class="card-meta">20 pages</span></a>
-    <a class="card" href="https://doi.org/10.5281/zenodo.25560509"><span class="card-title">Zenodo record</span><span class="card-text">The archived version to cite, with the paper and both tables.</span><span class="card-meta">doi:10.5281/zenodo.25560509</span></a>
-    <a class="card" href="data/planet_candidates.csv"><span class="card-title">Candidate catalog (CSV)</span><span class="card-text">Every signal that was kept, with its tier and the list that already carries it, if any.</span><span class="card-meta">445 rows</span></a>
-    <a class="card" href="data/removed_signals.csv"><span class="card-title">Removed signals (CSV)</span><span class="card-text">Signals that failed a check, each with the main reason.</span><span class="card-meta">94 rows</span></a>
-    <a class="card" href="https://doi.org/10.5281/zenodo.25256769"><span class="card-title">Earlier catalog</span><span class="card-text">The release of 15 December 2026, made before the new data were used. This one replaces it.</span><span class="card-meta">doi:10.5281/zenodo.25256769</span></a>
-    <a class="card" href="TOI-1467-candidate-2/index.html"><span class="card-title">TOI-1467 candidate 2</span><span class="card-text">Earlier study of a short-period inner companion, found independently in November 2026. arXiv:2607.23781 had already listed the signal in July 2026.</span><span class="card-meta">Archived sub-study</span></a>
-  </div>
+  <ul class="links">
+    <li><a href="files/planet_candidates.pdf">Paper (PDF)</a><span>Planet Candidates from Combined TESS, Gaia, SPHEREx and Nancy Grace Roman Data. 25 pages, with tests and limits in the appendix.</span></li>
+    <li><a href="https://doi.org/10.5281/zenodo.25648885">Zenodo record</a><span>The archived version to cite, with the paper and both tables: doi:10.5281/zenodo.25648885</span></li>
+    <li><a href="data/planet_candidates.csv">Candidate catalog (CSV)</a><span><span data-stat="n_signals">450</span> signals, each with its tier and the list that already carries it, if any.</span></li>
+    <li><a href="data/removed_signals.csv">Removed signals (CSV)</a><span><span data-stat="n_removed">95</span> signals that failed a check, each with the main reason.</span></li>
+    <li><a href="https://doi.org/10.5281/zenodo.25560509">Earlier catalog</a><span>The release of 23 December 2026, which this one replaces: doi:10.5281/zenodo.25560509</span></li>
+    <li><a href="TOI-1467-candidate-2/index.html">TOI-1467 candidate 2</a><span>Archived study of a short-period inner companion, found independently in November 2026. arXiv:2607.23781 had already listed the signal in July 2026.</span></li>
+  </ul>
   <p>Would you like to follow up a candidate, share a measurement or report an earlier listing? Please get in touch through the <a href="https://orcid.org/0009-0002-7766-641X">ORCID page</a>.</p>
 </section>
 </main>
@@ -145,11 +164,14 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-meta">
-      <p>Austin Claybrook, ORCID <a href="https://orcid.org/0009-0002-7766-641X">0009-0002-7766-641X</a>. Please cite <a href="https://doi.org/10.5281/zenodo.25560509">doi:10.5281/zenodo.25560509</a>. Earlier versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>.</p>
+      <p>Austin Claybrook, ORCID <a href="https://orcid.org/0009-0002-7766-641X">0009-0002-7766-641X</a>. Please cite <a href="https://doi.org/10.5281/zenodo.25648885">doi:10.5281/zenodo.25648885</a>. Earlier versions: <a href="https://doi.org/10.5281/zenodo.24680207">doi:10.5281/zenodo.24680207</a>.</p>
     </div>
     <p class="footer-ack">This research uses public data from NASA's TESS mission and Nancy Grace Roman Space Telescope (MAST, STScI), the ESA mission Gaia, SPHEREx, 2MASS, WISE and ZTF (IRSA), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).</p>
   </div>
 </footer>
 <script src="assets/common.js" defer></script>
+<script src="assets/orbit-model.js" defer></script>
+<script src="assets/orbit-view.js" defer></script>
+<script src="assets/home.js" defer></script>
 </body>
 </html>

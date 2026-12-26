@@ -2,14 +2,15 @@
 
 A search of about 340,000 nearby stars in public TESS data. Each transit signal was checked against several other data sets, including Gaia DR4, SPHEREx and the first images from the Nancy Grace Roman Space Telescope.
 
-The catalog holds 445 signals. Of these, 101 are strong candidates, and 26 of the strong ones were on none of the public lists checked. Every entry is an **unconfirmed planet candidate**. The paper is a preprint and has not been peer reviewed yet.
+The catalog holds 450 signals. Tier 1, the highest of its three tiers, has 130, and 34 of those were on none of the public lists checked. Every entry is an **unconfirmed planet candidate**. The paper is a preprint and has not been peer reviewed yet.
 
 - **Website:** https://aclaybrook.github.io/tess-planet-candidates/
+- **Orbits in 3D:** https://aclaybrook.github.io/tess-planet-candidates/orbits.html, one address per star, such as `orbits.html#tic-262843927`
 - **Paper:** [`files/planet_candidates.pdf`](files/planet_candidates.pdf)
-- **Catalog:** [`data/planet_candidates.csv`](data/planet_candidates.csv), 445 rows. The `tier` column separates strong candidates from the rest.
-- **Removed signals:** [`data/removed_signals.csv`](data/removed_signals.csv), 94 rows, each with the main reason.
-- **Cite:** [doi:10.5281/zenodo.25560509](https://doi.org/10.5281/zenodo.25560509)
-- **Earlier versions:** [doi:10.5281/zenodo.24680207](https://doi.org/10.5281/zenodo.24680207). This release replaces the catalog of 15 December 2026, [doi:10.5281/zenodo.25256769](https://doi.org/10.5281/zenodo.25256769).
+- **Catalog:** [`data/planet_candidates.csv`](data/planet_candidates.csv), 450 rows. The `tier` column separates Tier 1 from the rest.
+- **Removed signals:** [`data/removed_signals.csv`](data/removed_signals.csv), 95 rows, each with the main reason.
+- **Cite:** [doi:10.5281/zenodo.25648885](https://doi.org/10.5281/zenodo.25648885)
+- **Earlier versions:** [doi:10.5281/zenodo.24680207](https://doi.org/10.5281/zenodo.24680207). This release replaces the catalog of 23 December 2026, [doi:10.5281/zenodo.25560509](https://doi.org/10.5281/zenodo.25560509).
 - **Archived earlier study:** [`TOI-1467-candidate-2/`](TOI-1467-candidate-2/)
 
 This research uses public data from NASA's TESS mission and Nancy Grace Roman Space Telescope (MAST, STScI), the ESA mission Gaia (DPAC), SPHEREx, 2MASS, WISE and ZTF (IRSA), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).
