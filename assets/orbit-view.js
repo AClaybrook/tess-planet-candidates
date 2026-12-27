@@ -4,6 +4,12 @@
  *
  * Plain WebGL, no library. The geometry is in orbit-model.js, the look in orbit.css. Units are star radii.
  * Nothing is drawn while the view is paused or off screen.
+ *
+ * Required Notice: Copyright (c) 2026 Austin Claybrook (https://aclaybrook.github.io/tess-planet-candidates/)
+ * Required Notice: Please credit Austin Claybrook and cite https://doi.org/10.5281/zenodo.25648885
+ * Free for noncommercial use as long as these notices stay. For commercial use, ask the author first.
+ * License: https://polyformproject.org/licenses/noncommercial/1.0.0
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  */
 (function () {
   "use strict";
@@ -188,7 +194,8 @@
         ${button("size", "Show the planets at true size")}${button("reset", "Reset the view (R)")}${button("link", "Copy the link to this system")}
       </div>
       <p class="ov-source"></p>
-      <p class="ov-note"></p>`;
+      <p class="ov-note"></p>
+      <p class="ov-credit">3D viewer © 2026 Austin Claybrook. Free for noncommercial use with credit. <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">License</a>, <a href="https://doi.org/10.5281/zenodo.25648885">please cite</a></p>`;
     const $ = s => el.querySelector(s);
     const stage = $(".ov-stage"), canvas = $("canvas"), labels = $(".ov-labels"), scrub = $(".ov-time input"), clock = $(".ov-clock"), badge = $(".ov-badge"), chart = $(".ov-chart");
     const speedSlider = $(".ov-speed input[type=range]"), speedBox = $(".ov-speed input[type=number]");

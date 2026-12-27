@@ -15,3 +15,9 @@ The catalog holds 450 signals. Tier 1, the highest of its three tiers, has 130, 
 - **Archived earlier study:** [`TOI-1467-candidate-2/`](TOI-1467-candidate-2/)
 
 This research uses public data from NASA's TESS mission and Nancy Grace Roman Space Telescope (MAST, STScI), the ESA mission Gaia (DPAC), SPHEREx, 2MASS, WISE and ZTF (IRSA), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).
+
+## License
+
+- **Code**, including the 3D orbit viewer: [PolyForm Noncommercial 1.0.0](LICENSE). Research, teaching and hobby use are free. Keep the copyright notice and credit Austin Claybrook. For commercial use, ask first.
+- **Paper and catalog:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as on Zenodo. Any use is free with credit: please cite the DOI above.
+- **Images and data from missions and surveys** keep the terms of their sources.

@@ -4,6 +4,12 @@
  * Every orbit is a circle. Its size is the fitted a/R* where the catalog has one, otherwise it follows from the period
  * and the star's mass (Kepler's third law). Its tilt is the fitted impact parameter where there is one. Without a fit,
  * the tilt is the one that makes the crossing last as long as the measured transit.
+ *
+ * Required Notice: Copyright (c) 2026 Austin Claybrook (https://aclaybrook.github.io/tess-planet-candidates/)
+ * Required Notice: Please credit Austin Claybrook and cite https://doi.org/10.5281/zenodo.25648885
+ * Free for noncommercial use as long as these notices stay. For commercial use, ask the author first.
+ * License: https://polyformproject.org/licenses/noncommercial/1.0.0
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  */
 (function (root) {
   "use strict";
