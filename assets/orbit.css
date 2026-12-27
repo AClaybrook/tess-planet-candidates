@@ -1,5 +1,10 @@
 /* The orbit view, the overview around it and the page orbits.html. Colors come from the tokens in style.css.
-   The picture itself stays dark in both themes. */
+   The picture itself stays dark in both themes.
+   Required Notice: Copyright (c) 2026 Austin Claybrook (https://aclaybrook.github.io/tess-planet-candidates/)
+   Required Notice: Please credit Austin Claybrook and cite https://doi.org/10.5281/zenodo.25648885
+   Free for noncommercial use as long as these notices stay. For commercial use, ask the author first.
+   License: https://polyformproject.org/licenses/noncommercial/1.0.0
+   SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
 :root { --ov-1: #1d6fc4; --ov-2: #b4610a; --ov-3: #5b6678; }
 :root[data-theme="dark"] { --ov-1: #5cb0ff; --ov-2: #ffb045; --ov-3: #d9deea; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ov-1: #5cb0ff; --ov-2: #ffb045; --ov-3: #d9deea; } }
@@ -74,11 +79,13 @@
 .ov-dot { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--surface); }
 .ov .pl-tick { font-size: 12px; } .ov .pl-label { font-size: 12.5px; }
 .ov-source, .ov-note { margin: 0; padding: 10px 18px 0; font-size: var(--text-xs); line-height: 1.5; color: var(--ink-2); max-width: 105ch; }
-.ov-note { padding: 4px 18px 14px; color: var(--ink-3); }
+.ov-note { padding: 4px 18px 6px; color: var(--ink-3); }
+.ov-credit { margin: 0; padding: 0 18px 14px; font-size: var(--text-xs); line-height: 1.5; color: var(--ink-3); }
+.ov-credit a { color: inherit; }
 @media (max-width: 760px) {
   .ov-stage { height: 330px; }
   .ov-time, .ov-curve { padding-inline: 12px; }
-  .ov-note, .ov-source { padding-inline: 12px; }
+  .ov-note, .ov-source, .ov-credit { padding-inline: 12px; }
   .ov-title { left: 12px; top: 10px; } .ov-hint { right: auto; left: 12px; top: auto; bottom: 10px; } .ov-badge { right: 12px; bottom: 10px; }
   .ov-time-label { display: none; }
   .ov-bar { padding-inline: 8px; gap: 2px; }
