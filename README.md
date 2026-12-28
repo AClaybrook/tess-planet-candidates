@@ -12,6 +12,7 @@ The catalog holds 450 signals. Tier 1, the highest of its three tiers, has 130, 
 - **Removed signals:** [`data/removed_signals.csv`](data/removed_signals.csv), 95 rows, each with the main reason.
 - **Cite:** [doi:10.5281/zenodo.25648885](https://doi.org/10.5281/zenodo.25648885)
 - **Earlier versions:** [doi:10.5281/zenodo.24680207](https://doi.org/10.5281/zenodo.24680207). This release replaces the catalog of 23 December 2026, [doi:10.5281/zenodo.25560509](https://doi.org/10.5281/zenodo.25560509).
+- **Correction, 28 December 2026:** the release of 25 December names SPHEREx, but no SPHEREx brightness had entered its tests. It has now been used for 114 stars. No companion was found and no tier changed.
 - **Archived earlier study:** [`TOI-1467-candidate-2/`](TOI-1467-candidate-2/)
 
 This research uses public data from NASA's TESS mission and Nancy Grace Roman Space Telescope (MAST, STScI), the ESA mission Gaia (DPAC), SPHEREx, 2MASS, WISE and ZTF (IRSA), and the Exoplanet Follow-up Observing Program (ExoFOP; DOI: 10.26134/ExoFOP5).
