@@ -1,4 +1,4 @@
-# Planet Candidates from Combined TESS, Gaia, SPHEREx and Nancy Grace Roman Data
+# Planet Candidates from Combined TESS, Gaia and Nancy Grace Roman Data
 
 A search of about 340,000 nearby stars in public TESS data. Each transit signal was checked against several other data sets, including Gaia DR4 and the first images from the Nancy Grace Roman Space Telescope.
 
@@ -11,7 +11,7 @@ The catalog holds 450 signals. Tier 1, the highest of its three tiers, has 130, 
 - **Paper:** [`files/planet_candidates.pdf`](files/planet_candidates.pdf)
 - **Catalog:** [`data/planet_candidates.csv`](data/planet_candidates.csv), 450 rows. The `tier` column separates Tier 1 from the rest.
 - **Removed signals:** [`data/removed_signals.csv`](data/removed_signals.csv), 95 rows, each with the main reason.
-- **Cite:** [doi:10.5281/zenodo.24680207](https://doi.org/10.5281/zenodo.24680207), which always opens the newest version. Both tables are archived with the release of 25 December 2026, [doi:10.5281/zenodo.25648885](https://doi.org/10.5281/zenodo.25648885).
+- **Cite:** [doi:10.5281/zenodo.24680207](https://doi.org/10.5281/zenodo.24680207), which always opens the newest version. The paper here is the release of 29 December 2026, [doi:10.5281/zenodo.25737370](https://doi.org/10.5281/zenodo.25737370). Both tables are archived with the release of 25 December 2026, [doi:10.5281/zenodo.25648885](https://doi.org/10.5281/zenodo.25648885).
 - **Correction, 28 December 2026:** the release of 25 December names SPHEREx, but no SPHEREx brightness had entered its tests. It has now been used for 114 stars. No companion was found and no tier changed.
 - **Archived earlier study:** [`TOI-1467-candidate-2/`](TOI-1467-candidate-2/)
 
