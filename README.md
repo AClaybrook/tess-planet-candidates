@@ -5,7 +5,7 @@ A search of about 340,000 nearby stars in public TESS data. Each transit signal 
 The catalog holds 450 signals. Tier 1, the highest of its three tiers, has 130, and 34 of those were on none of the public lists checked. Every entry is an **unconfirmed planet candidate**. The paper is a preprint and has not been peer reviewed yet.
 
 - **Website:** https://aclaybrook.github.io/tess-planet-candidates/
-- **Showcase:** https://aclaybrook.github.io/tess-planet-candidates/showcase.html, five systems on one page. It is one file, [`showcase.html`](showcase.html), that can be saved and shared.
+- **Showcase:** https://aclaybrook.github.io/tess-planet-candidates/showcase.html, six systems on one page. It is one file, [`showcase.html`](showcase.html), that can be saved and shared.
 - **Orbits in 3D:** https://aclaybrook.github.io/tess-planet-candidates/orbits.html, one address per star, such as `orbits.html#tic-262843927`
 - **Sky pictures:** each star has a picture of its neighbors from Gaia DR4 ([`data/sky.json`](data/sky.json)), and six have images from Roman ([`figures/roman/`](figures/roman/))
 - **Paper:** [`files/planet_candidates.pdf`](files/planet_candidates.pdf)
