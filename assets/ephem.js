@@ -1,67 +1,7 @@
-/* BJD_TDB -> geocentric UTC for predicted transit times.
- *
- * A transit epoch in BJD_TDB is the time the light reached the Solar System barycentre. Light reaches the Earth
- * earlier or later by the Roemer delay (r_earth . n_star) / c, up to +-8.3 minutes, where r_earth is the Earth's
- * barycentric position and n_star the unit vector to the star. This file removes that delay and TT - UTC.
- *
- * Earth's barycentric position: the Astronomical Almanac low-precision solar coordinates (good to 0.01 deg,
- * referred here to the J2000 equinox) plus the Sun's reflex motion about the barycentre from Jupiter, Saturn,
- * Uranus and Neptune on circular orbits at their mean longitudes. Error below about 1 s of light time for
- * 1950-2050; tests/test_transit_times.py checks it against astropy. TDB - TT (< 2 ms) is ignored.
- * Usable in the browser (window.TPC.ephem) and from Node (module.exports).
+/* Required Notice: Copyright (c) 2026 Austin Claybrook (https://aclaybrook.github.io/tess-planet-candidates/)
+ * Required Notice: Please credit Austin Claybrook and cite https://doi.org/10.5281/zenodo.25648885
+ * Free for noncommercial use as long as these notices stay. For commercial use, ask the author first.
+ * License: https://polyformproject.org/licenses/noncommercial/1.0.0
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  */
-(function (root) {
-  "use strict";
-  var D2R = Math.PI / 180;
-  var EPS = 23.4392911 * D2R;            // obliquity of the ecliptic at J2000
-  var AU_LIGHT_DAYS = 499.004783836 / 86400;
-  var TT_UTC_S = 69.184;                 // TT - UTC: 32.184 s + 37 leap seconds (valid since 2017)
-  var PRECESSION_DEG_PER_DAY = 3.8246e-5; // 50.29 arcsec per year: equinox of date -> J2000
-  // [mass / M_sun, semi-major axis (AU), mean longitude at J2000 (deg), mean motion (deg/day)]
-  var PLANETS = [
-    [1 / 1047.348, 5.2026, 34.39644, 0.08308682],
-    [1 / 3497.902, 9.5549, 49.95424, 0.03347005],
-    [1 / 22902.94, 19.2184, 313.23810, 0.01173120],
-    [1 / 19412.24, 30.1104, -55.12003, 0.00598109]
-  ];
-
-  // Earth's barycentric position (AU, ICRS/J2000 equatorial axes) at Julian date jd (TT or TDB).
-  function earthBarycentric(jd) {
-    var n = jd - 2451545.0;
-    var g = (357.528 + 0.9856003 * n) * D2R;
-    var lam = (280.460 + 0.9856474 * n + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g) - PRECESSION_DEG_PER_DAY * n) * D2R;
-    var R = 1.00014 - 0.01671 * Math.cos(g) - 0.00014 * Math.cos(2 * g);
-    var x = -R * Math.cos(lam), y = -R * Math.sin(lam);  // heliocentric Earth = minus the geocentric Sun
-    for (var i = 0; i < PLANETS.length; i++) {          // plus the Sun's offset from the barycentre
-      var p = PLANETS[i], l = (p[2] + p[3] * n) * D2R;
-      x -= p[0] * p[1] * Math.cos(l);
-      y -= p[0] * p[1] * Math.sin(l);
-    }
-    return [x, y * Math.cos(EPS), y * Math.sin(EPS)];
-  }
-
-  // BJD_TDB - JD_TDB(geocentre) in days for a star at (ra, dec) in degrees; 0 when the position is unknown.
-  function roemerDays(jd, raDeg, decDeg) {
-    if (raDeg == null || decDeg == null || !isFinite(raDeg) || !isFinite(decDeg)) return 0;
-    var r = earthBarycentric(jd), a = raDeg * D2R, d = decDeg * D2R;
-    return (r[0] * Math.cos(d) * Math.cos(a) + r[1] * Math.cos(d) * Math.sin(a) + r[2] * Math.sin(d)) * AU_LIGHT_DAYS;
-  }
-
-  // Geocentric UTC (Unix milliseconds) of an event at bjd (BJD_TDB) on a star at (ra, dec).
-  function bjdToUtcMs(bjd, raDeg, decDeg) {
-    var jdGeo = bjd - roemerDays(bjd, raDeg, decDeg);
-    return (jdGeo - 2440587.5) * 86400000 - TT_UTC_S * 1000;
-  }
-
-  // Inverse for a time near now: the BJD_TDB that bjdToUtcMs maps to ms (two fixed-point steps).
-  function utcMsToBjd(ms, raDeg, decDeg) {
-    var jd = (ms + TT_UTC_S * 1000) / 86400000 + 2440587.5, b = jd;
-    for (var k = 0; k < 2; k++) b = jd + roemerDays(b, raDeg, decDeg);
-    return b;
-  }
-
-  var api = { earthBarycentric: earthBarycentric, roemerDays: roemerDays, bjdToUtcMs: bjdToUtcMs,
-    utcMsToBjd: utcMsToBjd, TT_UTC_S: TT_UTC_S };
-  if (typeof module !== "undefined" && module.exports) module.exports = api;
-  else { root.TPC = root.TPC || {}; root.TPC.ephem = api; }
-})(typeof window !== "undefined" ? window : this);
+!function(t){"use strict";var n=Math.PI/180,e=23.4392911*n,o=499.004783836/86400,i=69.184,r=38246e-9,a=[[1/1047.348,5.2026,34.39644,.08308682],[1/3497.902,9.5549,49.95424,.03347005],[1/22902.94,19.2184,313.2381,.0117312],[1/19412.24,30.1104,-55.12003,.00598109]];function s(t){for(var o=t-2451545,i=(357.528+.9856003*o)*n,s=(280.46+.9856474*o+1.915*Math.sin(i)+.02*Math.sin(2*i)-r*o)*n,h=1.00014-.01671*Math.cos(i)-14e-5*Math.cos(2*i),u=-h*Math.cos(s),c=-h*Math.sin(s),M=0;M<a.length;M++){var f=a[M],d=(f[2]+f[3]*o)*n;u-=f[0]*f[1]*Math.cos(d),c-=f[0]*f[1]*Math.sin(d)}return[u,c*Math.cos(e),c*Math.sin(e)]}function h(t,e,i){if(null==e||null==i||!isFinite(e)||!isFinite(i))return 0;var r=s(t),a=e*n,h=i*n;return(r[0]*Math.cos(h)*Math.cos(a)+r[1]*Math.cos(h)*Math.sin(a)+r[2]*Math.sin(h))*o}function u(t,n,e){return 864e5*(t-h(t,n,e)-2440587.5)-1e3*i}function c(t,n,e){for(var o=(t+1e3*i)/864e5+2440587.5,r=o,a=0;a<2;a++)r=o+h(r,n,e);return r}var M={earthBarycentric:s,roemerDays:h,bjdToUtcMs:u,utcMsToBjd:c,TT_UTC_S:i};"undefined"!=typeof module&&module.exports?module.exports=M:(t.TPC=t.TPC||{},t.TPC.ephem=M)}("undefined"!=typeof window?window:this);

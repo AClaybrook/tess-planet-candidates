@@ -1,54 +1,7 @@
-/* orbits.html: one star at a time, with an address of its own (#tic-262843927, or #tic-262843927-30.2344 for one signal). */
-(function () {
-  "use strict";
-  const TPC = window.TPC, $ = id => document.getElementById(id);
-  const FIGURE = { 159717868: ["figures/fig6_orbits_over_roman.png", "Figure 7 of the paper"], 43612348: ["figures/fig5_giant_and_inner_planet.png", "Figure 6 of the paper"],
-    262843927: ["figures/fig4_transits.png", "Figure 5 of the paper"] };
-  const STAND_OUT = [262843927, 43612348, 159717868], COUNT = ["", "One signal", "Two signals", "Three signals"];
-  const select = $("star");
-  let rows = [], order = [];
-  const view = TPC.orbitView($("view"), { title: false, onselect: (row, sys) => { history.replaceState(null, "", "#" + (sys.planets.length > 1 ? row.id : "tic-" + row.tic)); facts(row); } });
-
-  function options() {
-    const stars = new Map(); rows.forEach(r => { if (!stars.has(r.tic)) stars.set(r.tic, []); stars.get(r.tic).push(r); });
-    const left = new Set(stars.keys());
-    const group = (name, keep) => {
-      const mine = [...left].filter(t => keep(stars.get(t), t)); mine.forEach(t => { left.delete(t); order.push(t); });
-      return `<optgroup label="${name}">` + mine.map(t => { const n = stars.get(t).length; return `<option value="${t}">${t}${n > 1 ? `, ${n} signals` : ""}</option>`; }).join("") + "</optgroup>";
-    };
-    select.innerHTML = group("Systems that stand out", (s, t) => STAND_OUT.includes(t)) + group("The six strongest new candidates", s => s.some(r => r.strongest)) +
-      group("Other new Tier 1 candidates", s => s.some(r => r.is_new && r.tier === "Tier 1")) + group("Other Tier 1 candidates", s => s.some(r => r.tier === "Tier 1")) +
-      group("Tier 2, Tier 3 and on ExoFOP", () => true);
-  }
-
-  function facts(r) {
-    const kv = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`, p = TPC.orbit.candidate(r), prob = x => x == null ? "–" : x < .01 ? x.toFixed(4) : x.toFixed(3);
-    const mine = rows.filter(x => x.tic === r.tic), fig = FIGURE[r.tic];
-    $("page-title").textContent = "TIC " + r.tic;
-    document.title = `TIC ${r.tic} · Orbits · TESS Nearby-Star Transit Survey`;
-    $("star-line").textContent = `${COUNT[mine.length] || mine.length + " signals"} on a star of ${TPC.fmtInt(r.teff_k)} K and ${TPC.fmt(r.rstar, 2)} Sun radii, ${TPC.fmt(r.distance_pc, 0)} parsecs away.`;
-    TPC.sky($("sky"), r);
-    $("facts").innerHTML = `<h2>The ${r.period_d.toFixed(2)}-day signal</h2><dl class="kv">` +
-      kv("Tier", r.tier) + kv("Period", TPC.pm(r.period_d, r.period_err_d, " days")) + kv("Radius", r.radius_err_earth ? `${TPC.round1(r.radius_earth)} ± ${TPC.round1(r.radius_err_earth)} Earth radii` : `${TPC.round1(r.radius_earth)} Earth radii`) +
-      kv("Depth", TPC.fmtInt(r.depth_ppm) + " ppm") + kv("Duration", r.duration_h.toFixed(1) + " hours") + kv("S/N", r.snr.toFixed(1)) +
-      kv("Orbit radius", `${p.a.toFixed(1)} star radii${p.fitted ? "" : ", from the period"}`) + kv("Impact parameter", p.fitted ? r.impact_parameter.toFixed(2) : "not fitted") + kv("False-positive probability", prob(r.fpp)) + "</dl>" +
-      `<div class="cta-row"><a class="btn btn-small" href="candidates.html#${r.id}">Checks and details</a>` + (r.tier === "Tier 1" ? `<a class="action-link" href="transits.html#${r.id}">Upcoming transits</a>` : "") +
-      (fig ? `<a class="action-link" href="${fig[0]}">${fig[1]}</a>` : "") + "</div>";
-  }
-
-  function fromHash() {
-    const m = (location.hash || "").match(/^#tic-?(\d+)(?:-([\d.]+))?$/i), tic = m && order.includes(+m[1]) ? +m[1] : STAND_OUT[0];
-    const mine = rows.filter(r => r.tic === tic), near = m && m[2] ? mine.reduce((a, b) => Math.abs(b.period_d - m[2]) < Math.abs(a.period_d - m[2]) ? b : a) : null;
-    select.value = tic;
-    view.show(tic, near && near.id).then(row => { if (row) facts(row); });
-  }
-  const to = tic => { history.pushState(null, "", "#tic-" + tic); fromHash(); };
-  const step = n => to(order[(order.indexOf(+select.value) + n + order.length) % order.length]);
-  select.addEventListener("change", () => to(select.value));
-  $("star-prev").addEventListener("click", () => step(-1));
-  $("star-next").addEventListener("click", () => step(1));
-  window.addEventListener("popstate", fromHash);
-
-  TPC.candidates().then(all => { rows = all; options(); fromHash(); })
-    .catch(err => { $("facts").innerHTML = `<p>The catalog could not be loaded (${TPC.esc(err.message)}).</p>`; });
-})();
+/* Required Notice: Copyright (c) 2026 Austin Claybrook (https://aclaybrook.github.io/tess-planet-candidates/)
+ * Required Notice: Please credit Austin Claybrook and cite https://doi.org/10.5281/zenodo.25648885
+ * Free for noncommercial use as long as these notices stay. For commercial use, ask the author first.
+ * License: https://polyformproject.org/licenses/noncommercial/1.0.0
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+!function(){"use strict";const t=window.TPC,e=t=>document.getElementById(t),i={159717868:["figures/fig6_orbits_over_roman.png","Figure 7 of the paper"],43612348:["figures/fig5_giant_and_inner_planet.png","Figure 6 of the paper"],262843927:["figures/fig4_transits.png","Figure 5 of the paper"]},a=[262843927,43612348,159717868],n=["","One signal","Two signals","Three signals"],r=e("star");let s=[],d=[];const o=t.orbitView(e("view"),{title:!1,onselect:(t,e)=>{history.replaceState(null,"","#"+(e.planets.length>1?t.id:"tic-"+t.tic)),l(t)}});function c(){const t=new Map;s.forEach(e=>{t.has(e.tic)||t.set(e.tic,[]),t.get(e.tic).push(e)});const e=new Set(t.keys()),i=(i,a)=>{const n=[...e].filter(e=>a(t.get(e),e));return n.forEach(t=>{e.delete(t),d.push(t)}),`<optgroup label="${i}">`+n.map(e=>{const i=t.get(e).length;return`<option value="${e}">${e}${i>1?`, ${i} signals`:""}</option>`}).join("")+"</optgroup>"};r.innerHTML=i("Systems that stand out",(t,e)=>a.includes(e))+i("The six strongest new candidates",t=>t.some(t=>t.strongest))+i("Other new Tier 1 candidates",t=>t.some(t=>t.is_new&&"Tier 1"===t.tier))+i("Other Tier 1 candidates",t=>t.some(t=>"Tier 1"===t.tier))+i("Tier 2, Tier 3 and on ExoFOP",()=>!0)}function l(a){const r=(t,e)=>`<div><dt>${t}</dt><dd>${e}</dd></div>`,d=t.orbit.candidate(a),o=t=>null==t?"–":t<.01?t.toFixed(4):t.toFixed(3),c=s.filter(t=>t.tic===a.tic),l=i[a.tic];e("page-title").textContent="TIC "+a.tic,document.title=`TIC ${a.tic} · Orbits · TESS Nearby-Star Transit Survey`,e("star-line").textContent=`${n[c.length]||c.length+" signals"} on a star of ${t.fmtInt(a.teff_k)} K and ${t.fmt(a.rstar,2)} Sun radii, ${t.fmt(a.distance_pc,0)} parsecs away.`,t.sky(e("sky"),a),e("facts").innerHTML=`<h2>The ${a.period_d.toFixed(2)}-day signal</h2><dl class="kv">`+r("Tier",a.tier)+r("Period",t.pm(a.period_d,a.period_err_d," days"))+r("Radius",a.radius_err_earth?`${t.round1(a.radius_earth)} ± ${t.round1(a.radius_err_earth)} Earth radii`:`${t.round1(a.radius_earth)} Earth radii`)+r("Depth",t.fmtInt(a.depth_ppm)+" ppm")+r("Duration",a.duration_h.toFixed(1)+" hours")+r("S/N",a.snr.toFixed(1))+r("Orbit radius",`${d.a.toFixed(1)} star radii${d.fitted?"":", from the period"}`)+r("Impact parameter",d.fitted?a.impact_parameter.toFixed(2):"not fitted")+r("False-positive probability",o(a.fpp))+"</dl>"+`<div class="cta-row"><a class="btn btn-small" href="candidates.html#${a.id}">Checks and details</a>`+("Tier 1"===a.tier?`<a class="action-link" href="transits.html#${a.id}">Upcoming transits</a>`:"")+(l?`<a class="action-link" href="${l[0]}">${l[1]}</a>`:"")+"</div>"}function h(){const t=(location.hash||"").match(/^#tic-?(\d+)(?:-([\d.]+))?$/i),e=t&&d.includes(+t[1])?+t[1]:a[0],i=s.filter(t=>t.tic===e),n=t&&t[2]?i.reduce((e,i)=>Math.abs(i.period_d-t[2])<Math.abs(e.period_d-t[2])?i:e):null;r.value=e,o.show(e,n&&n.id).then(t=>{t&&l(t)})}const p=t=>{history.pushState(null,"","#tic-"+t),h()},u=t=>p(d[(d.indexOf(+r.value)+t+d.length)%d.length]);r.addEventListener("change",()=>p(r.value)),e("star-prev").addEventListener("click",()=>u(-1)),e("star-next").addEventListener("click",()=>u(1)),window.addEventListener("popstate",h),t.candidates().then(t=>{s=t,c(),h()}).catch(i=>{e("facts").innerHTML=`<p>The catalog could not be loaded (${t.esc(i.message)}).</p>`})}();
